@@ -164,6 +164,9 @@ with ofertas_tab:
 ORIGENES_CO = {"MDE": "Medellín", "BOG": "Bogotá", "CLO": "Cali", "CTG": "Cartagena"}
 DESTINOS_US = {"MIA": "Miami", "FLL": "Fort Lauderdale", "MCO": "Orlando", "JFK": "Nueva York"}
 NIVELES = {"low": "bajo", "typical": "típico", "high": "alto"}
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+         "noviembre", "diciembre"]
+MESES_CORTOS = [m[:3] for m in MESES]
 
 
 def dolares(valor) -> str:
@@ -216,6 +219,60 @@ with colombia_tab:
         m4.metric("Consultado", fila["consultado"] or "—")
         st.caption(f"Vuelo del {pd.Timestamp(rutas_co['fecha_vuelo']).strftime('%d/%m/%Y')}, solo ida, "
                    "clase económica.")
+
+        dem = pedir("GET", "/colombia/demanda", params={"origen": origen_co, "destino": destino_co,
+                                                        "fecha_vuelo": rutas_co["fecha_vuelo"]})
+        if dem and dem["disponible"]:
+            st.markdown("**Temporada y competencia de la ruta**")
+            d1, d2, d3 = st.columns(3)
+            if dem["temporada"]:
+                d1.metric(f"Temporada en {MESES[dem['mes_vuelo'] - 1]}", dem["temporada"].capitalize(),
+                          f"{dem['indice'] - 1:+.0%} pasajeros frente al mes promedio", delta_color="off")
+            else:
+                d1.metric("Temporada", "—", "Sin un año completo de datos", delta_color="off")
+            d2.metric("Aerolíneas que compiten", dem["competidoras"])
+            d3.metric("Pasajeros al mes", f"{dem['pasajeros_ultimo_anio'] / 12:,.0f}".replace(",", "."))
+            g1, g2 = st.columns([3, 2])
+            if dem["meses"]:
+                meses_df = pd.DataFrame(dem["meses"])
+                meses_df["nombre"] = [MESES_CORTOS[m - 1] for m in meses_df["mes"]]
+                meses_df["variacion"] = meses_df["indice"] - 1
+                meses_df["grupo"] = ["Mes del vuelo" if m == dem["mes_vuelo"] else "Otros meses"
+                                     for m in meses_df["mes"]]
+                barras_d = alt.Chart(meses_df).mark_bar().encode(
+                    x=alt.X("nombre:N", sort=MESES_CORTOS, title=None, axis=alt.Axis(labelAngle=0)),
+                    y=alt.Y("variacion:Q", title="Frente al mes promedio", axis=alt.Axis(format=".0%")),
+                    color=alt.Color("grupo:N", legend=None,
+                                    scale=alt.Scale(domain=["Mes del vuelo", "Otros meses"], range=[AZUL, GRIS])),
+                    tooltip=[alt.Tooltip("nombre:N", title="Mes"),
+                             alt.Tooltip("pasajeros:Q", title="Pasajeros (promedio)", format=",.0f"),
+                             alt.Tooltip("variacion:Q", title="Frente al mes promedio", format="+.0%"),
+                             alt.Tooltip("temporada:N", title="Temporada")],
+                )
+                titulo_d = "Temporada de la ruta (en azul, el mes del vuelo)"
+                g1.altair_chart(barras_d.properties(height=250, title=titulo_d), use_container_width=True)
+            aero_df = pd.DataFrame([a for a in dem["aerolineas"] if a["participacion"] >= 0.01])
+            if not aero_df.empty:
+                barras_a = alt.Chart(aero_df).mark_bar(color=AZUL).encode(
+                    y=alt.Y("aerolinea:N", sort="-x", title=None),
+                    x=alt.X("participacion:Q", title="Parte de los pasajeros", axis=alt.Axis(format=".0%")),
+                    tooltip=[alt.Tooltip("aerolinea:N", title="Aerolínea"),
+                             alt.Tooltip("pasajeros:Q", title="Pasajeros en 12 meses", format=",.0f"),
+                             alt.Tooltip("participacion:Q", title="Parte", format=".1%")],
+                )
+                g2.altair_chart(barras_a.properties(height=250, title="Quién lleva a los pasajeros"),
+                                use_container_width=True)
+            anio_d, mes_d = dem["hasta"].split("-")
+            anios_d = [str(a) for a in dem["anios_base"]]
+            base_d = (f"en {' y '.join(filter(None, [', '.join(anios_d[:-1]), anios_d[-1]]))}" if anios_d
+                      else "cuando haya un año completo")
+            st.caption(
+                f"Pasajeros de vuelos regulares reportados a la Aeronáutica Civil, hasta {MESES[int(mes_d) - 1]} de "
+                f"{anio_d}. La temporada compara cada mes con el promedio de su año {base_d}: «alta» es 5 % o más "
+                "por encima y «baja», 5 % o más por debajo. Compiten las aerolíneas con al menos 5 % de los "
+                "pasajeros de los últimos 12 meses, también las que los llevan con conexión propia. Son pasajeros, "
+                "no precios: ayudan a leer el precio, y el modelo todavía no los usa. "
+                f"Fuente: [{dem['fuente']['nombre']}]({dem['fuente']['url']}), {dem['fuente']['licencia']}.")
 
         hist = pedir("GET", "/colombia/historial", params={"origen": origen_co, "destino": destino_co,
                                                            "fecha_vuelo": rutas_co["fecha_vuelo"]})

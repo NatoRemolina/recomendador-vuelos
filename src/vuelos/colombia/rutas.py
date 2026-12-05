@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import Integer, func, insert, select
 
 from vuelos import db, recomendar
-from vuelos.colombia import DESTINOS, ORIGENES, almacen, datos, recolectar
+from vuelos.colombia import DESTINOS, ORIGENES, almacen, datos, demanda, recolectar
 from vuelos.modelos import RASGOS
 
 registro = logging.getLogger("vuelos.colombia")
@@ -169,6 +169,26 @@ def construir(dir_modelos: Path, carpeta: Path) -> APIRouter:
                 .order_by(h.c.dia)
             ).mappings().all()
         return {"fecha_vuelo": fecha, "puntos": [dict(f) for f in filas]}
+
+    @r.get("/demanda")
+    def demanda_ruta(request: Request, origen: Origen, destino: Destino, fecha_vuelo: date | None = None):
+        """Temporada del mes de vuelo y aerolíneas de la ruta, con los pasajeros de la Aeronáutica Civil."""
+        t = db.demanda_colombia
+        with request.app.state.motor.connect() as conn:
+            if fecha_vuelo is None:
+                elegida = fecha_elegida(conn, None)
+                fecha_vuelo = date.fromisoformat(elegida) if elegida else None
+            ultimo = conn.execute(select(t.c.anio, t.c.mes).order_by(t.c.anio.desc(), t.c.mes.desc()).limit(1)).first()
+            filas = conn.execute(
+                select(t.c.anio, t.c.mes, t.c.aerolinea, t.c.pasajeros).where(t.c.origen == origen,
+                                                                             t.c.destino == destino)
+            ).mappings().all()
+        if not filas:
+            return {"disponible": False}
+        cuerpo = demanda.resumen(pd.DataFrame(filas), (int(ultimo.anio), int(ultimo.mes)),
+                                 fecha_vuelo.month if fecha_vuelo else None)
+        return {"disponible": True, "origen": origen, "destino": destino,
+                "fecha_vuelo": fecha_vuelo.isoformat() if fecha_vuelo else None, **cuerpo, "fuente": demanda.FUENTE}
 
     @r.post("/en-vivo")
     def en_vivo(busqueda: BusquedaEnVivo, request: Request):

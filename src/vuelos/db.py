@@ -112,6 +112,17 @@ resumen_colombia = Table(
     Column("tipico_max", Integer),
 )
 
+demanda_colombia = Table(
+    "demanda_colombia",
+    metadata,
+    Column("origen", String(3), primary_key=True),
+    Column("destino", String(3), primary_key=True),
+    Column("anio", SmallInteger, primary_key=True),
+    Column("mes", SmallInteger, primary_key=True),
+    Column("aerolinea", String(40), primary_key=True),
+    Column("pasajeros", Integer, nullable=False),
+)
+
 COLUMNAS_VUELOS = [c.name for c in vuelos.columns]
 
 

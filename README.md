@@ -83,7 +83,7 @@ La interfaz tiene cuatro pestañas y solo habla con la API.
 
 | Pestaña | Para qué sirve |
 |---|---|
-| **Colombia → EE. UU.** | Mapa de precios de las 16 rutas por fecha de vuelo; por ruta, el precio más bajo, el rango típico, el historial de 60 días y las opciones ordenadas por descuento. Un formulario estima el precio en dólares de cualquier vuelo, y la búsqueda en vivo consulta el buscador en ese momento |
+| **Colombia → EE. UU.** | Mapa de precios de las 16 rutas por fecha de vuelo; por ruta, el precio más bajo, el rango típico, la temporada del mes de vuelo y las aerolíneas que compiten, el historial de 60 días y las opciones ordenadas por descuento. Un formulario estima el precio en dólares de cualquier vuelo, y la búsqueda en vivo consulta el buscador en ese momento |
 | **Precio justo (India)** | Precio esperado de un vuelo del conjunto abierto, con su rango y la curva de «compra ahora o espera» |
 | **Ofertas (India)** | Las 10 opciones del catálogo abierto que más bajan frente a lo esperado |
 | **Tablero del método** | Recomendaciones por ruta, datos, errores con intervalos, hipótesis, SHAP, curva de aprendizaje y uso de la API |
@@ -177,6 +177,7 @@ La documentación interactiva queda en <http://localhost:8000/docs>.
 | `GET /metricas` | Ficha del modelo servido y uso registrado de la API |
 | `POST /colombia/predict` | Precio esperado en dólares de un vuelo Colombia → Estados Unidos, con su rango del 80 % |
 | `GET /colombia/rutas` · `/opciones` · `/historial` | Las 16 rutas por fecha de vuelo: precios, opciones ordenadas por descuento e historial |
+| `GET /colombia/demanda` | Temporada de cada mes y aerolíneas de una ruta, con los pasajeros que publica la Aeronáutica Civil |
 | `GET /colombia/modelo` | Ficha del modelo de Colombia: datos, errores y si supera a la línea base |
 | `POST /colombia/en-vivo` | Consulta el buscador en ese momento y guarda el resultado para recalibrar (requiere clave) |
 
@@ -292,11 +293,14 @@ El modelo de Colombia mejora con cada búsqueda nueva. El ciclo es este:
 
 **Qué falta para un modelo más firme:** más fechas de vuelo, para separar la anticipación de la temporada; recoger las mismas rutas en días distintos, para ver cómo se mueve el precio de un mismo vuelo; y rasgos de temporada y festivos.
 
+**Temporada y competencia.** La pestaña muestra, por ruta, cuánto se aleja cada mes del mes promedio en pasajeros y qué aerolíneas los llevan. Sale de los datos abiertos de la Aeronáutica Civil (`make colombia-demanda` los actualiza, sin clave). Son pasajeros, no precios: hoy dan contexto para leer el precio y sirven para elegir qué fechas recoger. Entrarán al modelo como rasgo cuando haya fechas de vuelo en más meses; con las de hoy, en tres meses distintos, no se podría calibrar.
+
 **Sin clave del buscador** todo lo demás funciona: la pestaña usa los datos versionados y la búsqueda en vivo queda apagada.
 
 ## Datos, autoría y referencias
 
 - **Datos de Colombia → Estados Unidos:** búsquedas propias en Google Flights a través de SerpApi, 5 de diciembre de 2026; solo se versionan las tablas derivadas ([detalle](datalake/raw/colombia-eeuu/LEEME.md)).
+- **Pasajeros por ruta y aerolínea:** Unidad Administrativa Especial de Aeronáutica Civil. *Transporte Aéreo Comercial – Tráfico Origen-Destino (Colombia)* [Conjunto de datos, CC BY-SA 4.0]. Datos Abiertos Colombia. <https://www.datos.gov.co/Transporte/Transporte-A-reo-Comercial-Tr-fico-Origen-Destino-/gb6w-ynu4>. La tabla derivada `datalake/raw/colombia-eeuu/demanda.csv` se comparte con esa misma licencia.
 - **Datos abiertos del método:** Bathwal, S. (2022). *Flight Price Prediction* [Conjunto de datos, CC0 1.0]. Kaggle. <https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction>. Columnas, procedencia y huella del archivo en [`datalake/raw/LEEME.md`](datalake/raw/LEEME.md).
 - **Autora:** Natalia Patricia Remolina Rodríguez.
 - **Presentación del trabajo final:** [`reports/presentacion.pdf`](reports/presentacion.pdf), 14 diapositivas; se regenera con `make articulo` desde [`reports/presentacion.html`](reports/presentacion.html).

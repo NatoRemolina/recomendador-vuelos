@@ -14,7 +14,7 @@ import pandas as pd
 from sqlalchemy import Engine, func, insert, select
 
 from vuelos import datos, db
-from vuelos.colombia import almacen
+from vuelos.colombia import almacen, demanda
 from vuelos.colombia import datos as datos_colombia
 from vuelos.config import CRUDO, MODELOS, PROCESADO
 
@@ -96,6 +96,18 @@ def cargar_colombia(motor: Engine, carpeta: Path = datos_colombia.CARPETA, dir_m
     return f"{nuevas} opciones nuevas de {len(opciones)}"
 
 
+def cargar_demanda(motor: Engine, tablas: Path = datos_colombia.TABLAS) -> str:
+    """Pasajeros por ruta, mes y aerolínea (Aeronáutica Civil): se reemplaza la tabla entera con la versionada."""
+    df = demanda.leer(tablas)
+    if df.empty:
+        return "sin datos"
+    db.crear_tablas(motor)
+    with motor.begin() as conn:
+        conn.execute(db.demanda_colombia.delete())
+        conn.execute(insert(db.demanda_colombia), df.astype(object).to_dict("records"))
+    return f"{len(df)} filas"
+
+
 def main() -> None:
     motor = db.motor()
     df = preparar()
@@ -103,6 +115,7 @@ def main() -> None:
     print(f"ETL: catálogo {cargar(motor, df)}")
     print(f"ETL: ficha {registrar_ficha(motor)}")
     print(f"ETL: Colombia → Estados Unidos: {cargar_colombia(motor)}")
+    print(f"ETL: demanda por ruta: {cargar_demanda(motor)}")
 
 
 if __name__ == "__main__":

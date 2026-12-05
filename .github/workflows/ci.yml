@@ -32,6 +32,8 @@ jobs:
           curl -fsS localhost:8000/health
           curl -fsS -X POST localhost:8000/predict -H 'content-type: application/json' \
             -d '{"aerolinea":"Vistara","origen":"Delhi","destino":"Mumbai","salida":"tarde","llegada":"noche","escalas":0,"clase":"economica","duracion_h":2.25,"dias_anticipacion":10}'
+          curl -fsS 'localhost:8000/colombia/rutas' | grep -q '"fecha_vuelo":"20'
+          curl -fsS 'localhost:8000/colombia/demanda?origen=MDE&destino=MIA' | grep -q '"disponible":true'
           curl -fsS localhost:8501/_stcore/health
       - name: Registros si algo falla
         if: failure()
