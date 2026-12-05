@@ -134,15 +134,17 @@ with ofertas_tab:
                         "llegada": "Llega", "escalas": "Escalas", "duracion_h": "Horas", "precio": "Precio",
                         "precio_esperado": "Esperado", "descuento": "Descuento %", "etiqueta": "Etiqueta"}),
                         hide_index=True, use_container_width=True)
-                    largo = tabla.melt(id_vars=["vuelo"], value_vars=["precio", "precio_esperado"],
+                    tabla["opcion"] = tabla["posicion"].astype(str) + ". " + tabla["vuelo"]
+                    largo = tabla.melt(id_vars=["opcion"], value_vars=["precio", "precio_esperado"],
                                        var_name="tipo", value_name="inr")
                     largo["tipo"] = largo["tipo"].map({"precio": "Precio", "precio_esperado": "Esperado"})
                     grafica = alt.Chart(largo).mark_bar().encode(
-                        y=alt.Y("vuelo:N", sort=None, title=None),
+                        y=alt.Y("opcion:N", sort=None, title=None),
                         x=alt.X("inr:Q", title="INR"),
                         yOffset="tipo:N",
-                        color=alt.Color("tipo:N", scale=alt.Scale(range=[AZUL, GRIS]), title=None),
-                        tooltip=["vuelo", "tipo", "inr"],
+                        color=alt.Color("tipo:N", scale=alt.Scale(domain=["Precio", "Esperado"], range=[AZUL, GRIS]),
+                                        title=None),
+                        tooltip=["opcion", "tipo", "inr"],
                     ).properties(height=40 * len(tabla) + 40)
                     st.altair_chart(grafica, use_container_width=True)
                 st.caption("El precio esperado de cada opción viene de un modelo que nunca vio ese vuelo.")
@@ -194,7 +196,11 @@ with tablero_tab:
             color=alt.Color("grupo:N", scale=alt.Scale(domain=["Línea base", "Modelo"], range=[GRIS, AZUL]),
                             title=None),
         )
-        bigotes = alt.Chart(tabla).mark_errorbar().encode(y=alt.Y("Método:N", sort=None), x="bajo:Q", x2="alto:Q")
+        bigotes = alt.Chart(tabla).mark_errorbar().encode(
+            y=alt.Y("Método:N", sort=None),
+            x=alt.X("bajo:Q", title="Error absoluto medio en la prueba (INR)"),
+            x2="alto:Q",
+        )
         st.altair_chart((barras + bigotes).properties(height=220), use_container_width=True)
         st.dataframe(tabla.drop(columns=["grupo"]).round(3), hide_index=True, use_container_width=True)
         h = ficha["hipotesis"]
@@ -209,7 +215,8 @@ with tablero_tab:
         c3, c4 = st.columns(2)
         shap = pd.DataFrame({"rasgo": list(ficha["shap_medio"]), "valor": list(ficha["shap_medio"].values())})
         c3.altair_chart(alt.Chart(shap).mark_bar(color=AZUL).encode(
-            x=alt.X("valor:Q", title="|SHAP| medio (log-precio)"), y=alt.Y("rasgo:N", sort="-x", title=None)
+            x=alt.X("valor:Q", title="|SHAP| medio (log-precio)"),
+            y=alt.Y("rasgo:N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False)),
         ).properties(height=240, title="Qué pesa en el precio"), use_container_width=True)
         curva = pd.DataFrame(ficha["curva_aprendizaje"])
         c4.altair_chart(alt.Chart(curva).mark_line(point=True, color=AZUL).encode(
