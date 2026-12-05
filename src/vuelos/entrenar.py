@@ -230,7 +230,8 @@ def main(intentos: int = 20) -> dict:
         if mlflow:
             with mlflow.start_run(run_name=nombre, nested=True):
                 mlflow.log_metrics({f"cv_{k}": v[0] for k, v in cv[nombre].items()})
-                mlflow.log_metrics({f"prueba_{k}": v for k, v in resultados[nombre]["prueba"].items() if k != "mae_ic95"})
+                prueba_m = {f"prueba_{k}": v for k, v in resultados[nombre]["prueba"].items() if k != "mae_ic95"}
+                mlflow.log_metrics(prueba_m)
         print(f"Prueba {nombre}: MAE {resultados[nombre]['prueba']['mae']:.0f}")
 
     shap_medio = explicar(modelo_dev, prueba, FIGURAS / "03_shap.png")
