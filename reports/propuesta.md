@@ -1,48 +1,28 @@
 # Propuesta · Trabajo final, Ruta Avanzada
 
-**Título:** ¿Qué vuelo elegirías? Un recomendador que aprende a ordenar opciones de viaje de trabajo
+**Título:** Precio justo de vuelos: un modelo para señalar ofertas y decidir cuándo comprar
 **Autora:** Natalia Patricia Remolina Rodríguez
 **Diplomado de Análisis de Datos y Machine Learning en Python · Entrega: 5 de diciembre de 2026**
 
+> **Cambio de alcance.** La primera versión de esta propuesta planteaba un recomendador entrenado con un estudio de elección («¿Cuál elegirías?») respondido por personas. El estudio no se pudo hacer a tiempo, y un recomendador entrenado solo con elecciones simuladas habría demostrado lo que uno mismo le puso. Por eso el trabajo pasó a un problema con etiquetas reales: estimar el precio de un vuelo. El recomendador se mantiene como uso del modelo: ordena las opciones por cuánto más baratas son de lo esperado.
+
 ## Problema
-Quien organiza un viaje de trabajo compara decenas de vuelos, y el más barato rara vez es el que conviene: puede ser una tarifa básica sin cambios, tener dos escalas o llegar tarde. Los buscadores ordenan por precio. Una plataforma propia de cotización de viajes ordena por una regla fija de «costo total esperado» (precio, equipaje, riesgo de cambio de fecha, traslado). Ninguna de las dos se ha contrastado con lo que la gente elige.
+Quien compra un tiquete ve decenas de opciones y no sabe si un precio es bueno para ese vuelo, ni si comprar ya o esperar.
 
 ## Pregunta e hipótesis
-**Pregunta:** cuando una persona elige un vuelo para un viaje de trabajo, ¿un modelo que aprende de elecciones ordena las opciones mejor que «el más barato» y que la regla de costo total esperado?
+**Pregunta:** ¿se puede estimar el precio justo de un vuelo que el modelo no ha visto, con un error útil para señalar ofertas y aconsejar cuándo comprar?
 
-**Hipótesis:** el modelo aprendido deja la opción elegida entre sus tres primeras más veces que la regla de costo total, medido sobre elecciones de personas que no vio al entrenar. Se contrasta con validación cruzada agrupada por persona e intervalos del 95 % por remuestreo.
+- **H1.** Un modelo aprendido reduce el error absoluto medio de una línea base (mediana por ruta, clase y escalas) en vuelos no vistos.
+- **H2.** El mismo vuelo cuesta más si se compra con 1 a 3 días de anticipación que con 15 a 49.
 
 ## Datos
-| Capa | Fuente | Uso |
-|---|---|---|
-| Opciones de vuelo | «Flight Prices» (Expedia, Kaggle, licencia CC BY 4.0): itinerarios de 16 aeropuertos de EE. UU., abril a octubre de 2022, con tarifa, tipo de tarifa, reembolso, escalas, duración y horarios. Se versiona una muestra de menos de 50 MB | Conjuntos reales de opciones |
-| Elecciones | Estudio propio «¿Cuál elegirías?»: cada persona ve 12 escenarios con 6 opciones reales en orden aleatorio y elige una. Respuestas anónimas, sin datos personales. Meta: 300 sesiones | La etiqueta; de aquí salen las cifras del artículo |
-| Elecciones simuladas | Viajeros con preferencias conocidas sobre el mismo catálogo | Comprobar que el método recupera preferencias conocidas y estudiar cuántos datos hacen falta. No entran en las cifras principales |
+*Flight Price Prediction* (Kaggle, licencia CC0): 300 153 opciones de vuelo nacional en India publicadas en Ease My Trip entre febrero y marzo de 2022.
 
 ## Método
-- **Líneas base:** azar, la más barata, la más rápida y la regla de costo total esperado.
-- **Modelos:** logit condicional (elección discreta, interpretable) y árboles que aprenden a ordenar (XGBoost, objetivo `rank:ndcg`) con búsqueda de hiperparámetros.
-- **Evaluación:** acierto en la primera y en las tres primeras, MRR y NDCG@3; cinco pliegues agrupados por persona; techo de acierto estimado con un escenario repetido.
-- **Explicación:** coeficientes del logit (cuánto se paga por una hora menos o por un vuelo directo) y valores SHAP por opción.
-- **Ciclo:** experimentos en MLflow, modelo versionado con su ficha y registro de cada predicción en la base.
+- **Línea base:** mediana del precio por ruta, clase y escalas.
+- **Modelos:** Ridge, Random Forest y XGBoost ajustado con Optuna.
+- **Validación:** validación cruzada de 5 pliegues agrupada por vuelo y una prueba final con el 20 % de los vuelos, con intervalos del 95 % por remuestreo de vuelos.
+- **Explicación y seguimiento:** SHAP para explicar el modelo y MLflow para registrar los experimentos.
 
-## Arquitectura (boceto)
-```mermaid
-flowchart LR
-  U[Persona] --> F[Interfaz · Streamlit<br/>Recomendar · ¿Cuál elegirías? · Tablero]
-  F -->|JSON| A[API · FastAPI<br/>/health /predict /datos /docs]
-  A -->|SQL| B[(PostgreSQL<br/>opciones · respuestas · predicciones)]
-  M[models/ · modelo y ficha] --> A
-  E[ETL · datalake → BD] --> B
-  W[Búsqueda web opcional<br/>respeta robots.txt] -.-> B
-```
-Todo levanta con `docker compose up --build`, sin claves.
-
-## Límites previstos
-- Las elecciones son declaradas: la persona dice qué elegiría, no compra.
-- El catálogo es de 2022, solo de ida y solo de EE. UU.
-- Si el modelo no supera a la regla, ese es el resultado y así se reporta.
-
-## Consultas al docente
-1. ¿Se aceptan como datos propios las respuestas anónimas de un estudio de elección hecho con la misma interfaz del proyecto?
-2. ¿El trabajo puede ser individual con este alcance?
+## Arquitectura
+`docker compose up --build` levanta PostgreSQL, el ETL, la API FastAPI (`/health`, `/predict`, `/datos`, `/docs`) y una interfaz Streamlit con tablero.

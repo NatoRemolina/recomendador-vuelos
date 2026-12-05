@@ -1,6 +1,5 @@
 .git
 .venv
-.claude
 mlruns
 **/__pycache__
 **/.pytest_cache

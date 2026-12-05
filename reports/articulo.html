@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Precio justo de vuelos: un modelo para señalar ofertas y decidir cuándo comprar</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1d1d1f; margin: 0; }
+  h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 4px; color: #0b3d91; }
+  .autoria { font-size: 9.5pt; margin: 0 0 2px; }
+  .afiliacion { font-size: 8.6pt; color: #555; margin: 0 0 10px; }
+  .resumen { background: #f3f6fb; border-left: 3px solid #1A73E8; padding: 8px 11px; margin: 0 0 8px; }
+  .resumen p { margin: 0 0 4px; text-align: justify; }
+  h2 { font-size: 11.2pt; color: #0b3d91; margin: 11px 0 4px; }
+  h3 { font-size: 9.8pt; margin: 8px 0 3px; }
+  p { margin: 0 0 6px; text-align: justify; }
+  ul { margin: 0 0 6px 16px; padding: 0; }
+  li { margin: 0 0 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.6pt; margin: 4px 0 4px; }
+  th, td { border-bottom: 1px solid #d9dde3; padding: 3px 5px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { white-space: normal; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { border-bottom: 1.5px solid #1d1d1f; background: #f7f7f8; }
+  tr.servido td { font-weight: bold; }
+  .leyenda { font-size: 8.3pt; color: #444; margin: 0 0 8px; text-align: left; }
+  figure { margin: 4px 0 6px; text-align: center; }
+  figure img { max-width: 100%; }
+  .dos { display: flex; gap: 10px; align-items: flex-start; break-inside: avoid; }
+  figure, table { break-inside: avoid; }
+  .dos figure { flex: 1; }
+  .ref p { padding-left: 16px; text-indent: -16px; font-size: 8.3pt; margin: 0 0 3px; text-align: left; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 8.4pt; }
+  .salto { break-before: page; }
+  .clave { font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<h1>Precio justo de vuelos: un modelo para señalar ofertas y decidir cuándo comprar</h1>
+<p class="autoria">Natalia Patricia Remolina Rodríguez</p>
+<p class="afiliacion">Diplomado de Análisis de Datos y Machine Learning en Python, Ruta Avanzada · Facultad de Ciencias Exactas y Naturales, Universidad de Antioquia · 5 de diciembre de 2026 · Código: <code>recomendador-vuelos</code></p>
+
+<div class="resumen">
+<p><strong>Resumen.</strong> Quien compra un tiquete ve decenas de opciones y no sabe si un precio es bueno. Este trabajo estima el <em>precio justo</em> de un vuelo a partir de sus características y lo usa para dos cosas: marcar como oferta la opción que cuesta claramente menos de lo esperado y aconsejar si conviene comprar ya o esperar. Con 300 153 opciones reales de vuelos nacionales en India (Ease My Trip, 2022, licencia CC0) se comparó una línea base con Ridge, Random Forest y XGBoost ajustado con Optuna. La validación agrupa por vuelo, para no premiar al modelo por reconocer un vuelo que ya vio. En 313 vuelos nunca vistos, XGBoost reduce el error absoluto medio de la línea base un 29 % (IC 95 %: 23 % a 35 %), con un error porcentual del 16 %. El mismo vuelo en clase económica cuesta 2,5 veces más si se compra con 1 a 3 días de anticipación que con 15 o más (IC 95 %: 2,46 a 2,59). Validar sin agrupar habría reportado un error 26 % menor del real. El modelo se sirve con una API FastAPI, una base PostgreSQL y una interfaz con tablero, todo con <code>docker compose up</code>.</p>
+<p class="clave"><strong>Palabras clave:</strong> predicción de precios, XGBoost, validación agrupada, recomendación, MLOps.</p>
+</div>
+
+<h2>1. Introducción y marco conceptual</h2>
+<p>El precio de un tiquete aéreo cambia con la ruta, la aerolínea, la hora, las escalas y, sobre todo, con cuánto falta para el vuelo: las aerolíneas administran el ingreso subiendo la tarifa a medida que se llena el avión y se acerca la fecha. Para quien compra, esa dinámica es opaca. Un buscador ordena por precio, pero no dice si 6 000 rupias son mucho para <em>ese</em> vuelo. Etzioni et al. (2003) mostraron que con datos históricos se puede decidir cuándo comprar mejor que comprando de inmediato. Aquí se toma un camino más simple y verificable: aprender el precio esperado de una opción dadas sus características, y usar la diferencia entre el precio publicado y el esperado como señal de oferta.</p>
+<p>El problema es una regresión sobre datos tabulares con categorías. En ese terreno los conjuntos de árboles potenciados suelen superar a los modelos lineales (Chen y Guestrin, 2016), pero la comparación honesta exige dos cuidados. El primero es una línea base fuerte: la mediana del precio de la misma ruta, clase y número de escalas, que es lo que haría una persona con una hoja de cálculo. El segundo es una validación que respete la estructura de los datos. Cada vuelo aparece una vez por día de anticipación, así que sus filas no son independientes; mezclarlas entre entrenamiento y prueba infla el desempeño (Roberts et al., 2017).</p>
+
+<h2>2. Pregunta e hipótesis</h2>
+<p><strong>Pregunta:</strong> ¿se puede estimar el precio justo de un vuelo que el modelo no ha visto, con un error útil para señalar ofertas y aconsejar cuándo comprar?</p>
+<ul>
+  <li><strong>H1.</strong> Un modelo aprendido reduce el error absoluto medio (MAE) de la línea base en vuelos no vistos. Se sostiene si el intervalo del 95 % de la reducción excluye el cero.</li>
+  <li><strong>H2.</strong> Comprar con 1 a 3 días de anticipación cuesta más que con 15 a 49 días, comparando el mismo vuelo consigo mismo. Se sostiene si el intervalo de la razón de precios excluye el 1.</li>
+</ul>
+
+<h2>3. Datos y método</h2>
+<p><strong>Fuente.</strong> <em>Flight Price Prediction</em> (Bathwal, 2022): 300 153 opciones publicadas en Ease My Trip entre el 11 de febrero y el 31 de marzo de 2022, con 6 aerolíneas, 6 ciudades (30 rutas) y 1 561 vuelos distintos. Las variables son aerolínea, origen, destino, franja de salida y de llegada, escalas, clase, duración, días de anticipación (1 a 49) y precio en rupias (INR). El archivo se versiona con su huella SHA-256; no tiene datos personales.</p>
+<p><strong>Preparación.</strong> Un ETL traduce las categorías, valida rangos (precio y duración positivos, origen distinto del destino), carga la tabla <code>vuelos</code> en PostgreSQL y une a cada opción su precio esperado fuera de pliegue. No hay faltantes. El precio es bimodal: la clase ejecutiva cuesta unas ocho veces la económica. Por eso los modelos predicen <code>log(precio)</code> y las métricas se calculan de vuelta en rupias.</p>
+<p><strong>Diseño experimental.</strong> El 20 % de los vuelos (313 vuelos, 73 914 filas) se separó como prueba final y solo se usó una vez. Sobre el 80 % restante se hizo validación cruzada de 5 pliegues agrupada por vuelo (<code>GroupKFold</code>) para cuatro candidatos:</p>
+<ul>
+  <li>línea base (mediana por ruta, clase y escalas, con la de la clase cuando el grupo no existe);</li>
+  <li>Ridge (Hoerl y Kennard, 1970) con <em>one-hot</em> y <em>splines</em> de la anticipación;</li>
+  <li>Random Forest (Breiman, 2001);</li>
+  <li>XGBoost.</li>
+</ul>
+<p>Optuna (Akiba et al., 2019) ajustó XGBoost con 20 ensayos TPE sobre 3 pliegues agrupados del mismo 80 %, y cada ensayo quedó en MLflow. El modelo se eligió por su MAE en validación cruzada. Los intervalos del 95 % remuestrean vuelos completos 1 000 veces, y la reducción frente a la línea base se mide de forma pareada. La explicación usa SHAP con <code>TreeExplainer</code> (Lundberg y Lee, 2017). Todo usa scikit-learn (Pedregosa et al., 2011) con semilla fija.</p>
+<p><strong>Del modelo al recomendador.</strong> El modelo elegido predice, para cada opción del catálogo, el precio esperado sin haber visto ese vuelo (5 pliegues agrupados). El descuento es <code>1 − precio / esperado</code>; una opción con 15 % o más es «oferta». Para aconsejar cuándo comprar, la API predice el precio del mismo perfil de vuelo para cada anticipación posible y compara la de hoy con las que quedan.</p>
+
+<h2>4. Arquitectura del sistema</h2>
+<figure>
+<svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="11">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect x="4" y="12" width="640" height="88" rx="8" fill="none" stroke="#1A73E8" stroke-dasharray="5 4"/>
+  <text x="14" y="27" fill="#1A73E8">docker compose up --build</text>
+  <rect x="14" y="40" width="110" height="46" rx="6" fill="#e8f0fe" stroke="#1A73E8"/><text x="69" y="60" text-anchor="middle">Frontend</text><text x="69" y="75" text-anchor="middle" font-size="9.5">Streamlit + tablero</text>
+  <rect x="180" y="40" width="150" height="46" rx="6" fill="#e8f0fe" stroke="#1A73E8"/><text x="255" y="58" text-anchor="middle">API FastAPI</text><text x="255" y="72" text-anchor="middle" font-size="9">/health /predict /recomendar</text><text x="255" y="83" text-anchor="middle" font-size="9">/datos /metricas /docs</text>
+  <rect x="386" y="40" width="120" height="46" rx="6" fill="#e8f0fe" stroke="#1A73E8"/><text x="446" y="60" text-anchor="middle">PostgreSQL 17</text><text x="446" y="75" text-anchor="middle" font-size="8.5">vuelos · predicciones</text><text x="446" y="84" text-anchor="middle" font-size="8.5">modelos</text>
+  <rect x="540" y="40" width="96" height="46" rx="6" fill="#f1f3f4" stroke="#888"/><text x="588" y="60" text-anchor="middle">ETL</text><text x="588" y="75" text-anchor="middle" font-size="9.5">datalake → BD</text>
+  <line x1="124" y1="63" x2="178" y2="63" stroke="#555" marker-end="url(#f)"/><text x="151" y="57" text-anchor="middle" font-size="9">JSON</text>
+  <line x1="330" y1="63" x2="384" y2="63" stroke="#555" marker-end="url(#f)"/><text x="357" y="57" text-anchor="middle" font-size="9">SQL</text>
+  <line x1="540" y1="63" x2="508" y2="63" stroke="#555" marker-end="url(#f)"/>
+  <rect x="180" y="112" width="150" height="32" rx="6" fill="#f1f3f4" stroke="#888"/><text x="255" y="126" text-anchor="middle">models/</text><text x="255" y="139" text-anchor="middle" font-size="9">modelo + ficha versionada</text>
+  <line x1="255" y1="112" x2="255" y2="88" stroke="#555" marker-end="url(#f)"/>
+  <rect x="386" y="112" width="250" height="32" rx="6" fill="#fff" stroke="#888" stroke-dasharray="3 3"/><text x="511" y="126" text-anchor="middle">Entrenamiento fuera de línea</text><text x="511" y="139" text-anchor="middle" font-size="9">make entrenar · Optuna · MLflow · SHAP</text>
+  <line x1="386" y1="128" x2="332" y2="128" stroke="#555" marker-end="url(#f)"/>
+</svg>
+</figure>
+<p>Cuatro servicios levantan con un solo comando y sin claves: <code>db</code> (volumen persistente y <em>healthcheck</em>), <code>etl</code> (corre una vez y es idempotente), <code>api</code> y <code>frontend</code>. Cada uno arranca cuando el anterior está sano (<code>depends_on</code>). La API carga el modelo y su ficha al iniciar, valida la entrada con Pydantic (rechaza, por ejemplo, origen igual al destino) y responde 503 si no hay modelo. Cada predicción se registra con su versión de modelo y su tiempo; la mediana es de 14 ms. El tablero lee solo de la API: datos, desempeño con intervalos, hipótesis, SHAP, curva de aprendizaje e historial de predicciones. Hay 37 pruebas con <code>pytest</code> y <code>TestClient</code>, incluidas la base vacía y la falta de modelo, y la integración continua de GitHub Actions corre el linter, las pruebas y el sistema completo en Docker.</p>
+
+<h2>5. Resultados</h2>
+<table>
+  <thead><tr><th>Método</th><th>MAE validación</th><th>MAE prueba [IC 95 %]</th><th>MAPE</th><th>R²</th><th>Reducción vs. base</th></tr></thead>
+  <tbody>
+    <tr><td>Línea base</td><td>4 045 ± 184</td><td>4 304 [3 820; 4 808]</td><td>26,5 %</td><td>0,901</td><td>—</td></tr>
+    <tr><td>Ridge</td><td>4 766 ± 142</td><td>5 332 [4 807; 5 715]</td><td>23,9 %</td><td>0,837</td><td>−24 % [−35; −14]</td></tr>
+    <tr><td>Random Forest</td><td>2 909 ± 196</td><td>3 340 [2 864; 3 758]</td><td>16,2 %</td><td>0,934</td><td>22 % [15; 30]</td></tr>
+    <tr><td>XGBoost inicial</td><td>2 968 ± 139</td><td>3 345 [2 939; 3 697]</td><td>16,3 %</td><td>0,936</td><td>22 % [15; 29]</td></tr>
+    <tr class="servido"><td>XGBoost + Optuna (servido)</td><td>2 870 ± 101</td><td>3 057 [2 687; 3 381]</td><td>16,0 %</td><td>0,947</td><td>29 % [23; 35]</td></tr>
+  </tbody>
+</table>
+<p class="leyenda">Tabla 1. Error en rupias (INR). La línea base es la mediana por ruta, clase y escalas. La validación (media ± desviación de 5 pliegues) usa el 80 % de los vuelos; la prueba, el 20 % restante (313 vuelos que ningún modelo vio). Intervalos del 95 % remuestreando vuelos completos.</p>
+
+<div class="dos">
+  <figure><img src="figuras/01_precio_por_anticipacion.png" alt="Precio mediano por días de anticipación"><figcaption class="leyenda">Figura 1. Precio mediano por días de anticipación. En clase económica el precio se dispara en las dos últimas semanas.</figcaption></figure>
+  <figure><img src="figuras/03_shap.png" alt="Importancia SHAP"><figcaption class="leyenda">Figura 2. |SHAP| medio del modelo servido en 2 000 opciones de prueba.</figcaption></figure>
+</div>
+
+<p><strong>H1 se sostiene.</strong> El modelo servido reduce el MAE de la línea base un 29 % (IC 95 %: 23 % a 35 %) en vuelos no vistos. Random Forest y XGBoost sin ajustar quedan empatados, y Optuna aporta unas 290 rupias adicionales. Ridge es peor que la línea base en MAE aunque mejor en MAPE. Un modelo aditivo no captura que el efecto de la anticipación depende de la clase, y por eso falla en los tiquetes ejecutivos, los más caros, que dominan el MAE. La línea base sí captura esa interacción, porque agrupa por clase. El intervalo de predicción del 80 %, tomado de los residuos fuera de pliegue, va de −23 % a +29 % del precio esperado, y cubre el 80 % de las opciones, como debe.</p>
+<p><strong>H2 se sostiene.</strong> En 824 vuelos de clase económica con precios en las dos ventanas, la razón mediana entre comprar con 1 a 3 días y con 15 a 49 es 2,52 (IC 95 %: 2,46 a 2,59). En 210 vuelos de clase ejecutiva es 1,16 (1,14 a 1,18). El SHAP lo confirma: después de la clase, la anticipación es la variable que más mueve el precio, por delante de la duración y la aerolínea. La hora de salida casi no pesa.</p>
+<p><strong>La validación importa.</strong> Con pliegues al azar, el mismo modelo reporta un MAE de 2 133 frente a 2 870 con pliegues agrupados. Es un 26 % de optimismo que no se cumpliría con vuelos nuevos. La curva de aprendizaje baja de 3 851 rupias con 62 vuelos a 3 057 con 1 248, y no se ha aplanado: más vuelos seguirían ayudando. En el catálogo, el 20,5 % de las opciones cuesta al menos 15 % menos de lo esperado y queda marcado como oferta.</p>
+
+<h2>6. Conclusiones, limitaciones y trabajo futuro</h2>
+<p>Las dos hipótesis se sostienen. Un modelo de árboles estima el precio de un vuelo nunca visto con un error medio del 16 % y mejora de forma clara una regla razonable. La anticipación tiene un efecto grande y medible sobre el mismo vuelo. El aporte práctico es convertir esa estimación en dos decisiones: qué opción es una oferta y si conviene esperar. El aporte metodológico es mostrar que validar sin respetar la estructura de los datos habría exagerado el resultado en una cuarta parte.</p>
+<p><strong>Limitaciones.</strong></p>
+<ul>
+  <li>Los datos cubren 50 días de 2022, un solo sitio de reservas y solo vuelos de ida dentro de India; el modelo no se debe usar para otras rutas, otros años ni otra moneda sin reentrenarlo.</li>
+  <li>Las franjas horarias vienen agrupadas y no hay ocupación, temporada ni eventos.</li>
+  <li>El consejo de cuándo comprar compara vuelos distintos con distinta anticipación (un promedio transversal), no la serie de un mismo tiquete. Por eso se presenta como estimación y no como garantía.</li>
+  <li>Una «oferta» puede reflejar algo que el modelo no ve, como una tarifa sin equipaje.</li>
+</ul>
+<p><strong>Trabajo futuro.</strong> Recolectar series diarias del mismo vuelo para modelar la decisión de compra con datos longitudinales. Validar también por ruta, para medir cuánto se transfiere a rutas nuevas. Añadir intervalos calibrados por clase, vigilar la deriva de los datos en producción y medir con usuarios si las ofertas señaladas ayudan a decidir.</p>
+
+<div class="ref">
+<h2>7. Referencias</h2>
+<p>Akiba, T., Sano, S., Yanase, T., Ohta, T. y Koyama, M. (2019). Optuna: A next-generation hyperparameter optimization framework. En <em>Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining</em> (pp. 2623–2631). https://doi.org/10.1145/3292500.3330701</p>
+<p>Bathwal, S. (2022). <em>Flight Price Prediction</em> [Conjunto de datos, CC0 1.0]. Kaggle. https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction</p>
+<p>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. https://doi.org/10.1023/A:1010933404324</p>
+<p>Chen, T. y Guestrin, C. (2016). XGBoost: A scalable tree boosting system. En <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em> (pp. 785–794). https://doi.org/10.1145/2939672.2939785</p>
+<p>Etzioni, O., Tuchinda, R., Knoblock, C. A. y Yates, A. (2003). To buy or not to buy: Mining airfare data to minimize ticket purchase price. En <em>Proceedings of the Ninth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em> (pp. 119–128). https://doi.org/10.1145/956750.956767</p>
+<p>Hoerl, A. E. y Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. <em>Technometrics, 12</em>(1), 55–67. https://doi.org/10.1080/00401706.1970.10488634</p>
+<p>Lundberg, S. M. y Lee, S.-I. (2017). A unified approach to interpreting model predictions. En <em>Advances in Neural Information Processing Systems 30</em> (pp. 4765–4774).</p>
+<p>Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., … Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine Learning Research, 12</em>, 2825–2830.</p>
+<p>Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera-Arroita, G., … Dormann, C. F. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography, 40</em>(8), 913–929. https://doi.org/10.1111/ecog.02881</p>
+</div>
+</body>
+</html>
