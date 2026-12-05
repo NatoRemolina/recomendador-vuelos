@@ -2,19 +2,19 @@
 
 # Precio justo de vuelos
 
-**Estima cuánto debería costar un vuelo, señala las ofertas y aconseja si conviene comprar ya o esperar.**
+**Estima cuánto debería costar un vuelo de Colombia a Estados Unidos, señala las ofertas y aconseja cuándo comprar.**
 
 [![Integración continua](https://github.com/NatoRemolina/recomendador-vuelos/actions/workflows/ci.yml/badge.svg)](https://github.com/NatoRemolina/recomendador-vuelos/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-1A73E8)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-1A73E8)
-![Datos CC0](https://img.shields.io/badge/Datos-CC0-5f6368)
+![Precios en USD](https://img.shields.io/badge/Precios-USD-5f6368)
 
 Trabajo final · Ruta Avanzada · Diplomado de Análisis de Datos y Machine Learning en Python
 Facultad de Ciencias Exactas y Naturales, Universidad de Antioquia · 2026
 
-[Artículo (PDF)](reports/articulo.pdf) · [Presentación (PDF)](reports/presentacion.pdf) · [Inicio rápido](#inicio-rápido) · [Resultados](#resultados) · [Arquitectura](#arquitectura) · [API](#api)
+[Artículo (PDF)](reports/articulo.pdf) · [Presentación (PDF)](reports/presentacion.pdf) · [Inicio rápido](#inicio-rápido) · [Resultados](#resultados-colombia--estados-unidos) · [Arquitectura](#arquitectura) · [API](#api)
 
-![Tablero de recomendaciones](reports/capturas/00_tablero_recomendaciones.jpg)
+![Rutas Colombia → Estados Unidos](reports/capturas/05_colombia_mapa.jpg)
 
 </div>
 
@@ -23,29 +23,37 @@ Facultad de Ciencias Exactas y Naturales, Universidad de Antioquia · 2026
 1. [Resumen](#resumen)
 2. [Inicio rápido](#inicio-rápido)
 3. [Qué hace la interfaz](#qué-hace-la-interfaz)
-4. [Resultados](#resultados)
-5. [Arquitectura](#arquitectura)
-6. [API](#api)
-7. [Ciclo de machine learning](#ciclo-de-machine-learning)
-8. [Desarrollo](#desarrollo)
-9. [Estructura del repositorio](#estructura-del-repositorio)
-10. [Límites](#límites)
-11. [Aplicación a la empresa: Colombia → Estados Unidos](#aplicación-a-la-empresa-colombia--estados-unidos)
-12. [Datos, autoría y referencias](#datos-autoría-y-referencias)
+4. [Resultados: Colombia → Estados Unidos](#resultados-colombia--estados-unidos)
+5. [Resultados del método a gran escala (India)](#resultados-del-método-a-gran-escala-india)
+6. [Arquitectura](#arquitectura)
+7. [API](#api)
+8. [Ciclo de machine learning](#ciclo-de-machine-learning)
+9. [Desarrollo](#desarrollo)
+10. [Estructura del repositorio](#estructura-del-repositorio)
+11. [Límites](#límites)
+12. [Cómo se sigue calibrando](#cómo-se-sigue-calibrando)
+13. [Datos, autoría y referencias](#datos-autoría-y-referencias)
 
 ## Resumen
 
-Quien compra un tiquete ve decenas de opciones y no sabe si un precio es bueno *para ese vuelo*. Este proyecto aprende el precio esperado de una opción a partir de sus características y lo convierte en tres respuestas:
+Una empresa con sede en Medellín viaja con frecuencia a Estados Unidos. Quien compra el tiquete ve decenas de opciones y no sabe si un precio es bueno *para ese vuelo*. Este proyecto aprende el precio esperado de una opción a partir de sus características y lo convierte en tres respuestas:
 
 | Pregunta de quien compra | Respuesta del sistema |
 |---|---|
-| ¿Cuánto debería costar este vuelo? | Precio esperado con un rango probable del 80 % |
+| ¿Cuánto debería costar este vuelo? | Precio esperado en dólares, con un rango probable del 80 % |
 | ¿Cuál de estas opciones es una oferta? | Opciones ordenadas por cuánto más baratas son de lo esperado; con 15 % o más, «oferta» |
-| ¿Compro ya o espero? | Curva del precio esperado según la anticipación y un consejo explícito |
+| ¿Cómo se ha movido el precio? | Historial de 60 días de la ruta, rango típico y nivel de precio |
 
-| Datos | Modelo servido | Error en vuelos nunca vistos | Mejora frente a la línea base |
-|---|---|---|---|
-| 300 153 opciones reales, 1 561 vuelos, 30 rutas | XGBoost ajustado con Optuna | 3 057 INR de MAE (16 % de error porcentual) | 29 % (IC 95 %: 23 % a 35 %) |
+El trabajo tiene dos partes, con el mismo método y el mismo código:
+
+| | Foco: Colombia → Estados Unidos | Validación del método a gran escala |
+|---|---|---|
+| **Datos** | 633 opciones reales en dólares: 16 rutas desde Medellín, Bogotá, Cali y Cartagena hacia Miami, Fort Lauderdale, Orlando y Nueva York | 300 153 opciones de vuelos nacionales de India, en rupias (conjunto abierto, CC0) |
+| **Modelo servido** | Random Forest | XGBoost ajustado con Optuna |
+| **Error** | 118 USD de MAE en validación cruzada | 3 057 INR de MAE en vuelos nunca vistos |
+| **Mejora frente a la línea base** | 25 % (IC 95 %: 12 % a 33 %) | 29 % (IC 95 %: 23 % a 35 %) |
+
+Los datos de Colombia son pocos todavía, y por eso el método se probó antes con un conjunto abierto mucho más grande. El sistema queda listo para seguir recogiendo precios de las rutas de la empresa y recalibrar.
 
 ## Inicio rápido
 
@@ -71,21 +79,43 @@ El primer arranque tarda unos minutos: construye tres imágenes y carga las 300 
 
 ## Qué hace la interfaz
 
-La interfaz tiene tres pestañas y solo habla con la API.
+La interfaz tiene cuatro pestañas y solo habla con la API.
 
 | Pestaña | Para qué sirve |
 |---|---|
-| **Precio justo** | Describes un vuelo (ruta, aerolínea, clase, escalas, horario y anticipación) y obtienes su precio esperado, el rango probable y la curva de «compra ahora o espera» |
-| **Ofertas** | Eliges ruta, clase y anticipación, y ves las 10 opciones del catálogo que más bajan frente a lo esperado, con su precio y el esperado lado a lado |
-| **Tablero** | **Recomendaciones:** ofertas por ruta, cuánto cuesta comprar tarde en cada ruta, las mayores ofertas y las últimas recomendaciones pedidas. **Datos:** precios por anticipación y aerolínea. **Modelo:** errores con intervalos, hipótesis, SHAP y curva de aprendizaje. **Uso de la API:** predicciones registradas y tiempos de respuesta |
+| **Colombia → EE. UU.** | Mapa de precios de las 16 rutas por fecha de vuelo; por ruta, el precio más bajo, el rango típico, el historial de 60 días y las opciones ordenadas por descuento. Un formulario estima el precio en dólares de cualquier vuelo, y la búsqueda en vivo consulta el buscador en ese momento |
+| **Precio justo (India)** | Precio esperado de un vuelo del conjunto abierto, con su rango y la curva de «compra ahora o espera» |
+| **Ofertas (India)** | Las 10 opciones del catálogo abierto que más bajan frente a lo esperado |
+| **Tablero del método** | Recomendaciones por ruta, datos, errores con intervalos, hipótesis, SHAP, curva de aprendizaje y uso de la API |
 
-| Precio justo | Ofertas |
+| Mapa de precios | Una ruta en detalle |
 |---|---|
-| ![Precio justo](reports/capturas/01_precio_justo.jpg) | ![Ofertas](reports/capturas/02_ofertas.jpg) |
-| **Tablero · datos** | **Tablero · modelo** |
-| ![Tablero, datos](reports/capturas/03_tablero_datos.jpg) | ![Tablero, modelo](reports/capturas/04_tablero_modelo.jpg) |
+| ![Mapa de precios](reports/capturas/05_colombia_mapa.jpg) | ![Ruta en detalle](reports/capturas/06_colombia_ruta.jpg) |
+| **Predicción en dólares y modelos** | **Tablero del método** |
+| ![Predicción](reports/capturas/07_colombia_prediccion.jpg) | ![Tablero](reports/capturas/00_tablero_recomendaciones.jpg) |
 
-## Resultados
+## Resultados: Colombia → Estados Unidos
+
+**Datos.** 633 opciones de vuelo recogidas el 5 de diciembre de 2026 con el buscador de vuelos (Google Flights, vía SerpApi). Son 16 rutas, 12 aerolíneas y 5 fechas de vuelo, entre 7 y 75 días de anticipación, solo ida y en clase económica. Detalle en [`datalake/raw/colombia-eeuu/LEEME.md`](datalake/raw/colombia-eeuu/LEEME.md).
+
+| Método | MAE en validación cruzada [IC 95 %] | MAPE | Reducción frente a la base [IC 95 %] |
+|---|---|---|---|
+| Línea base (mediana por ruta, clase y escalas) | 156 USD [141; 175] | 31,5 % | — |
+| Ridge | 120 USD [105; 142] | 22,9 % | 23 % [11; 30] |
+| **Random Forest (servido)** | **118 USD [100; 146]** | **22,7 %** | **25 % [12; 33]** |
+| XGBoost | 130 USD [107; 161] | 25,5 % | 17 % [1; 30] |
+
+**Cómo se validó.** Validación cruzada de 5 pliegues. Los itinerarios que comparten algún tramo de vuelo (por ejemplo, el mismo AV 36 en dos opciones) quedan siempre en el mismo pliegue, para que el modelo no «recuerde» un tramo que ya vio. Con tan pocos datos no hay un conjunto de prueba aparte: la cifra es la de validación cruzada.
+
+**Lo que hay que leer con cuidado.**
+
+- **Pocas fechas:** con cinco fechas de vuelo, la anticipación y la temporada están mezcladas. El 26 de diciembre cuesta más por ser temporada alta, no solo por faltar 21 días.
+- **Error todavía alto:** 118 dólares sobre tiquetes de unos 450 es un 23 %. Sirve para separar una oferta clara de un precio caro, no para afinar al dólar.
+- **Regla de uso:** el modelo se sirve porque su mejora frente a la línea base tiene un intervalo por encima de cero. Si al recalibrar deja de cumplirlo, la API vuelve a servir la línea base y lo dice.
+
+## Resultados del método a gran escala (India)
+
+Para probar el método con datos suficientes se usó un conjunto abierto de 300 153 opciones de vuelos nacionales de India (Ease My Trip, 2022, licencia CC0), con precios en rupias.
 
 **Pregunta:** ¿se puede estimar el precio justo de un vuelo que el modelo no ha visto, con un error útil para señalar ofertas y aconsejar cuándo comprar?
 
@@ -145,6 +175,10 @@ La documentación interactiva queda en <http://localhost:8000/docs>.
 | `GET /recomendaciones/resumen` | Ofertas y sobreprecio de comprar tarde por ruta, mayores ofertas y últimas recomendaciones |
 | `GET /datos` · `GET /datos/resumen` | Catálogo paginado con filtros y sus agregados |
 | `GET /metricas` | Ficha del modelo servido y uso registrado de la API |
+| `POST /colombia/predict` | Precio esperado en dólares de un vuelo Colombia → Estados Unidos, con su rango del 80 % |
+| `GET /colombia/rutas` · `/opciones` · `/historial` | Las 16 rutas por fecha de vuelo: precios, opciones ordenadas por descuento e historial |
+| `GET /colombia/modelo` | Ficha del modelo de Colombia: datos, errores y si supera a la línea base |
+| `POST /colombia/en-vivo` | Consulta el buscador en ese momento y guarda el resultado para recalibrar (requiere clave) |
 
 ```bash
 curl -X POST localhost:8000/predict -H 'content-type: application/json' -d '{
@@ -200,7 +234,7 @@ El ETL la copia a la tabla `modelos`, y la API la expone en `/metricas`.
 
 ```bash
 make entorno     # .venv con Python 3.12 y requirements-dev.txt
-make probar      # ruff y 39 pruebas con pytest y TestClient
+make probar      # ruff y 49 pruebas con pytest y TestClient
 make entrenar    # reentrena (unos 3 minutos) y regenera models/ y reports/figuras/
 make cuadernos   # ejecuta los cuadernos de principio a fin
 make articulo    # genera reports/articulo.pdf y reports/presentacion.pdf desde sus HTML
@@ -222,9 +256,9 @@ Las pruebas cubren:
 ```
 recomendador-vuelos/
 ├── datalake/
-│   ├── raw/                CSV de origen y su ficha (LEEME.md)
+│   ├── raw/                CSV abierto de India, tablas de Colombia → EE. UU. (colombia-eeuu/) y sus fichas
 │   └── processed/          lo genera el ETL (no se versiona)
-├── models/                 modelo, ficha y precio esperado de cada opción
+├── models/                 modelo, ficha y precio esperado de cada opción; en colombia/, el modelo de esas rutas
 ├── notebooks/              01 exploración · 02 modelado · 03 evaluación
 ├── reports/                artículo (HTML y PDF), figuras, capturas y propuesta
 ├── services/
@@ -240,69 +274,31 @@ recomendador-vuelos/
 
 ## Límites
 
-- **Alcance de los datos:** 50 días de 2022, un solo sitio de reservas y vuelos de ida dentro de India, con precios en rupias. El modelo no se debe usar para otras rutas, otros años ni otra moneda sin reentrenarlo.
+- **Datos de Colombia:** 633 opciones de un solo día de consulta y cinco fechas de vuelo. Alcanzan para superar a la línea base, no para un modelo fino; la anticipación y la temporada están mezcladas.
+- **Datos de India:** 50 días de 2022, un solo sitio de reservas y vuelos dentro de India, en rupias. Ese modelo valida el método; no se usa para las rutas de Colombia.
 - **El consejo de comprar o esperar:** compara vuelos distintos con distinta anticipación, no la serie de precios de un mismo tiquete. Es una estimación, no una garantía.
 - **Las ofertas:** una opción marcada como oferta puede reflejar algo que el modelo no ve, por ejemplo una tarifa sin equipaje.
 
-## Aplicación a la empresa: Colombia → Estados Unidos
+## Cómo se sigue calibrando
 
-Este trabajo nace de una empresa con sede en Medellín que viaja desde Colombia sobre todo a ciudades de Estados Unidos, empezando por Miami. El modelo entregado **no** sirve todavía para esas rutas: aprendió con vuelos dentro de India, en rupias, y no conoce esas ciudades ni sus aerolíneas. Lo que sí se traslada sin cambios es el método completo:
+El modelo de Colombia mejora con cada búsqueda nueva. El ciclo es este:
 
-- el esquema de una opción de vuelo;
-- la validación agrupada por vuelo;
-- la línea base, los modelos y Optuna;
-- la ficha versionada;
-- la API, el tablero y el recomendador de ofertas.
-
-**Rutas prioritarias:** desde cuatro ciudades colombianas hacia las ciudades de Estados Unidos a las que más viaja la empresa. Son 16 rutas, una por cada pareja origen–destino.
-
-| Origen | Destinos en Estados Unidos |
+| Paso | Cómo |
 |---|---|
-| Medellín (MDE) | Miami (MIA), Fort Lauderdale (FLL), Orlando (MCO), Nueva York (JFK) |
-| Bogotá (BOG) | Miami (MIA), Fort Lauderdale (FLL), Orlando (MCO), Nueva York (JFK) |
-| Cali (CLO) | Miami (MIA), Fort Lauderdale (FLL), Orlando (MCO), Nueva York (JFK) |
-| Cartagena (CTG) | Miami (MIA), Fort Lauderdale (FLL), Orlando (MCO), Nueva York (JFK) |
+| 1 · Recoger | `make colombia-recolectar FECHA=2027-03-10` busca las 16 rutas para esa fecha (requiere la clave del buscador en `SERPAPI_KEY`). La búsqueda en vivo de la interfaz también guarda lo que trae, con un tope diario (`COLOMBIA_TOPE_DIA`, 5 por omisión) |
+| 2 · Derivar | `python -m vuelos.colombia.datos` actualiza las tablas versionadas de `datalake/raw/colombia-eeuu/`. Las respuestas crudas del buscador quedan solo en el equipo |
+| 3 · Recalibrar | `make colombia-entrenar` reentrena y compara contra la línea base con la misma validación |
+| 4 · Servir | Al levantar de nuevo, el ETL carga las opciones con su precio esperado y la API usa el modelo nuevo |
 
-Los destinos se confirman con el historial de viajes de la empresa. Muchas de estas rutas pueden ser con escala, y eso es justo uno de los rasgos que el modelo aprende.
+**Qué falta para un modelo más firme:** más fechas de vuelo, para separar la anticipación de la temporada; recoger las mismas rutas en días distintos, para ver cómo se mueve el precio de un mismo vuelo; y rasgos de temporada y festivos.
 
-| Paso | Qué hace falta |
-|---|---|
-| 1 · Datos | Recolectar a diario las opciones de esas rutas con anticipaciones de 1 a 60 días, con el mismo esquema: aerolínea, escalas, duración, franjas, clase, anticipación y precio en dólares. La fuente es el buscador con licencia que ya usa la empresa |
-| 2 · Volumen | Seis a ocho semanas de recolección. La curva de aprendizaje muestra que con unos 300 vuelos el error todavía baja: hacen falta cientos de vuelos distintos, no solo muchas filas |
-| 3 · Rasgos nuevos | Ciudad de origen y aeropuerto de conexión, temporada y festivos de Colombia y Estados Unidos, y equipaje facturado |
-| 4 · Reentrenar | Adaptar `datos.limpiar` a la nueva fuente y correr `make entrenar`. La validación y la regla de servir el modelo solo si supera a la línea base no cambian |
-| 5 · Integrar | El cotizador de la empresa consulta `/predict` y `/recomendar` y muestra el precio justo y la etiqueta de oferta junto a cada opción |
-
-### Ya funciona: datos reales y búsqueda en vivo
-
-La pestaña **Colombia → EE. UU.** de la interfaz muestra estas 16 rutas con precios reales del buscador de vuelos (Google Flights, vía SerpApi):
-
-- el precio más bajo de hoy por ruta, en un mapa de calor;
-- el rango típico y el nivel de precio;
-- unos 60 días de historial;
-- las opciones ordenadas por cuánto más baratas son de lo esperado.
-
-**Búsqueda en vivo.** Con la clave del buscador (`SERPAPI_KEY=... docker compose up --build`), el botón «Buscar ahora» consulta el buscador en ese momento. Cada respuesta se guarda en `datalake/raw/colombia/` para recalibrar el modelo. Tiene un tope diario (`COLOMBIA_TOPE_DIA`, 5 por omisión). Sin clave, la búsqueda queda apagada y el resto funciona con lo ya recogido.
-
-**Calibración.** `make colombia-recolectar FECHA=2027-02-10` recoge las 16 rutas, y `make colombia-entrenar` recalibra con todo lo acumulado.
-
-**Cómo se valida.** La validación agrupa los itinerarios que comparten algún tramo de vuelo, para que un mismo tramo nunca quede a la vez en entrenamiento y en validación. Si el modelo no supera a la línea base con un intervalo positivo, se sirve la línea base.
-
-**Primer resultado** (170 opciones, 5 dic 2026):
-
-| Método | Error |
-|---|---|
-| Línea base | 124 USD |
-| XGBoost | 122 USD |
-
-Todavía no hay diferencia clara, así que se sirve la línea base. Hacen falta más búsquedas, en más fechas.
-
-**Datos fuera del repositorio.** Las respuestas del buscador y el modelo de Colombia no se versionan: son datos de Google Flights y quedan solo en el equipo de quien los recoge.
+**Sin clave del buscador** todo lo demás funciona: la pestaña usa los datos versionados y la búsqueda en vivo queda apagada.
 
 ## Datos, autoría y referencias
 
-- **Datos:** Bathwal, S. (2022). *Flight Price Prediction* [Conjunto de datos, CC0 1.0]. Kaggle. <https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction>. Columnas, procedencia y huella del archivo en [`datalake/raw/LEEME.md`](datalake/raw/LEEME.md).
+- **Datos de Colombia → Estados Unidos:** búsquedas propias en Google Flights a través de SerpApi, 5 de diciembre de 2026; solo se versionan las tablas derivadas ([detalle](datalake/raw/colombia-eeuu/LEEME.md)).
+- **Datos abiertos del método:** Bathwal, S. (2022). *Flight Price Prediction* [Conjunto de datos, CC0 1.0]. Kaggle. <https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction>. Columnas, procedencia y huella del archivo en [`datalake/raw/LEEME.md`](datalake/raw/LEEME.md).
 - **Autora:** Natalia Patricia Remolina Rodríguez.
-- **Presentación del trabajo final:** [`reports/presentacion.pdf`](reports/presentacion.pdf), 13 diapositivas; se regenera con `make articulo` desde [`reports/presentacion.html`](reports/presentacion.html).
+- **Presentación del trabajo final:** [`reports/presentacion.pdf`](reports/presentacion.pdf), 14 diapositivas; se regenera con `make articulo` desde [`reports/presentacion.html`](reports/presentacion.html).
 - **Propuesta y cambio de alcance:** [`reports/propuesta.md`](reports/propuesta.md).
 - **Referencias del método** (XGBoost, Optuna, SHAP, validación agrupada y otras): sección 7 del [artículo](reports/articulo.pdf).

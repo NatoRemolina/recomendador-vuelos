@@ -13,18 +13,29 @@ def _filas(df: pd.DataFrame, columnas: list[str]) -> list[dict]:
     return tabla.where(tabla.notna(), None).to_dict("records")
 
 
-def guardar(motor: Engine, opciones: pd.DataFrame, historial: pd.DataFrame, resumen: pd.DataFrame, fuente: str) -> int:
-    """Inserta lo que no exista todavía. Devuelve cuántas opciones nuevas entraron."""
+def guardar(
+    motor: Engine, opciones: pd.DataFrame, historial: pd.DataFrame, resumen: pd.DataFrame, fuente: str,
+    actualizar: bool = False,
+) -> int:
+    """Inserta lo que no exista todavía y devuelve cuántas opciones nuevas entraron.
+
+    Con `actualizar`, las que ya existían se reescriben: así el ETL deja al día su precio esperado
+    cuando el modelo se recalibra.
+    """
     db.crear_tablas(motor)
     nuevas = 0
     with motor.begin() as conn:
         if not opciones.empty:
-            existentes = {i for (i,) in conn.execute(select(db.vuelos_colombia.c.id).where(
-                db.vuelos_colombia.c.id.in_(opciones["id"].tolist())))}
+            ids = opciones["id"].tolist()
+            existentes = {i for (i,) in conn.execute(select(db.vuelos_colombia.c.id))} & set(ids)
+            nuevas_n = len(ids) - len(existentes)
+            if actualizar and existentes:
+                conn.execute(delete(db.vuelos_colombia).where(db.vuelos_colombia.c.id.in_(sorted(existentes))))
+                existentes = set()
             faltan = opciones[~opciones["id"].isin(existentes)].assign(fuente=fuente)
             if not faltan.empty:
                 conn.execute(insert(db.vuelos_colombia), _filas(faltan, COLUMNAS))
-                nuevas = len(faltan)
+            nuevas = nuevas_n
         for tabla, df, llave in (
             (db.historial_colombia, historial, ["origen", "destino", "fecha_vuelo", "dia"]),
             (db.resumen_colombia, resumen, ["origen", "destino", "fecha_vuelo", "consultado"]),

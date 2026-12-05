@@ -85,13 +85,14 @@ def registrar_ficha(motor: Engine, dir_modelos: Path = MODELOS) -> str:
 
 
 def cargar_colombia(motor: Engine, carpeta: Path = datos_colombia.CARPETA, dir_modelos: Path = MODELOS) -> str:
-    """Rutas Colombia → Estados Unidos: solo si hay respuestas del buscador guardadas en el equipo."""
-    if not carpeta.exists() or not any(carpeta.glob("*.json")):
-        return "sin datos del buscador"
-    opciones, historial, resumen = datos_colombia.leer(carpeta)
+    """Rutas Colombia → Estados Unidos: las tablas versionadas más lo que el buscador haya dejado en el equipo."""
+    opciones, historial, resumen = datos_colombia.cargar(carpeta)
+    if opciones.empty:
+        return "sin datos"
     archivo = dir_modelos / "colombia" / "precio_esperado.parquet"
     esperado = pd.read_parquet(archivo) if archivo.exists() else None
-    nuevas = almacen.guardar(motor, almacen.con_esperado(opciones, esperado), historial, resumen, "recolector")
+    listas = almacen.con_esperado(opciones, esperado)
+    nuevas = almacen.guardar(motor, listas, historial, resumen, "catalogo", actualizar=True)
     return f"{nuevas} opciones nuevas de {len(opciones)}"
 
 

@@ -63,15 +63,16 @@ def rupias(valor) -> str:
 
 st.title("Precio justo de vuelos")
 st.caption(
-    "Estima cuánto debería costar un vuelo nacional en India, aconseja cuándo comprar y señala las ofertas. "
-    "Datos: 300 153 opciones de Ease My Trip (feb–mar 2022, licencia CC0). Precios en rupias (INR)."
+    "Estima cuánto debería costar un vuelo, señala las ofertas y aconseja cuándo comprar. "
+    "Foco: rutas de Colombia a Estados Unidos, con precios reales en dólares. "
+    "El método se validó antes con 300 153 vuelos de India (Ease My Trip, 2022, licencia CC0, en rupias)."
 )
 salud = pedir("GET", "/health")
 if salud and not salud["modelo"]:
     st.warning("La API no tiene modelo cargado: ejecuta `make entrenar` y reinicia la API.")
 
-precio_tab, ofertas_tab, colombia_tab, tablero_tab = st.tabs(
-    ["Precio justo", "Ofertas", "Colombia → EE. UU.", "Tablero"]
+colombia_tab, precio_tab, ofertas_tab, tablero_tab = st.tabs(
+    ["Colombia → EE. UU.", "Precio justo (India)", "Ofertas (India)", "Tablero del método"]
 )
 
 with precio_tab:
@@ -173,7 +174,13 @@ with colombia_tab:
     st.markdown("Rutas de la empresa desde **Medellín, Bogotá, Cali y Cartagena** hacia **Miami, Fort Lauderdale, "
                 "Orlando y Nueva York**, con precios reales del buscador de vuelos en dólares, "
                 "solo ida y clase económica.")
-    rutas_co = pedir("GET", "/colombia/rutas")
+    inicio_co = pedir("GET", "/colombia/rutas") or {}
+    fechas_co = inicio_co.get("fechas", [])
+    fecha_co = None
+    if fechas_co:
+        fecha_co = st.selectbox("Fecha de vuelo", fechas_co, index=fechas_co.index(inicio_co["fecha_vuelo"]),
+                                key="co_fecha", format_func=lambda f: pd.Timestamp(f).strftime("%d/%m/%Y"))
+    rutas_co = pedir("GET", "/colombia/rutas", params={"fecha_vuelo": fecha_co} if fecha_co else None)
     modelo_co = pedir("GET", "/colombia/modelo")
     if rutas_co and not any(r["opciones"] for r in rutas_co["rutas"]):
         st.info("Todavía no hay datos de estas rutas. Se recogen con `python -m vuelos.colombia.recolectar` "
@@ -194,7 +201,7 @@ with colombia_tab:
             text=alt.Text("precio_mas_bajo:Q", format="$,.0f"),
             color=alt.condition("datum.precio_mas_bajo > 450", alt.value("white"), alt.value("#1d1d1f")),
         )
-        st.altair_chart((celdas + texto).properties(height=220, title="Precio más bajo de hoy por ruta (US$)"),
+        st.altair_chart((celdas + texto).properties(height=220, title="Precio más bajo por ruta para esa fecha (US$)"),
                         use_container_width=True)
 
         c1, c2 = st.columns(2)
@@ -207,10 +214,11 @@ with colombia_tab:
                   if fila["tipico_min"] is not None else "—")
         m3.metric("Nivel de precio", NIVELES.get(fila["nivel"], "—"))
         m4.metric("Consultado", fila["consultado"] or "—")
-        if fila["fecha_vuelo"]:
-            st.caption(f"Vuelo del {fila['fecha_vuelo']}, solo ida, clase económica.")
+        st.caption(f"Vuelo del {pd.Timestamp(rutas_co['fecha_vuelo']).strftime('%d/%m/%Y')}, solo ida, "
+                   "clase económica.")
 
-        hist = pedir("GET", "/colombia/historial", params={"origen": origen_co, "destino": destino_co})
+        hist = pedir("GET", "/colombia/historial", params={"origen": origen_co, "destino": destino_co,
+                                                           "fecha_vuelo": rutas_co["fecha_vuelo"]})
         if hist and hist["puntos"]:
             puntos = pd.DataFrame(hist["puntos"])
             linea = alt.Chart(puntos).mark_line(color=AZUL, strokeWidth=2).encode(
@@ -225,7 +233,8 @@ with colombia_tab:
             st.caption("Historial del buscador: el precio más bajo de la ruta para esa fecha de vuelo, día a día. "
                        "La franja gris es el rango típico.")
 
-        ops = pedir("GET", "/colombia/opciones", params={"origen": origen_co, "destino": destino_co, "top": 20})
+        ops = pedir("GET", "/colombia/opciones", params={"origen": origen_co, "destino": destino_co,
+                                                         "fecha_vuelo": rutas_co["fecha_vuelo"], "top": 20})
         if ops and ops["opciones"]:
             tabla_co = pd.DataFrame(ops["opciones"])
             tabla_co["descuento"] = (tabla_co["descuento"] * 100).round(1)
@@ -237,6 +246,73 @@ with colombia_tab:
                 "salida": "Sale", "llegada": "Llega", "escalas": "Escalas", "duracion_h": "Horas",
                 "precio": "US$", "precio_esperado": "Esperado", "descuento": "Descuento %", "etiqueta": "Etiqueta"}),
                 hide_index=True, use_container_width=True)
+
+    if modelo_co and modelo_co["disponible"]:
+        ficha_co = modelo_co["ficha"]
+        st.subheader("¿Cuánto debería costar?")
+        with st.form("precio_colombia"):
+            p1, p2, p3, p4 = st.columns(4)
+            pc_origen = p1.selectbox("Origen", list(ORIGENES_CO), format_func=ORIGENES_CO.get, key="pc_origen")
+            pc_destino = p2.selectbox("Destino", list(DESTINOS_US), format_func=DESTINOS_US.get, key="pc_destino")
+            aerolineas_co = ficha_co.get("aerolineas", ["Avianca"])
+            pc_aerolinea = p3.selectbox(
+                "Aerolínea", aerolineas_co, key="pc_aerolinea",
+                index=aerolineas_co.index("Avianca") if "Avianca" in aerolineas_co else 0)
+            pc_escalas = p4.radio("Escalas", list(ESCALAS), horizontal=True, key="pc_escalas")
+            p5, p6, p7, p8 = st.columns(4)
+            pc_salida = p5.selectbox("Sale en la", FRANJAS, index=1, key="pc_salida")
+            pc_llegada = p6.selectbox("Llega en la", FRANJAS, index=2, key="pc_llegada")
+            pc_duracion = p7.number_input("Duración total (horas)", min_value=1.0, max_value=60.0, value=4.0,
+                                          step=0.25, key="pc_duracion")
+            pc_dias = p8.slider("Días de anticipación", 1, 120, 30, key="pc_dias")
+            estimar_co = st.form_submit_button("Estimar precio en dólares", type="primary")
+        if estimar_co:
+            pred = pedir("POST", "/colombia/predict", json={
+                "origen": pc_origen, "destino": pc_destino, "aerolinea": pc_aerolinea, "salida": pc_salida,
+                "llegada": pc_llegada, "escalas": ESCALAS[pc_escalas], "duracion_h": pc_duracion,
+                "dias_anticipacion": pc_dias})
+            if pred:
+                r1, r2 = st.columns([1, 2])
+                r1.metric("Precio esperado", dolares(pred["precio_esperado"]))
+                r2.write(f"Rango probable (80 %): **{dolares(pred['intervalo_80'][0])}** a "
+                         f"**{dolares(pred['intervalo_80'][1])}**.")
+                r2.caption(f"Modelo {pred['version_modelo']} ({NOMBRES_METODO.get(pred['modelo'], pred['modelo'])}) · "
+                           f"predicción #{pred['prediccion_id']}")
+
+        st.subheader("Modelo de estas rutas")
+        filas_co = []
+        for nombre, r in ficha_co["metodos"].items():
+            mae, bajo, alto = r["mae_ic95"]
+            filas_co.append({"Método": NOMBRES_METODO.get(nombre, nombre),
+                             "grupo": "Línea base" if nombre == "linea_base" else "Modelo",
+                             "MAE": mae, "bajo": bajo, "alto": alto,
+                             "MAPE %": r["fuera_de_pliegue"]["mape"]})
+        tabla_m = pd.DataFrame(filas_co)
+        barras_m = alt.Chart(tabla_m).mark_bar().encode(
+            y=alt.Y("Método:N", sort=None, title=None),
+            x=alt.X("MAE:Q", title="Error absoluto medio en validación cruzada (US$), con IC 95 %"),
+            color=alt.Color("grupo:N", scale=alt.Scale(domain=["Línea base", "Modelo"], range=[GRIS, AZUL]),
+                            title=None),
+        )
+        bigotes_m = alt.Chart(tabla_m).mark_errorbar().encode(
+            y=alt.Y("Método:N", sort=None),
+            x=alt.X("bajo:Q", title="Error absoluto medio en validación cruzada (US$), con IC 95 %"),
+            x2="alto:Q",
+        )
+        st.altair_chart((barras_m + bigotes_m).properties(height=200), use_container_width=True)
+        base_mae = ficha_co["metodos"]["linea_base"]["mae_ic95"][0]
+        mejor_co = ficha_co["metodos"][ficha_co["mejor"]]
+        red = mejor_co.get("reduccion_vs_base_ic95", [0, 0, 0])
+        st.caption(
+            f"{ficha_co['datos']['opciones']} opciones de {ficha_co['datos']['rutas']} rutas y "
+            f"{len(ficha_co['datos']['fechas_de_vuelo'])} fechas de vuelo. Validación cruzada de 5 pliegues agrupada "
+            f"por tramos compartidos. La línea base se equivoca {base_mae:.0f} US$ y el mejor modelo "
+            f"{mejor_co['mae_ic95'][0]:.0f} US$: {red[0]:.0%} menos (IC 95 %: {red[1]:.0%} a {red[2]:.0%}). "
+            + ("Se sirve el modelo. " if ficha_co["supera_linea_base"] else
+               "Todavía no la supera con claridad, así que se sirve la línea base. ")
+            + "Con pocas fechas, la anticipación y la temporada están mezcladas: "
+            "cada búsqueda nueva ayuda a separarlas."
+        )
 
     st.subheader("Búsqueda en vivo")
     if rutas_co and not rutas_co["en_vivo"]:
@@ -265,19 +341,6 @@ with colombia_tab:
                 st.dataframe(vivo_df[["posicion", "aerolinea", "vuelo", "escalas", "duracion_h", "precio",
                                       "precio_esperado", "descuento", "etiqueta"]], hide_index=True,
                              use_container_width=True)
-
-    if modelo_co and modelo_co["disponible"]:
-        f = modelo_co["ficha"]
-        base_mae = f["metodos"]["linea_base"]["mae_ic95"]
-        mejor = f["metodos"][f["mejor"]]
-        st.caption(
-            f"Modelo de estas rutas ({f['version']}): {f['datos']['opciones']} opciones de "
-            f"{f['datos']['rutas']} rutas. Error de la línea base {base_mae[0]:.0f} US$ y del mejor modelo "
-            f"({f['mejor']}) {mejor['mae_ic95'][0]:.0f} US$ en validación cruzada agrupada por tramos. "
-            + ("Lo supera, así que se sirve el modelo." if f["supera_linea_base"] else
-               "Todavía no la supera con claridad, así que se sirve la línea base. "
-               "Cada búsqueda nueva suma datos para recalibrar.")
-        )
 
 with tablero_tab:
     st.subheader("Recomendaciones")

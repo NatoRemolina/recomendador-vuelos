@@ -1,0 +1,634 @@
+id,consultado,fecha_vuelo,origen,destino,aerolinea,vuelo,salida,llegada,escalas,conexiones,clase,duracion_h,dias_anticipacion,precio
+d618943a7ac71800,2026-12-05,2026-12-12,BOG,FLL,Avianca,AV 9354 · AV 190,madrugada,tarde,1,MDE,economica,8.0,7,403
+119d3c68cc813643,2026-12-05,2026-12-12,BOG,FLL,United,UA 269 · UA 2037,mañana,noche,1,EWR,economica,11.5,7,449
+28467cffe2429953,2026-12-05,2026-12-12,BOG,FLL,COPA,CM 412 · CM 265,mañana,tarde,1,PTY,economica,6.7,7,449
+457b65e201ed95d7,2026-12-05,2026-12-12,BOG,FLL,Avianca,AV 66,tarde,atardecer,0,,economica,3.92,7,482
+135c7350799465f8,2026-12-05,2026-12-12,BOG,FLL,Avianca,AV 36,mañana,tarde,0,,economica,3.92,7,507
+f160b00524d1e355,2026-12-05,2026-12-12,BOG,FLL,Delta,DL 983 · DL 1229,tarde,trasnoche,1,ATL,economica,8.83,7,508
+9378ff3afcd25e91,2026-12-05,2026-12-12,BOG,FLL,United,UA 206 · UA 2261,trasnoche,mañana,1,IAH,economica,9.55,7,513
+59cc0559a8b8623c,2026-12-05,2026-12-12,BOG,FLL,Avianca,AV 9302 · AV 190,mañana,tarde,1,MDE,economica,6.08,7,553
+f2a89ef7fc9b6223,2026-12-05,2026-12-12,BOG,FLL,Avianca,AV 9332 · AV 190,mañana,tarde,1,MDE,economica,5.83,7,604
+5726830d980827bc,2026-12-05,2026-12-12,BOG,JFK,Delta,DL 983 · DL 2386,tarde,trasnoche,1,ATL,economica,9.08,7,649
+96e324f5895e1815,2026-12-05,2026-12-12,BOG,JFK,Delta,DL 980 · DL 2378,mañana,noche,1,ATL,economica,11.4,7,649
+c9408d85862a3808,2026-12-05,2026-12-12,BOG,JFK,Varias,LA 4402 · DL 2106,mañana,noche,1,MIA,economica,10.15,7,649
+3887122d68bd8fcf,2026-12-05,2026-12-12,BOG,JFK,Varias,LA 4408 · DL 1024,mañana,atardecer,1,MCO,economica,9.35,7,662
+b9e9bceb4cbeea29,2026-12-05,2026-12-12,BOG,JFK,COPA,CM 414 · CM 808,atardecer,trasnoche,1,PTY,economica,8.85,7,683
+8ad0dcda0468c97f,2026-12-05,2026-12-12,BOG,JFK,COPA,CM 837 · CM 809,madrugada,tarde,1,PTY,economica,8.2,7,731
+c482bbeacf69bfd2,2026-12-05,2026-12-12,BOG,JFK,COPA,CM 412 · CM 813,mañana,atardecer,1,PTY,economica,8.62,7,731
+e040b849e4c29159,2026-12-05,2026-12-12,BOG,JFK,COPA,CM 275 · CM 804,atardecer,trasnoche,1,PTY,economica,8.33,7,731
+1f749941f48e1156,2026-12-05,2026-12-12,BOG,JFK,Avianca,AV 210,madrugada,tarde,0,,economica,5.92,7,765
+8f4ce5584d739727,2026-12-05,2026-12-12,BOG,JFK,Avianca,AV 20,noche,madrugada,0,,economica,5.92,7,765
+d7398b761d3aff95,2026-12-05,2026-12-12,BOG,JFK,Avianca,AV 244,atardecer,noche,0,,economica,5.92,7,765
+2b71fbde2aa5a133,2026-12-05,2026-12-12,BOG,MCO,LATAM,LA 4408,mañana,tarde,0,,economica,4.25,7,403
+085211a3d64c6778,2026-12-05,2026-12-12,BOG,MCO,COPA,CM 412 · CM 478,mañana,tarde,1,PTY,economica,6.9,7,410
+0db0d18308b94dcb,2026-12-05,2026-12-12,BOG,MCO,Avianca,AV 118,atardecer,noche,0,,economica,4.25,7,440
+3ba5f0a5ed11cf47,2026-12-05,2026-12-12,BOG,MCO,Avianca,AV 216,mañana,tarde,0,,economica,4.25,7,440
+969fe7a4d2b0858b,2026-12-05,2026-12-12,BOG,MCO,Avianca,AV 28,mañana,tarde,0,,economica,4.25,7,440
+87915fbdfd3eff17,2026-12-05,2026-12-12,BOG,MCO,Avianca,AV 9336 · AV 202,mañana,atardecer,1,MDE,economica,6.08,7,449
+5b2ea324cc5f953e,2026-12-05,2026-12-12,BOG,MCO,LATAM,LA 4406,mañana,tarde,0,,economica,4.25,7,546
+1a5e24b4c5f0c22a,2026-12-05,2026-12-12,BOG,MIA,Arajet,DM 1503 · DM 2104,mañana,atardecer,1,SDQ,economica,6.83,7,299
+7e55905329d3c4d4,2026-12-05,2026-12-12,BOG,MIA,Avianca,AV 6,noche,trasnoche,0,,economica,4.0,7,394
+9965bfe27bd6dabe,2026-12-05,2026-12-12,BOG,MIA,Avianca,AV 4,tarde,atardecer,0,,economica,4.0,7,394
+b15b7ecd45c27a9d,2026-12-05,2026-12-12,BOG,MIA,Avianca,AV 126,madrugada,mañana,0,,economica,4.0,7,394
+f58085bce909c5d6,2026-12-05,2026-12-12,BOG,MIA,Avianca,AV 8,noche,trasnoche,0,,economica,3.83,7,394
+0ba676025bcc3ee9,2026-12-05,2026-12-12,BOG,MIA,Avianca,AV 366 · AV 310,madrugada,mañana,1,SAL,economica,6.67,7,395
+12ab535b3759492b,2026-12-05,2026-12-12,BOG,MIA,Avianca,AV 9534 · AV 2,mañana,atardecer,1,BAQ,economica,8.83,7,404
+0acee40b82ae14fd,2026-12-05,2026-12-12,BOG,MIA,COPA,CM 412 · CM 485,mañana,tarde,1,PTY,economica,6.98,7,445
+81b8346783fd96f9,2026-12-05,2026-12-12,BOG,MIA,COPA,CM 244 · CM 427,tarde,noche,1,PTY,economica,6.87,7,445
+ab00dfb79cb1256d,2026-12-05,2026-12-12,BOG,MIA,COPA,CM 414 · CM 432,atardecer,trasnoche,1,PTY,economica,6.5,7,445
+8eadaa378cc07b83,2026-12-05,2026-12-12,BOG,MIA,LATAM,LA 4402,mañana,tarde,0,,economica,4.0,7,446
+b84d580e1fb4fdc5,2026-12-05,2026-12-12,BOG,MIA,American,AA 1130,madrugada,mañana,0,,economica,4.03,7,452
+e48def8ebfbf1393,2026-12-05,2026-12-12,BOG,MIA,American,AA 916,tarde,atardecer,0,,economica,4.08,7,452
+f8060159b1b290fe,2026-12-05,2026-12-12,BOG,MIA,American,AA 926,tarde,atardecer,0,,economica,4.08,7,452
+02969703d51f8345,2026-12-05,2026-12-12,BOG,MIA,LATAM,LA 4400,mañana,tarde,0,,economica,3.92,7,534
+5288be5d8fae6943,2026-12-05,2026-12-12,BOG,MIA,Emirates,EK 214,atardecer,noche,0,,economica,3.92,7,541
+1d4298bcab6c70c1,2026-12-05,2026-12-12,CLO,FLL,Avianca,AV 9220 · AV 36,noche,tarde,1,BOG,economica,14.25,7,256
+8e106ae1a0589ae0,2026-12-05,2026-12-12,CLO,FLL,Avianca,AV 9366 · AV 66,mañana,atardecer,1,BOG,economica,7.08,7,256
+e97441fbcd7e9472,2026-12-05,2026-12-12,CLO,FLL,Avianca,AV 9238 · AV 36,madrugada,tarde,1,BOG,economica,7.33,7,256
+1a221a116f1700d9,2026-12-05,2026-12-12,CLO,FLL,JetBlue,B6 1540,tarde,atardecer,0,,economica,3.85,7,266
+c1fe52a851c84dfa,2026-12-05,2026-12-12,CLO,FLL,COPA,CM 842 · CM 265,mañana,tarde,1,PTY,economica,6.7,7,307
+02e34571389f8998,2026-12-05,2026-12-12,CLO,FLL,COPA,CM 247 · CM 265,tarde,tarde,1,PTY,economica,24.17,7,421
+0745744ed00ecfe9,2026-12-05,2026-12-12,CLO,FLL,Varias,AV 9220 · UA 206 · UA 2261,noche,mañana,2,BOG · IAH,economica,12.55,7,452
+1a3c66441e234a31,2026-12-05,2026-12-12,CLO,FLL,Avianca,AV 9218 · AV 9302 · AV 190,madrugada,tarde,2,BOG · MDE,economica,9.0,7,732
+2c7c286114966376,2026-12-05,2026-12-12,CLO,JFK,American,AA 1142 · AA 1717,madrugada,atardecer,1,MIA,economica,10.5,7,283
+ded6de404829690d,2026-12-05,2026-12-12,CLO,JFK,COPA,CM 308 · CM 808,tarde,trasnoche,1,PTY,economica,14.95,7,299
+aaa2ba236735677b,2026-12-05,2026-12-12,CLO,JFK,COPA,CM 322 · CM 809,madrugada,tarde,1,PTY,economica,8.32,7,303
+ce2f6f8f8ae3f2a8,2026-12-05,2026-12-12,CLO,JFK,COPA,CM 247 · CM 804,tarde,trasnoche,1,PTY,economica,9.8,7,303
+a8a231b839e66d71,2026-12-05,2026-12-12,CLO,JFK,COPA,CM 842 · CM 813,mañana,atardecer,1,PTY,economica,8.62,7,430
+e1c809c306f08c36,2026-12-05,2026-12-12,CLO,JFK,American,AA 920 · AA 2077,tarde,trasnoche,1,MIA,economica,9.57,7,434
+d917e78ded69b705,2026-12-05,2026-12-12,CLO,JFK,Aeromexico,AM 755 · AM 404,mañana,noche,1,MEX,economica,15.32,7,629
+8d71a84aeb5df34b,2026-12-05,2026-12-12,CLO,JFK,Varias,LA 4064 · LA 4402 · DL 2106,madrugada,noche,2,BOG · MIA,economica,13.15,7,712
+558c5933069b7599,2026-12-05,2026-12-12,CLO,JFK,Avianca,AV 9468 · AV 42,tarde,madrugada,1,MDE,economica,13.25,7,815
+a868f1b9cd1a678c,2026-12-05,2026-12-12,CLO,JFK,Avianca,AV 9384 · AV 42,noche,madrugada,1,MDE,economica,7.92,7,829
+81a873ec78473114,2026-12-05,2026-12-12,CLO,JFK,JetBlue,B6 1540 · B6 2,tarde,noche,1,FLL,economica,8.72,7,858
+59cfb6d282fca3b4,2026-12-05,2026-12-12,CLO,MCO,LATAM,LA 4060 · LA 4406,madrugada,tarde,1,BOG,economica,7.67,7,312
+857e122fcd385927,2026-12-05,2026-12-12,CLO,MCO,LATAM,LA 4064 · LA 4408,madrugada,tarde,1,BOG,economica,7.0,7,312
+cb71fcff6eacd318,2026-12-05,2026-12-12,CLO,MCO,JetBlue,B6 1540 · B6 1948,tarde,noche,1,FLL,economica,7.3,7,313
+03aaee98ce4c84dc,2026-12-05,2026-12-12,CLO,MCO,Avianca,AV 8454 · AV 216,madrugada,tarde,1,BOG,economica,7.5,7,316
+bdb138275e0f898f,2026-12-05,2026-12-12,CLO,MCO,Avianca,AV 9204 · AV 118,tarde,noche,1,BOG,economica,7.75,7,316
+30c26806637cb697,2026-12-05,2026-12-12,CLO,MCO,COPA,CM 322 · CM 805,madrugada,mañana,1,PTY,economica,6.37,7,318
+978d19fbb52560e2,2026-12-05,2026-12-12,CLO,MCO,COPA,CM 247 · CM 434,tarde,noche,1,PTY,economica,7.17,7,318
+ba4b474249887ee8,2026-12-05,2026-12-12,CLO,MCO,Avianca,AV 9382 · AV 202,mañana,atardecer,1,MDE,economica,7.17,7,323
+44c5033711620397,2026-12-05,2026-12-12,CLO,MCO,Avianca,AV 9238 · AV 28,madrugada,tarde,1,BOG,economica,7.17,7,375
+01f061c11c26e288,2026-12-05,2026-12-12,CLO,MCO,COPA,CM 247 · CM 285,tarde,noche,1,PTY,economica,6.82,7,411
+1be6f3b5de5ee010,2026-12-05,2026-12-12,CLO,MIA,COPA,CM 842 · CM 485,mañana,tarde,1,PTY,economica,6.98,7,271
+5d13787515a9c7e8,2026-12-05,2026-12-12,CLO,MIA,COPA,CM 308 · CM 240,tarde,atardecer,1,PTY,economica,7.08,7,271
+9eaae7ec84e4e54c,2026-12-05,2026-12-12,CLO,MIA,COPA,CM 322 · CM 226,madrugada,mañana,1,PTY,economica,6.78,7,271
+8097bcd76f98fcb8,2026-12-05,2026-12-12,CLO,MIA,LATAM,LA 4064 · LA 4402,madrugada,tarde,1,BOG,economica,7.0,7,314
+cfaf3858197a40e5,2026-12-05,2026-12-12,CLO,MIA,LATAM,LA 4060 · LA 4400,madrugada,tarde,1,BOG,economica,6.92,7,314
+6f4887c83f40cce5,2026-12-05,2026-12-12,CLO,MIA,COPA,CM 247 · CM 441,tarde,noche,1,PTY,economica,6.42,7,319
+08e9cb2f77fe75b3,2026-12-05,2026-12-12,CLO,MIA,Avianca,AV 8596 · AV 6,tarde,trasnoche,1,BOG,economica,8.75,7,345
+6e4cd0807cc7dc4f,2026-12-05,2026-12-12,CLO,MIA,Avianca,AV 8418 · AV 4,mañana,atardecer,1,BOG,economica,8.17,7,345
+802e88e829de04ea,2026-12-05,2026-12-12,CLO,MIA,Avianca,AV 9566 · AV 8,atardecer,trasnoche,1,BOG,economica,8.17,7,345
+61ecf206d23d9cf1,2026-12-05,2026-12-12,CLO,MIA,Avianca,AV 8448 · AV 30,madrugada,tarde,1,MDE,economica,9.5,7,351
+8496861a2d5cbc05,2026-12-05,2026-12-12,CLO,MIA,Avianca,AV 9384 · AV 32,noche,trasnoche,1,MDE,economica,7.0,7,351
+93775a1722241590,2026-12-05,2026-12-12,CLO,MIA,American,AA 920,tarde,atardecer,0,,economica,3.95,7,545
+9dcbd145e153db74,2026-12-05,2026-12-12,CLO,MIA,American,AA 1142,madrugada,mañana,0,,economica,3.92,7,545
+7c8fd6dabdc88bd5,2026-12-05,2026-12-12,CLO,MIA,COPA,CM 247 · CM 427,tarde,noche,1,PTY,economica,6.17,7,546
+3026393b46f4ae31,2026-12-05,2026-12-12,CTG,FLL,Avianca,AV 8423 · AV 66,mañana,atardecer,1,BOG,economica,8.25,7,303
+dd2d3d199601187f,2026-12-05,2026-12-12,CTG,FLL,Avianca,AV 9541 · AV 36,madrugada,tarde,1,BOG,economica,7.25,7,303
+ff1e0cf757a1ca29,2026-12-05,2026-12-12,CTG,FLL,Avianca,AV 9517 · AV 36,noche,tarde,1,BOG,economica,14.58,7,303
+187285a0d6277ec7,2026-12-05,2026-12-12,CTG,FLL,Avianca,AV 8551 · AV 190,mañana,tarde,1,MDE,economica,6.5,7,306
+2eb611565b74807f,2026-12-05,2026-12-12,CTG,FLL,Avianca,AV 8499 · AV 190,noche,tarde,1,MDE,economica,16.58,7,315
+52d34812f992a204,2026-12-05,2026-12-12,CTG,FLL,JetBlue,B6 1784,tarde,atardecer,0,,economica,3.07,7,328
+ee5e60561fd28399,2026-12-05,2026-12-12,CTG,FLL,COPA,CM 160 · CM 265,mañana,tarde,1,PTY,economica,5.78,7,450
+d408afd8beea7ac2,2026-12-05,2026-12-12,CTG,FLL,COPA,CM 365 · CM 265,tarde,tarde,1,PTY,economica,24.28,7,522
+d6d12ec59f6643ec,2026-12-05,2026-12-12,CTG,JFK,JetBlue,B6 1784 · B6 2,tarde,noche,1,FLL,economica,10.03,7,417
+97b57191765fb117,2026-12-05,2026-12-12,CTG,JFK,Varias,LA 4111 · LA 4402 · DL 2106,madrugada,noche,2,BOG · MIA,economica,16.23,7,420
+72a739f0ce18b681,2026-12-05,2026-12-12,CTG,JFK,American,AA 2168 · AA 2077,atardecer,trasnoche,1,MIA,economica,8.35,7,422
+89fc388af1e828d5,2026-12-05,2026-12-12,CTG,JFK,American,AA 2170 · AA 1357,tarde,noche,1,MIA,economica,8.38,7,422
+e5086926af08b848,2026-12-05,2026-12-12,CTG,JFK,JetBlue,B6 1784 · B6 702,tarde,noche,1,FLL,economica,7.75,7,427
+70fa08b6d94ef94a,2026-12-05,2026-12-12,CTG,JFK,COPA,CM 453 · CM 808,tarde,trasnoche,1,PTY,economica,14.9,7,440
+13567eceae3d17a7,2026-12-05,2026-12-12,CTG,JFK,COPA,CM 365 · CM 804,tarde,trasnoche,1,PTY,economica,9.92,7,488
+1cce6c3af9b950f8,2026-12-05,2026-12-12,CTG,JFK,COPA,CM 160 · CM 813,mañana,atardecer,1,PTY,economica,7.7,7,488
+270f40b5e55e1007,2026-12-05,2026-12-12,CTG,JFK,JetBlue,B6 1532,tarde,noche,0,,economica,5.02,7,511
+63a9b44541484f98,2026-12-05,2026-12-12,CTG,JFK,Avianca,AV 9267 · AV 42,noche,madrugada,1,MDE,economica,8.0,7,853
+62de1567d092edba,2026-12-05,2026-12-12,CTG,MCO,American,AA 2168 · AA 2822 · AA 713,atardecer,mañana,2,MIA · CLT,economica,19.18,7,317
+acd92a44ce273e84,2026-12-05,2026-12-12,CTG,MCO,JetBlue,B6 1784 · B6 1948,tarde,noche,1,FLL,economica,8.62,7,335
+38fde4f8304f589e,2026-12-05,2026-12-12,CTG,MCO,Avianca,AV 9785 · AV 216,madrugada,tarde,1,BOG,economica,8.25,7,370
+46621b54d62ca764,2026-12-05,2026-12-12,CTG,MCO,Avianca,AV 9795 · AV 28,madrugada,tarde,1,BOG,economica,7.83,7,370
+86b5083972d4a3b3,2026-12-05,2026-12-12,CTG,MCO,Avianca,AV 8559 · AV 118,tarde,noche,1,BOG,economica,8.5,7,370
+91a8b91bda6bd344,2026-12-05,2026-12-12,CTG,MCO,Avianca,AV 9753 · AV 202,mañana,atardecer,1,MDE,economica,8.17,7,372
+f3f78d8259d2f5bf,2026-12-05,2026-12-12,CTG,MCO,American,AA 2168 · AA 3251,atardecer,noche,1,MIA,economica,6.12,7,500
+1c0e90300871a6ce,2026-12-05,2026-12-12,CTG,MCO,LATAM,LA 4111 · LA 4406,madrugada,tarde,1,BOG,economica,8.5,7,545
+cba4bf0d5dfb40de,2026-12-05,2026-12-12,CTG,MCO,Varias,LA 2391 · DL 150 · DL 1213,atardecer,mañana,2,LIM · ATL,economica,16.33,7,548
+45ecf857220451e5,2026-12-05,2026-12-12,CTG,MCO,COPA,CM 203 · CM 867,madrugada,tarde,1,PTY,economica,6.4,7,550
+a370b3a386bf6827,2026-12-05,2026-12-12,CTG,MCO,COPA,CM 160 · CM 478,mañana,tarde,1,PTY,economica,5.98,7,622
+15707a69bd0698d5,2026-12-05,2026-12-12,CTG,MIA,Avianca,AV 8423 · AV 4,mañana,atardecer,1,BOG,economica,7.67,7,301
+630180c77b4a376a,2026-12-05,2026-12-12,CTG,MIA,Avianca,AV 9547 · AV 6,atardecer,trasnoche,1,BOG,economica,7.83,7,301
+71acf677365a75f7,2026-12-05,2026-12-12,CTG,MIA,Avianca,AV 9517 · AV 126,noche,mañana,1,BOG,economica,13.5,7,301
+450bc54c2dd73291,2026-12-05,2026-12-12,CTG,MIA,Avianca,AV 8551 · AV 30,mañana,tarde,1,MDE,economica,6.0,7,303
+4745c89342e0cdd4,2026-12-05,2026-12-12,CTG,MIA,Avianca,AV 9267 · AV 32,noche,trasnoche,1,MDE,economica,7.08,7,303
+fe3dbd613c4af467,2026-12-05,2026-12-12,CTG,MIA,LATAM,LA 4111 · LA 4402,madrugada,tarde,1,BOG,economica,10.08,7,331
+82c32f3f07a13589,2026-12-05,2026-12-12,CTG,MIA,American,AA 2168,atardecer,atardecer,0,,economica,3.03,7,375
+d9f42b02d92c1ba8,2026-12-05,2026-12-12,CTG,MIA,LATAM,LA 4111 · LA 4400,madrugada,tarde,1,BOG,economica,7.75,7,381
+0dadb4d682fa5251,2026-12-05,2026-12-12,CTG,MIA,American,AA 2170,tarde,atardecer,0,,economica,3.07,7,457
+4b45b82defe3e1b0,2026-12-05,2026-12-12,CTG,MIA,COPA,CM 160 · CM 485,mañana,tarde,1,PTY,economica,6.07,7,490
+d70328a6c87b7314,2026-12-05,2026-12-12,MDE,FLL,JetBlue,B6 1704 · B6 1654,atardecer,madrugada,1,SJU,economica,12.55,7,280
+58943210b61c642d,2026-12-05,2026-12-12,MDE,FLL,JetBlue,B6 40,tarde,atardecer,0,,economica,3.57,7,325
+b7968978c37efdd6,2026-12-05,2026-12-12,MDE,FLL,Avianca,AV 190,mañana,tarde,0,,economica,3.58,7,335
+4cbda512e0aeea70,2026-12-05,2026-12-12,MDE,FLL,Avianca,AV 9349 · AV 36,madrugada,tarde,1,BOG,economica,7.42,7,340
+a9790eea8cca1987,2026-12-05,2026-12-12,MDE,FLL,Avianca,AV 9335 · AV 36,noche,tarde,1,BOG,economica,14.08,7,340
+81201cc89c66ef82,2026-12-05,2026-12-12,MDE,FLL,COPA,CM 398 · CM 265,mañana,tarde,1,PTY,economica,6.12,7,344
+2cea16e216a78606,2026-12-05,2026-12-12,MDE,FLL,COPA,CM 154 · CM 265,tarde,tarde,1,PTY,economica,24.12,7,362
+bea4b6d0a1bc1e6f,2026-12-05,2026-12-12,MDE,FLL,COPA,CM 766 · CM 265,atardecer,tarde,1,PTY,economica,22.87,7,391
+f1deb5359ce30c15,2026-12-05,2026-12-12,MDE,FLL,Varias,CM 157 · CM 404 · UA 1825,atardecer,mañana,2,PTY · IAD,economica,17.48,7,2015
+58047b5128fb7b3c,2026-12-05,2026-12-12,MDE,JFK,American,AA 2164 · AA 3183,trasnoche,mañana,1,MIA,economica,8.42,7,353
+cd9e19c2f5689578,2026-12-05,2026-12-12,MDE,JFK,American,AA 1128 · AA 2077,tarde,trasnoche,1,MIA,economica,9.77,7,353
+e07faa4300c27950,2026-12-05,2026-12-12,MDE,JFK,American,AA 924 · AA 1717,madrugada,atardecer,1,MIA,economica,10.0,7,353
+c3abe4bf9aa6000d,2026-12-05,2026-12-12,MDE,JFK,JetBlue,B6 1704 · B6 2104,atardecer,mañana,1,SJU,economica,14.82,7,354
+48f0e0d0480bd7ea,2026-12-05,2026-12-12,MDE,JFK,COPA,CM 151 · CM 809,madrugada,tarde,1,PTY,economica,7.95,7,373
+aa77b73854f36ac0,2026-12-05,2026-12-12,MDE,JFK,COPA,CM 164 · CM 813,mañana,atardecer,1,PTY,economica,8.7,7,373
+b52190c74ff751f7,2026-12-05,2026-12-12,MDE,JFK,COPA,CM 157 · CM 808,atardecer,trasnoche,1,PTY,economica,8.65,7,373
+cf0522195ca2445e,2026-12-05,2026-12-12,MDE,JFK,COPA,CM 766 · CM 804,atardecer,trasnoche,1,PTY,economica,8.5,7,373
+3d2f359644e64869,2026-12-05,2026-12-12,MDE,JFK,COPA,CM 398 · CM 813,mañana,atardecer,1,PTY,economica,8.03,7,471
+2c72f150c6732210,2026-12-05,2026-12-12,MDE,JFK,Avianca,AV 144,atardecer,noche,0,,economica,5.75,7,620
+d5a88550d0c21420,2026-12-05,2026-12-12,MDE,JFK,Avianca,AV 42,noche,madrugada,0,,economica,5.5,7,620
+8a642daabb5e2451,2026-12-05,2026-12-12,MDE,MCO,Frontier,F9 545,tarde,atardecer,0,,economica,4.0,7,273
+0198276bad927b28,2026-12-05,2026-12-12,MDE,MCO,JetBlue,B6 40 · B6 1948,tarde,noche,1,FLL,economica,8.03,7,330
+25efa9b0ff4a60c1,2026-12-05,2026-12-12,MDE,MCO,LATAM,LA 4011 · LA 4406,madrugada,tarde,1,BOG,economica,6.58,7,382
+d4cc13cde01f6231,2026-12-05,2026-12-12,MDE,MCO,LATAM,LA 4009 · LA 4408,madrugada,tarde,1,BOG,economica,6.92,7,382
+4de0f14f4bcf8964,2026-12-05,2026-12-12,MDE,MCO,Avianca,AV 202,tarde,atardecer,0,,economica,3.92,7,403
+8a128138ad364982,2026-12-05,2026-12-12,MDE,MCO,COPA,CM 151 · CM 805,madrugada,mañana,1,PTY,economica,6.0,7,426
+d151466a07a3a4bb,2026-12-05,2026-12-12,MDE,MCO,COPA,CM 398 · CM 478,mañana,tarde,1,PTY,economica,6.32,7,426
+d2c1ffa9f31a3e82,2026-12-05,2026-12-12,MDE,MCO,COPA,CM 209 · CM 867,madrugada,tarde,1,PTY,economica,6.32,7,426
+0778dabe0c72089c,2026-12-05,2026-12-12,MDE,MIA,Avianca,AV 30,mañana,tarde,0,,economica,3.58,7,274
+5049ec280583d992,2026-12-05,2026-12-12,MDE,MIA,LATAM,LA 2393 · LA 2480,atardecer,madrugada,1,LIM,economica,12.0,7,274
+570b8ad70cb6c8b2,2026-12-05,2026-12-12,MDE,MIA,LATAM,LA 4009 · LA 4402,madrugada,tarde,1,BOG,economica,6.92,7,276
+0505fce68f573d8f,2026-12-05,2026-12-12,MDE,MIA,Avianca,AV 9303 · AV 8,atardecer,trasnoche,1,BOG,economica,7.25,7,279
+dc39d8aa83f95200,2026-12-05,2026-12-12,MDE,MIA,Avianca,AV 9305 · AV 6,atardecer,trasnoche,1,BOG,economica,7.0,7,279
+570d2f95bc29a770,2026-12-05,2026-12-12,MDE,MIA,American,AA 924,madrugada,mañana,0,,economica,3.63,7,284
+f7f8ee42887d4947,2026-12-05,2026-12-12,MDE,MIA,COPA,CM 154 · CM 427,tarde,noche,1,PTY,economica,6.12,7,303
+7ebbbda3621f56cf,2026-12-05,2026-12-12,MDE,MIA,Avianca,AV 32,trasnoche,trasnoche,0,,economica,3.42,7,382
+724f6440310d2756,2026-12-05,2026-12-12,MDE,MIA,American,AA 1128,tarde,atardecer,0,,economica,3.78,7,501
+8c73c7022705e322,2026-12-05,2026-12-12,MDE,MIA,American,AA 2164,trasnoche,madrugada,0,,economica,3.52,7,501
+92e28473f632e3a1,2026-12-05,2026-12-26,BOG,FLL,United,UA 206 · UA 277,trasnoche,noche,1,IAH,economica,19.28,21,486
+c7e4bc35959761cb,2026-12-05,2026-12-26,BOG,FLL,Delta,DL 983 · DL 770,tarde,atardecer,1,ATL,economica,24.58,21,502
+6f79264014281d5a,2026-12-05,2026-12-26,BOG,FLL,United,UA 508 · UA 277,mañana,noche,1,IAH,economica,12.53,21,512
+84b07bb799996d37,2026-12-05,2026-12-26,BOG,FLL,United,UA 206 · UA 2261,trasnoche,mañana,1,IAH,economica,9.42,21,512
+8c26b0ed4c23c184,2026-12-05,2026-12-26,BOG,FLL,COPA,CM 414 · CM 572,atardecer,mañana,1,PTY,economica,16.97,21,514
+2096bdcb58114c04,2026-12-05,2026-12-26,BOG,FLL,United,UA 508 · UA 2135,mañana,atardecer,1,IAH,economica,9.62,21,557
+ae06085b1add71a7,2026-12-05,2026-12-26,BOG,FLL,COPA,CM 431 · CM 265,madrugada,tarde,1,PTY,economica,8.37,21,594
+13f982cfdd7ef0f9,2026-12-05,2026-12-26,BOG,FLL,COPA,CM 412 · CM 265,mañana,tarde,1,PTY,economica,6.7,21,671
+c8b7f213faab1976,2026-12-05,2026-12-26,BOG,FLL,Delta,DL 983 · DL 1229,tarde,trasnoche,1,ATL,economica,8.83,21,689
+7a7c7041b2b860b1,2026-12-05,2026-12-26,BOG,FLL,Avianca,AV 66,tarde,atardecer,0,,economica,3.92,21,709
+76e70d1662e0f6de,2026-12-05,2026-12-26,BOG,FLL,Avianca,AV 36,mañana,tarde,0,,economica,3.92,21,819
+4c000f6be9821fa1,2026-12-05,2026-12-26,BOG,FLL,Avianca,AV 9332 · AV 190,mañana,tarde,1,MDE,economica,5.83,21,828
+6a9acd550057238a,2026-12-05,2026-12-26,BOG,JFK,Delta,DL 983 · DL 1034,tarde,tarde,1,ATL,economica,20.28,21,703
+4cb823605ed6958d,2026-12-05,2026-12-26,BOG,JFK,COPA,CM 837 · CM 809,madrugada,tarde,1,PTY,economica,8.2,21,731
+8d1ad55883e7b533,2026-12-05,2026-12-26,BOG,JFK,COPA,CM 412 · CM 813,mañana,atardecer,1,PTY,economica,8.62,21,731
+a6930bd77dc39019,2026-12-05,2026-12-26,BOG,JFK,COPA,CM 275 · CM 804,atardecer,trasnoche,1,PTY,economica,8.33,21,731
+b2e1e502b721f745,2026-12-05,2026-12-26,BOG,JFK,COPA,CM 414 · CM 808,atardecer,trasnoche,1,PTY,economica,8.85,21,731
+3d23e803a0de43f7,2026-12-05,2026-12-26,BOG,JFK,Avianca,AV 20,noche,madrugada,0,,economica,5.92,21,765
+70425c2134863a50,2026-12-05,2026-12-26,BOG,JFK,Avianca,AV 210,madrugada,tarde,0,,economica,5.92,21,765
+ea1d993f1121f622,2026-12-05,2026-12-26,BOG,JFK,Avianca,AV 244,atardecer,noche,0,,economica,5.92,21,765
+0b535f197fe9fbb1,2026-12-05,2026-12-26,BOG,JFK,Avianca,AV 384 · AV 568,atardecer,madrugada,1,SAL,economica,8.67,21,766
+13a71163ba853632,2026-12-05,2026-12-26,BOG,MCO,United,UA 206 · UA 2451,trasnoche,noche,1,IAH,economica,20.48,21,468
+24a8f1293718d785,2026-12-05,2026-12-26,BOG,MCO,Delta,DL 983 · DL 1505,tarde,madrugada,1,ATL,economica,15.75,21,498
+52d91f2eefc0316b,2026-12-05,2026-12-26,BOG,MCO,Delta,DL 983 · DL 1213,tarde,mañana,1,ATL,economica,16.75,21,498
+c8818c3d9fa236f2,2026-12-05,2026-12-26,BOG,MCO,COPA,CM 495 · CM 559,madrugada,tarde,1,PTY,economica,6.9,21,575
+5f422a4476f0fa0e,2026-12-05,2026-12-26,BOG,MCO,COPA,CM 495 · CM 867,madrugada,tarde,1,PTY,economica,6.57,21,637
+b74490151694a29d,2026-12-05,2026-12-26,BOG,MCO,COPA,CM 837 · CM 446,madrugada,mañana,1,PTY,economica,7.07,21,637
+fd24727d08d02760,2026-12-05,2026-12-26,BOG,MCO,LATAM,LA 4408,mañana,tarde,0,,economica,4.25,21,655
+7b3d917d572279e5,2026-12-05,2026-12-26,BOG,MCO,Avianca,AV 118,atardecer,noche,0,,economica,4.25,21,814
+2999508ee59c7104,2026-12-05,2026-12-26,BOG,MCO,Avianca,AV 216,mañana,tarde,0,,economica,4.25,21,898
+7c2bdc24e5551a1a,2026-12-05,2026-12-26,BOG,MCO,Avianca,AV 28,mañana,tarde,0,,economica,4.25,21,898
+af560533abf02adf,2026-12-05,2026-12-26,BOG,MCO,LATAM,LA 4406,mañana,tarde,0,,economica,4.25,21,927
+40ba61c7c0d6d956,2026-12-05,2026-12-26,BOG,MIA,LATAM,LA 1443 · LA 1452,noche,tarde,1,UIO,economica,16.0,21,484
+403d37242687611f,2026-12-05,2026-12-26,BOG,MIA,COPA,CM 414 · CM 432,atardecer,trasnoche,1,PTY,economica,6.5,21,528
+80a0749a05929621,2026-12-05,2026-12-26,BOG,MIA,Arajet,DM 1503 · DM 2104,mañana,atardecer,1,SDQ,economica,6.83,21,575
+aec493aae51e4784,2026-12-05,2026-12-26,BOG,MIA,COPA,CM 244 · CM 427,tarde,noche,1,PTY,economica,6.87,21,629
+f8a8e2dda49ad953,2026-12-05,2026-12-26,BOG,MIA,COPA,CM 416 · CM 240,mañana,atardecer,1,PTY,economica,8.45,21,629
+10b5b7c78f1a9835,2026-12-05,2026-12-26,BOG,MIA,COPA,CM 335 · CM 240,tarde,atardecer,1,PTY,economica,6.98,21,699
+180cbcdae196bc5a,2026-12-05,2026-12-26,BOG,MIA,COPA,CM 431 · CM 334,madrugada,tarde,1,PTY,economica,6.58,21,699
+80aa14e659726042,2026-12-05,2026-12-26,BOG,MIA,COPA,CM 837 · CM 226,madrugada,mañana,1,PTY,economica,6.67,21,760
+d989b037ed918f2a,2026-12-05,2026-12-26,BOG,MIA,COPA,CM 412 · CM 485,mañana,tarde,1,PTY,economica,6.98,21,760
+784aeb26edf97078,2026-12-05,2026-12-26,BOG,MIA,Avianca,AV 9318 · AV 32,noche,trasnoche,1,MDE,economica,5.75,21,777
+40361ace31426591,2026-12-05,2026-12-26,BOG,MIA,Avianca,AV 6,noche,trasnoche,0,,economica,4.0,21,878
+bcf5f90463c4c5b5,2026-12-05,2026-12-26,BOG,MIA,American,AA 1130,mañana,tarde,0,,economica,4.08,21,888
+c15c1c494be28c6f,2026-12-05,2026-12-26,BOG,MIA,American,AA 926,tarde,atardecer,0,,economica,4.23,21,888
+c2926d1cb1bc39d0,2026-12-05,2026-12-26,BOG,MIA,American,AA 916,tarde,atardecer,0,,economica,4.27,21,888
+e66bb657964ee6b2,2026-12-05,2026-12-26,BOG,MIA,LATAM,LA 4402,mañana,tarde,0,,economica,4.0,21,900
+53e56390e96bca89,2026-12-05,2026-12-26,BOG,MIA,Avianca,AV 126,madrugada,mañana,0,,economica,4.0,21,996
+e69a7fc9ea449cd3,2026-12-05,2026-12-26,BOG,MIA,Avianca,AV 4,tarde,atardecer,0,,economica,4.0,21,996
+f275135576a4de83,2026-12-05,2026-12-26,BOG,MIA,Avianca,AV 8,noche,trasnoche,0,,economica,3.83,21,996
+8063654c468226ba,2026-12-05,2026-12-26,BOG,MIA,LATAM,LA 4400,mañana,tarde,0,,economica,3.92,21,1049
+73b0e1899b48fb21,2026-12-05,2026-12-26,BOG,MIA,Emirates,EK 214,atardecer,noche,0,,economica,3.92,21,1280
+7c1f2f7f8cb3cf60,2026-12-05,2026-12-26,CLO,FLL,JetBlue,B6 1540,tarde,atardecer,0,,economica,3.85,21,397
+51555a52836f2409,2026-12-05,2026-12-26,CLO,FLL,Avianca,AV 8448 · AV 190,madrugada,tarde,1,MDE,economica,10.0,21,563
+231f4ba7ce323f43,2026-12-05,2026-12-26,CLO,FLL,COPA,CM 842 · CM 265,mañana,tarde,1,PTY,economica,6.7,21,572
+519682eefe346926,2026-12-05,2026-12-26,CLO,FLL,Avianca,AV 9366 · AV 66,mañana,atardecer,1,BOG,economica,7.08,21,646
+d480b6fa01cd9b49,2026-12-05,2026-12-26,CLO,FLL,Avianca,AV 9238 · AV 36,madrugada,tarde,1,BOG,economica,7.33,21,646
+a92609a7bbafc3b2,2026-12-05,2026-12-26,CLO,JFK,American,AA 1142 · AA 2225,madrugada,noche,1,MIA,economica,13.5,21,434
+eab244b2fb5d9cca,2026-12-05,2026-12-26,CLO,JFK,COPA,CM 308 · CM 804,tarde,trasnoche,1,PTY,economica,12.97,21,480
+c05175cf9845dc7d,2026-12-05,2026-12-26,CLO,JFK,COPA,CM 247 · CM 804,tarde,trasnoche,1,PTY,economica,9.8,21,554
+0e26daf1a701ccaa,2026-12-05,2026-12-26,CLO,JFK,American,AA 1142 · AA 2899,madrugada,atardecer,1,MIA,economica,10.35,21,570
+5845f2642222b30a,2026-12-05,2026-12-26,CLO,JFK,COPA,CM 322 · CM 809,madrugada,tarde,1,PTY,economica,8.32,21,626
+2b55178f7902bf1a,2026-12-05,2026-12-26,CLO,JFK,COPA,CM 842 · CM 813,mañana,atardecer,1,PTY,economica,8.62,21,698
+4025c1c5595edfd7,2026-12-05,2026-12-26,CLO,JFK,JetBlue,B6 1540 · B6 2,tarde,noche,1,FLL,economica,8.78,21,858
+fb35e4fe589cca72,2026-12-05,2026-12-26,CLO,JFK,Avianca,AV 9468 · AV 42,tarde,madrugada,1,MDE,economica,13.25,21,875
+7e7b1290426c19f3,2026-12-05,2026-12-26,CLO,JFK,Varias,LA 4060 · DL 980 · DL 2378,madrugada,atardecer,2,BOG · ATL,economica,14.57,21,882
+c95c16dfed69efda,2026-12-05,2026-12-26,CLO,JFK,Avianca,AV 9384 · AV 42,noche,madrugada,1,MDE,economica,7.92,21,893
+17d4a69ff8d54082,2026-12-05,2026-12-26,CLO,JFK,Varias,LA 4080 · AV 20,atardecer,madrugada,1,BOG,economica,10.17,21,4357
+c556fd8caa868a33,2026-12-05,2026-12-26,CLO,MCO,COPA,CM 322 · CM 559,madrugada,tarde,1,PTY,economica,8.43,21,442
+4342beaba46477f8,2026-12-05,2026-12-26,CLO,MCO,JetBlue,B6 1540 · B6 1948,tarde,noche,1,FLL,economica,7.32,21,456
+f6ac5511cdd049f3,2026-12-05,2026-12-26,CLO,MCO,LATAM,LA 4062 · LA 4408,madrugada,tarde,1,BOG,economica,8.0,21,459
+d20525d8af37feb3,2026-12-05,2026-12-26,CLO,MCO,LATAM,LA 4060 · LA 4406,madrugada,tarde,1,BOG,economica,8.0,21,484
+6156fe17561954a5,2026-12-05,2026-12-26,CLO,MCO,American,AA 1142 · AA 2390,madrugada,trasnoche,1,MIA,economica,16.85,21,485
+28a713a48a631508,2026-12-05,2026-12-26,CLO,MCO,COPA,CM 308 · CM 434,tarde,noche,1,PTY,economica,10.33,21,510
+755212eee7da5750,2026-12-05,2026-12-26,CLO,MCO,COPA,CM 322 · CM 446,madrugada,mañana,1,PTY,economica,7.18,21,510
+ef77924cf426ca7b,2026-12-05,2026-12-26,CLO,MCO,LATAM,LA 4064 · LA 4408,madrugada,tarde,1,BOG,economica,7.0,21,576
+2a61e6c9cf1c2b10,2026-12-05,2026-12-26,CLO,MCO,COPA,CM 247 · CM 434,tarde,noche,1,PTY,economica,7.17,21,596
+785dbe2e26655893,2026-12-05,2026-12-26,CLO,MCO,COPA,CM 322 · CM 805,madrugada,mañana,1,PTY,economica,6.37,21,728
+67f5b7007a8d1d49,2026-12-05,2026-12-26,CLO,MCO,Avianca,AV 9382 · AV 202,mañana,atardecer,1,MDE,economica,7.17,21,1104
+bbd477ef41b4179f,2026-12-05,2026-12-26,CLO,MIA,American,AA 1142,madrugada,mañana,0,,economica,3.97,21,545
+c382331794d25cb1,2026-12-05,2026-12-26,CLO,MIA,American,AA 920,tarde,atardecer,0,,economica,4.05,21,545
+7cb9416b45d4a6aa,2026-12-05,2026-12-26,CLO,MIA,COPA,CM 308 · CM 240,tarde,atardecer,1,PTY,economica,7.08,21,601
+de50b4a516fc5912,2026-12-05,2026-12-26,CLO,MIA,COPA,CM 247 · CM 427,tarde,noche,1,PTY,economica,6.17,21,601
+8f93be33005ee362,2026-12-05,2026-12-26,CLO,MIA,LATAM,LA 4098 · LA 4402,noche,tarde,1,BOG,economica,15.5,21,610
+2d6f358caee1e5c2,2026-12-05,2026-12-26,CLO,MIA,Avianca,AV 38,mañana,tarde,0,,economica,3.75,21,691
+2b38143ea9ee28d0,2026-12-05,2026-12-26,CLO,MIA,Avianca,AV 9566 · AV 8,atardecer,trasnoche,1,BOG,economica,8.17,21,775
+84fdf4e49f05d0d3,2026-12-05,2026-12-26,CLO,MIA,Avianca,AV 9384 · AV 32,noche,trasnoche,1,MDE,economica,7.0,21,781
+01c0c844f34c9622,2026-12-05,2026-12-26,CLO,MIA,COPA,CM 322 · CM 226,madrugada,mañana,1,PTY,economica,6.78,21,784
+b8ae9b75fe294d51,2026-12-05,2026-12-26,CTG,FLL,JetBlue,B6 1784,tarde,atardecer,0,,economica,3.03,21,328
+15d8db2926ff7b93,2026-12-05,2026-12-26,CTG,FLL,Delta,DL 985 · DL 770,tarde,atardecer,1,ATL,economica,25.23,21,333
+4b76a8711b28df5d,2026-12-05,2026-12-26,CTG,FLL,United,UA 578 · UA 277,tarde,noche,1,IAH,economica,30.45,21,423
+d9e8fb80815f8d52,2026-12-05,2026-12-26,CTG,FLL,Delta,DL 985 · DL 1229,tarde,trasnoche,1,ATL,economica,9.48,21,438
+619003fcc20e43d9,2026-12-05,2026-12-26,CTG,FLL,United,UA 578 · UA 1982,tarde,tarde,1,IAH,economica,25.42,21,443
+e3b86b2862656221,2026-12-05,2026-12-26,CTG,FLL,United,UA 578 · UA 2670,tarde,tarde,1,IAH,economica,23.58,21,477
+1f12298670ebec84,2026-12-05,2026-12-26,CTG,FLL,United,UA 578 · UA 2261,tarde,mañana,1,IAH,economica,20.58,21,489
+6d0f839160321455,2026-12-05,2026-12-26,CTG,FLL,COPA,CM 160 · CM 265,mañana,tarde,1,PTY,economica,5.78,21,522
+3df0e49317140c6a,2026-12-05,2026-12-26,CTG,FLL,Avianca,AV 8551 · AV 190,mañana,tarde,1,MDE,economica,6.5,21,773
+930fa1851d9ce9cf,2026-12-05,2026-12-26,CTG,JFK,American,AA 2170 · AA 1357,tarde,noche,1,MIA,economica,8.38,21,357
+a0f93eb12ef6d7de,2026-12-05,2026-12-26,CTG,JFK,American,AA 2162 · AA 2899,mañana,atardecer,1,MIA,economica,9.85,21,357
+5b17e3589b108cc5,2026-12-05,2026-12-26,CTG,JFK,JetBlue,B6 1532,tarde,noche,0,,economica,5.02,21,410
+588a88ccf91285ef,2026-12-05,2026-12-26,CTG,JFK,Delta,DL 985 · DL 2386,tarde,noche,1,ATL,economica,8.72,21,467
+00983e9679ba8578,2026-12-05,2026-12-26,CTG,JFK,COPA,CM 160 · CM 813,mañana,atardecer,1,PTY,economica,7.7,21,488
+84cc8a381c5157a3,2026-12-05,2026-12-26,CTG,JFK,Avianca,AV 9267 · AV 42,noche,madrugada,1,MDE,economica,8.0,21,840
+5eaac8820511c30e,2026-12-05,2026-12-26,CTG,MCO,Frontier,F9 547,tarde,tarde,0,,economica,3.22,21,211
+6e0ca0cdb853b30d,2026-12-05,2026-12-26,CTG,MCO,American,AA 2168 · AA 3251,atardecer,noche,1,MIA,economica,6.58,21,311
+b828569291b479f7,2026-12-05,2026-12-26,CTG,MCO,American,AA 2170 · AA 2803,tarde,noche,1,MIA,economica,6.43,21,311
+e5eebfd380979a67,2026-12-05,2026-12-26,CTG,MCO,JetBlue,B6 1784 · B6 1948,tarde,noche,1,FLL,economica,8.57,21,387
+f23ece06d6749257,2026-12-05,2026-12-26,CTG,MCO,COPA,CM 203 · CM 559,madrugada,tarde,1,PTY,economica,6.73,21,550
+38de71ca9e9acb20,2026-12-05,2026-12-26,CTG,MCO,LATAM,LA 4111 · LA 4406,madrugada,tarde,1,BOG,economica,8.25,21,606
+af87d228e200b30c,2026-12-05,2026-12-26,CTG,MCO,COPA,CM 160 · CM 478,mañana,tarde,1,PTY,economica,5.98,21,622
+f38f01f0991b97e8,2026-12-05,2026-12-26,CTG,MCO,COPA,CM 203 · CM 867,madrugada,tarde,1,PTY,economica,6.4,21,622
+62eace4376f58d02,2026-12-05,2026-12-26,CTG,MIA,American,AA 2168,atardecer,atardecer,0,,economica,3.15,21,286
+b1b7f5e919773f40,2026-12-05,2026-12-26,CTG,MIA,American,AA 2162,mañana,mañana,0,,economica,3.08,21,286
+e0b2f6ead23c8688,2026-12-05,2026-12-26,CTG,MIA,American,AA 2170,tarde,atardecer,0,,economica,3.15,21,286
+589e100f6b90c577,2026-12-05,2026-12-26,CTG,MIA,Delta,DL 985 · DL 3188,tarde,mañana,1,ATL,economica,19.07,21,379
+034bf6c6c038a979,2026-12-05,2026-12-26,CTG,MIA,United,UA 578 · UA 604,tarde,mañana,1,IAH,economica,20.78,21,423
+dba79333fad3d831,2026-12-05,2026-12-26,CTG,MIA,Avianca,AV 8423 · AV 4,mañana,atardecer,1,BOG,economica,7.67,21,542
+0005a022b6a1d693,2026-12-05,2026-12-26,CTG,MIA,COPA,CM 160 · CM 485,mañana,tarde,1,PTY,economica,6.07,21,562
+10357b0d3a314e81,2026-12-05,2026-12-26,CTG,MIA,Avianca,AV 9267 · AV 32,noche,trasnoche,1,MDE,economica,7.08,21,635
+a308a70ba34f2260,2026-12-05,2026-12-26,CTG,MIA,Avianca,AV 8551 · AV 30,mañana,tarde,1,MDE,economica,6.0,21,635
+44738573997e2124,2026-12-05,2026-12-26,CTG,MIA,LATAM,LA 2391 · LA 2480,atardecer,madrugada,1,LIM,economica,12.83,21,711
+619034397e15de42,2026-12-05,2026-12-26,MDE,FLL,JetBlue,B6 1704 · B6 1654,atardecer,madrugada,1,SJU,economica,12.55,21,338
+c1df1fcd02dc4697,2026-12-05,2026-12-26,MDE,FLL,United,UA 2740 · UA 277,trasnoche,noche,1,IAH,economica,19.62,21,384
+1c36673544262e01,2026-12-05,2026-12-26,MDE,FLL,JetBlue,B6 40,tarde,atardecer,0,,economica,3.57,21,408
+4fdace8b58bacb9f,2026-12-05,2026-12-26,MDE,FLL,United,UA 2740 · UA 2261,trasnoche,mañana,1,IAH,economica,9.75,21,408
+43ed16b60ce7978e,2026-12-05,2026-12-26,MDE,FLL,COPA,CM 398 · CM 265,mañana,tarde,1,PTY,economica,6.12,21,630
+33dcbc3009906bc6,2026-12-05,2026-12-26,MDE,FLL,Avianca,AV 190,mañana,tarde,0,,economica,3.58,21,720
+3f5a8056d2d41d28,2026-12-05,2026-12-26,MDE,JFK,JetBlue,B6 1704 · B6 304,atardecer,trasnoche,1,SJU,economica,8.45,21,362
+11ef3a5ba20f01cc,2026-12-05,2026-12-26,MDE,JFK,COPA,CM 154 · CM 804,tarde,trasnoche,1,PTY,economica,9.75,21,471
+2771ab3653c9a702,2026-12-05,2026-12-26,MDE,JFK,COPA,CM 151 · CM 809,madrugada,tarde,1,PTY,economica,7.95,21,557
+e4cc5a730b19535c,2026-12-05,2026-12-26,MDE,JFK,COPA,CM 766 · CM 804,atardecer,trasnoche,1,PTY,economica,8.5,21,557
+29e0cfb44f9329d0,2026-12-05,2026-12-26,MDE,JFK,Avianca,AV 42,noche,madrugada,0,,economica,5.5,21,620
+767c17ab8689da69,2026-12-05,2026-12-26,MDE,JFK,Avianca,AV 144,atardecer,noche,0,,economica,5.75,21,620
+7ca3f237f3d9d648,2026-12-05,2026-12-26,MDE,JFK,COPA,CM 164 · CM 813,mañana,atardecer,1,PTY,economica,8.7,21,633
+b078b0b1832a6ae6,2026-12-05,2026-12-26,MDE,JFK,COPA,CM 157 · CM 808,atardecer,trasnoche,1,PTY,economica,8.65,21,633
+49a15b58ae2e3f82,2026-12-05,2026-12-26,MDE,MCO,United,UA 2740 · UA 2451,trasnoche,noche,1,IAH,economica,20.82,21,480
+152d4845af9a77dd,2026-12-05,2026-12-26,MDE,MCO,COPA,CM 209 · CM 867,madrugada,tarde,1,PTY,economica,6.32,21,506
+b9f200783b4d9287,2026-12-05,2026-12-26,MDE,MCO,COPA,CM 151 · CM 446,madrugada,mañana,1,PTY,economica,6.82,21,506
+c7d14e728e34c23e,2026-12-05,2026-12-26,MDE,MCO,COPA,CM 154 · CM 434,tarde,noche,1,PTY,economica,7.12,21,506
+fbcc763160185a09,2026-12-05,2026-12-26,MDE,MCO,LATAM,LA 4011 · LA 4406,madrugada,tarde,1,BOG,economica,6.58,21,515
+eb57c3431357bc3d,2026-12-05,2026-12-26,MDE,MCO,LATAM,LA 4009 · LA 4408,madrugada,tarde,1,BOG,economica,6.92,21,526
+ea1d60bd0dede79d,2026-12-05,2026-12-26,MDE,MCO,JetBlue,B6 40 · B6 1948,tarde,noche,1,FLL,economica,7.98,21,545
+39d59816c38f7dd2,2026-12-05,2026-12-26,MDE,MCO,Frontier,F9 545,tarde,atardecer,0,,economica,4.0,21,641
+1f26775ba7d01c5e,2026-12-05,2026-12-26,MDE,MCO,COPA,CM 154 · CM 285,tarde,noche,1,PTY,economica,6.77,21,645
+92b3482514df1650,2026-12-05,2026-12-26,MDE,MCO,COPA,CM 164 · CM 478,mañana,tarde,1,PTY,economica,6.98,21,645
+22620575f433f525,2026-12-05,2026-12-26,MDE,MCO,COPA,CM 398 · CM 478,mañana,tarde,1,PTY,economica,6.32,21,696
+2bf5f6c9df04c9e2,2026-12-05,2026-12-26,MDE,MCO,COPA,CM 151 · CM 805,madrugada,mañana,1,PTY,economica,6.0,21,696
+4cfb3d7fc2fc3351,2026-12-05,2026-12-26,MDE,MCO,Avianca,AV 202,tarde,atardecer,0,,economica,3.92,21,1147
+2580538481f23ffd,2026-12-05,2026-12-26,MDE,MIA,United,UA 2740 · UA 1829,trasnoche,noche,1,IAH,economica,21.58,21,397
+38b52082ea0ecb39,2026-12-05,2026-12-26,MDE,MIA,COPA,CM 757 · CM 240,mañana,atardecer,1,PTY,economica,8.37,21,468
+9786834bf34c0c51,2026-12-05,2026-12-26,MDE,MIA,COPA,CM 154 · CM 427,tarde,noche,1,PTY,economica,6.12,21,468
+d401314fabd5ec26,2026-12-05,2026-12-26,MDE,MIA,COPA,CM 157 · CM 432,atardecer,trasnoche,1,PTY,economica,6.3,21,468
+75e6fa65ee23483f,2026-12-05,2026-12-26,MDE,MIA,Arajet,DM 1737 · DM 2104,mañana,atardecer,1,SDQ,economica,6.83,21,534
+91f24929e3ad6fe0,2026-12-05,2026-12-26,MDE,MIA,COPA,CM 687 · CM 240,tarde,atardecer,1,PTY,economica,6.45,21,538
+98d42ad2bbf99628,2026-12-05,2026-12-26,MDE,MIA,COPA,CM 164 · CM 485,mañana,tarde,1,PTY,economica,7.07,21,538
+8ca3c50fab2f45d8,2026-12-05,2026-12-26,MDE,MIA,Avianca,AV 32,trasnoche,trasnoche,0,,economica,3.42,21,568
+ffd9c4c5c87d8d28,2026-12-05,2026-12-26,MDE,MIA,COPA,CM 398 · CM 485,mañana,tarde,1,PTY,economica,6.4,21,624
+7cf1b6850542baaf,2026-12-05,2026-12-26,MDE,MIA,American,AA 924,madrugada,mañana,0,,economica,3.73,21,746
+b7aa0832d2f7be5f,2026-12-05,2026-12-26,MDE,MIA,American,AA 1128,tarde,atardecer,0,,economica,3.87,21,746
+7061d801d8414d80,2026-12-05,2026-12-26,MDE,MIA,Avianca,AV 30,mañana,tarde,0,,economica,3.58,21,762
+a7b9ad7bf8ef3b5b,2026-12-05,2027-01-19,MDE,MIA,Avianca,AV 9305 · AV 6,atardecer,trasnoche,1,BOG,economica,7.0,45,279
+6b3fe08011fa466a,2026-12-05,2027-01-19,MDE,MIA,COPA,CM 757 · CM 427,mañana,noche,1,PTY,economica,10.62,45,290
+62d185531fd23fd6,2026-12-05,2027-01-19,MDE,MIA,COPA,CM 757 · CM 240,mañana,atardecer,1,PTY,economica,8.37,45,308
+bf470bed4d92c31c,2026-12-05,2027-01-19,MDE,MIA,COPA,CM 687 · CM 441,tarde,noche,1,PTY,economica,8.95,45,308
+7ad3de8d4475e9a4,2026-12-05,2027-01-19,MDE,MIA,Arajet,DM 1737 · DM 2104,mañana,atardecer,1,SDQ,economica,6.63,45,318
+a4f2a4bb4573341b,2026-12-05,2027-01-19,MDE,MIA,COPA,CM 398 · CM 485,mañana,tarde,1,PTY,economica,6.4,45,368
+c641f42514df3374,2026-12-05,2027-01-19,MDE,MIA,COPA,CM 687 · CM 240,tarde,atardecer,1,PTY,economica,6.45,45,368
+e1c32b70f0573ec4,2026-12-05,2027-01-19,MDE,MIA,COPA,CM 157 · CM 432,atardecer,trasnoche,1,PTY,economica,6.3,45,368
+16a4c98db81f91b7,2026-12-05,2027-01-19,MDE,MIA,COPA,CM 154 · CM 427,tarde,noche,1,PTY,economica,6.12,45,398
+37d412abbac02042,2026-12-05,2027-01-19,MDE,MIA,American,AA 1128,tarde,atardecer,0,,economica,3.82,45,595
+e49ab255935a3c83,2026-12-05,2027-01-19,MDE,MIA,American,AA 924,madrugada,mañana,0,,economica,3.68,45,656
+c9a38cda3fe4148b,2026-12-05,2027-01-19,MDE,MIA,Avianca,AV 30,mañana,tarde,0,,economica,3.58,45,843
+15b6fb3dbc9a6f4a,2026-12-05,2027-01-20,BOG,FLL,Avianca,AV 66,tarde,atardecer,0,,economica,3.92,46,394
+491faf7e2056d89e,2026-12-05,2027-01-20,BOG,FLL,Avianca,AV 36,mañana,tarde,0,,economica,3.92,46,394
+41080605a35bac3e,2026-12-05,2027-01-20,BOG,FLL,Avianca,AV 9332 · AV 190,mañana,tarde,1,MDE,economica,5.83,46,403
+eaad44ed05eb51fa,2026-12-05,2027-01-20,BOG,FLL,Avianca,AV 9342 · AV 190,noche,tarde,1,MDE,economica,16.42,46,412
+937720d13c36853d,2026-12-05,2027-01-20,BOG,FLL,COPA,CM 412 · CM 265,mañana,tarde,1,PTY,economica,6.75,46,448
+028c14a142723379,2026-12-05,2027-01-20,BOG,FLL,Delta,DL 983 · DL 1229,tarde,trasnoche,1,ATL,economica,8.83,46,502
+e9d285691cf9caae,2026-12-05,2027-01-20,BOG,FLL,United,UA 206 · UA 2261,trasnoche,mañana,1,IAH,economica,9.5,46,602
+0442e3a240ec9b2e,2026-12-05,2027-01-20,BOG,FLL,American,AA 1122 · AA 1340,noche,mañana,1,DFW,economica,10.87,46,663
+0cfd142e64e53978,2026-12-05,2027-01-20,BOG,FLL,Delta,DL 980 · DL 2345,mañana,atardecer,1,ATL,economica,8.5,46,891
+08b462129c4c72fd,2026-12-05,2027-01-20,BOG,JFK,LATAM,LA 2001 · LA 2690,madrugada,noche,1,LIM,economica,15.33,46,644
+2c5d9bac92ff37a4,2026-12-05,2027-01-20,BOG,JFK,LATAM,LA 2387 · LA 2468,atardecer,mañana,1,LIM,economica,14.83,46,652
+038028df2ebd1ef9,2026-12-05,2027-01-20,BOG,JFK,COPA,CM 275 · CM 804,atardecer,trasnoche,1,PTY,economica,8.33,46,683
+34358838856f966a,2026-12-05,2027-01-20,BOG,JFK,COPA,CM 414 · CM 808,atardecer,trasnoche,1,PTY,economica,8.85,46,683
+8726c943c178c82e,2026-12-05,2027-01-20,BOG,JFK,COPA,CM 837 · CM 809,madrugada,tarde,1,PTY,economica,8.2,46,731
+b86dab4ea75818cf,2026-12-05,2027-01-20,BOG,JFK,Avianca,AV 244,atardecer,noche,0,,economica,5.92,46,765
+bccb06191d7eef4c,2026-12-05,2027-01-20,BOG,JFK,Avianca,AV 210,madrugada,tarde,0,,economica,5.92,46,765
+ea6d650b29db8a1d,2026-12-05,2027-01-20,BOG,JFK,Avianca,AV 20,noche,madrugada,0,,economica,5.92,46,765
+f8e6e9d048854697,2026-12-05,2027-01-20,BOG,JFK,Delta,DL 980 · DL 2398,mañana,atardecer,1,ATL,economica,8.82,46,770
+b67a48f53a6fa2c2,2026-12-05,2027-01-20,BOG,JFK,COPA,CM 412 · CM 813,mañana,atardecer,1,PTY,economica,8.62,46,813
+7c9f033c3bc5a452,2026-12-05,2027-01-20,BOG,MCO,Frontier,F9 549,tarde,atardecer,0,,economica,4.33,46,332
+3d0abf9540538317,2026-12-05,2027-01-20,BOG,MCO,COPA,CM 335 · CM 434,tarde,noche,1,PTY,economica,10.23,46,410
+754f2b890c85f18b,2026-12-05,2027-01-20,BOG,MCO,Avianca,AV 118,atardecer,noche,0,,economica,4.25,46,440
+edc6cb648a5fb59d,2026-12-05,2027-01-20,BOG,MCO,Avianca,AV 9336 · AV 202,mañana,atardecer,1,MDE,economica,6.08,46,449
+fbbbc810316bab7f,2026-12-05,2027-01-20,BOG,MCO,American,AA 1130 · AA 3170,mañana,atardecer,1,MIA,economica,11.23,46,492
+138285d37cae49e1,2026-12-05,2027-01-20,BOG,MCO,Avianca,AV 28,mañana,tarde,0,,economica,4.25,46,526
+95b55df9ebe783c4,2026-12-05,2027-01-20,BOG,MCO,Avianca,AV 216,mañana,tarde,0,,economica,4.25,46,526
+caed7537cfd3e81a,2026-12-05,2027-01-20,BOG,MCO,LATAM,LA 4406,mañana,tarde,0,,economica,4.25,46,748
+58377b1ee4092c06,2026-12-05,2027-01-20,BOG,MCO,LATAM,LA 4408,mañana,tarde,0,,economica,4.25,46,1256
+48f93fa4bb35649f,2026-12-05,2027-01-20,BOG,MIA,Avianca,AV 6,noche,trasnoche,0,,economica,4.0,46,394
+f28c82a65382c19c,2026-12-05,2027-01-20,BOG,MIA,Avianca,AV 8,noche,trasnoche,0,,economica,3.83,46,394
+f46a90fa4ed1899f,2026-12-05,2027-01-20,BOG,MIA,Avianca,AV 366 · AV 310,madrugada,mañana,1,SAL,economica,6.67,46,395
+0f4fcfc720dc41ec,2026-12-05,2027-01-20,BOG,MIA,Avianca,AV 8582 · AV 2,mañana,atardecer,1,BAQ,economica,6.58,46,404
+99ea17958e37ddf1,2026-12-05,2027-01-20,BOG,MIA,Avianca,AV 8411 · AV 38,madrugada,tarde,1,CLO,economica,6.25,46,404
+7523dc37a3658272,2026-12-05,2027-01-20,BOG,MIA,COPA,CM 414 · CM 432,atardecer,trasnoche,1,PTY,economica,6.5,46,445
+63a17f91786b26c3,2026-12-05,2027-01-20,BOG,MIA,Emirates,EK 214,atardecer,noche,0,,economica,3.92,46,451
+e7770d7df5493b95,2026-12-05,2027-01-20,BOG,MIA,American,AA 916,tarde,atardecer,0,,economica,4.18,46,496
+a9eae66039fad49d,2026-12-05,2027-01-20,BOG,MIA,Avianca,AV 4,tarde,atardecer,0,,economica,4.0,46,511
+63c1bd4f2a0b825e,2026-12-05,2027-01-20,BOG,MIA,American,AA 1130,mañana,tarde,0,,economica,4.03,46,558
+892b5bbcc93db99a,2026-12-05,2027-01-20,BOG,MIA,LATAM,LA 4402,mañana,tarde,0,,economica,4.0,46,606
+6dd73ff9ac9cf225,2026-12-05,2027-01-20,BOG,MIA,LATAM,LA 4400,mañana,tarde,0,,economica,3.92,46,726
+4f942029630ff709,2026-12-05,2027-01-20,BOG,MIA,Avianca,AV 126,madrugada,mañana,0,,economica,4.0,46,768
+019d9373e0e07441,2026-12-05,2027-01-20,CLO,FLL,Avianca,AV 9712 · AV 66,mañana,atardecer,1,BOG,economica,7.67,46,256
+fd88f5e50abe00d4,2026-12-05,2027-01-20,CLO,FLL,Avianca,AV 9220 · AV 36,noche,tarde,1,BOG,economica,14.25,46,256
+fe3e21d6433dbf28,2026-12-05,2027-01-20,CLO,FLL,Avianca,AV 8448 · AV 190,madrugada,tarde,1,MDE,economica,10.0,46,262
+e166e0f10b742c4c,2026-12-05,2027-01-20,CLO,FLL,JetBlue,B6 1540,tarde,atardecer,0,,economica,4.07,46,266
+5206cf79b52c20dd,2026-12-05,2027-01-20,CLO,FLL,Avianca,AV 9366 · AV 66,mañana,atardecer,1,BOG,economica,7.08,46,426
+dfb0e4e8c2353ac4,2026-12-05,2027-01-20,CLO,FLL,Avianca,AV 9544 · AV 36,madrugada,tarde,1,BOG,economica,8.0,46,426
+d7dbdbbcf0a8a23b,2026-12-05,2027-01-20,CLO,FLL,COPA,CM 842 · CM 265,mañana,tarde,1,PTY,economica,6.73,46,451
+afc28ae3d1c0ad0b,2026-12-05,2027-01-20,CLO,FLL,Avianca,AV 9218 · AV 9260 · AV 190,madrugada,tarde,2,BOG · MDE,economica,9.0,46,798
+2d6af561307cc648,2026-12-05,2027-01-20,CLO,JFK,COPA,CM 370 · CM 808,atardecer,trasnoche,1,PTY,economica,8.83,46,381
+9ff31945ae2bdb8e,2026-12-05,2027-01-20,CLO,JFK,COPA,CM 308 · CM 804,tarde,trasnoche,1,PTY,economica,12.95,46,430
+50c3261a00709b4c,2026-12-05,2027-01-20,CLO,JFK,COPA,CM 247 · CM 804,tarde,trasnoche,1,PTY,economica,9.8,46,480
+1b9fdc2295303e86,2026-12-05,2027-01-20,CLO,JFK,COPA,CM 322 · CM 809,madrugada,tarde,1,PTY,economica,8.32,46,554
+556be24164b518bc,2026-12-05,2027-01-20,CLO,JFK,JetBlue,B6 1540 · B6 2,tarde,noche,1,FLL,economica,8.93,46,600
+39668f292ea89487,2026-12-05,2027-01-20,CLO,JFK,COPA,CM 842 · CM 813,mañana,atardecer,1,PTY,economica,8.6,46,626
+d6d789966fe27f87,2026-12-05,2027-01-20,CLO,JFK,American,AA 920 · AA 1093,tarde,mañana,1,MIA,economica,19.45,46,631
+1ce9788edf777ff7,2026-12-05,2027-01-20,CLO,JFK,Varias,LA 4084 · AM 709 · AM 408,noche,tarde,2,BOG · MEX,economica,14.83,46,684
+86d3a306757ca246,2026-12-05,2027-01-20,CLO,JFK,American,AA 920 · AA 2077,tarde,trasnoche,1,MIA,economica,9.43,46,693
+57f0419efe8d061b,2026-12-05,2027-01-20,CLO,JFK,Avianca,AV 9382 · AV 144,mañana,noche,1,MDE,economica,12.08,46,808
+539d9f504e8e9cfe,2026-12-05,2027-01-20,CLO,JFK,Avianca,AV 9384 · AV 42,noche,madrugada,1,MDE,economica,7.92,46,893
+49378d64c7016af4,2026-12-05,2027-01-20,CLO,MCO,JetBlue,B6 1540 · B6 1948,tarde,noche,1,FLL,economica,7.13,46,313
+34cdacbca8d3cb33,2026-12-05,2027-01-20,CLO,MCO,Avianca,AV 9382 · AV 202,mañana,atardecer,1,MDE,economica,7.17,46,323
+ad347375b8299227,2026-12-05,2027-01-20,CLO,MCO,COPA,CM 370 · CM 867,atardecer,tarde,1,PTY,economica,18.5,46,343
+919c5a5748559dd6,2026-12-05,2027-01-20,CLO,MCO,COPA,CM 247 · CM 434,tarde,noche,1,PTY,economica,7.17,46,442
+99ae9d5314d039e2,2026-12-05,2027-01-20,CLO,MCO,COPA,CM 322 · CM 446,madrugada,mañana,1,PTY,economica,7.17,46,442
+0d78f2c7f8231ae8,2026-12-05,2027-01-20,CLO,MCO,Avianca,AV 8422 · AV 118,tarde,noche,1,BOG,economica,8.33,46,463
+5aeaa401a84333e7,2026-12-05,2027-01-20,CLO,MCO,Avianca,AV 9218 · AV 216,madrugada,tarde,1,BOG,economica,8.42,46,463
+15caab591f59a773,2026-12-05,2027-01-20,CLO,MCO,COPA,CM 247 · CM 285,tarde,noche,1,PTY,economica,6.8,46,510
+8a1460524089a9f2,2026-12-05,2027-01-20,CLO,MCO,Avianca,AV 8454 · AV 216,madrugada,tarde,1,BOG,economica,7.5,46,521
+819e1dee055a702b,2026-12-05,2027-01-20,CLO,MCO,LATAM,LA 4084 · LA 4406,noche,tarde,1,BOG,economica,15.33,46,522
+66ac9d5e453a6342,2026-12-05,2027-01-20,CLO,MCO,COPA,CM 322 · CM 805,madrugada,mañana,1,PTY,economica,6.37,46,596
+9205c1091ce8fb73,2026-12-05,2027-01-20,CLO,MCO,American,AA 920 · AA 841,tarde,atardecer,1,MIA,economica,26.78,46,666
+b0e9ec3ad66d7e00,2026-12-05,2027-01-20,CLO,MCO,LATAM,LA 4064 · LA 4408,madrugada,tarde,1,BOG,economica,7.0,46,923
+176ecb08dea2fc34,2026-12-05,2027-01-20,CLO,MIA,Avianca,AV 38,mañana,tarde,0,,economica,3.75,46,345
+b2d4a56fc99752e5,2026-12-05,2027-01-20,CLO,MIA,Avianca,AV 9726 · AV 6,tarde,trasnoche,1,BOG,economica,10.25,46,345
+f8771657144370a5,2026-12-05,2027-01-20,CLO,MIA,LATAM,LA 4084 · LA 4400,noche,tarde,1,BOG,economica,14.58,46,492
+297fd507173c0c1e,2026-12-05,2027-01-20,CLO,MIA,COPA,CM 308 · CM 240,tarde,atardecer,1,PTY,economica,7.07,46,601
+464d11a783aeaf3a,2026-12-05,2027-01-20,CLO,MIA,COPA,CM 370 · CM 432,atardecer,trasnoche,1,PTY,economica,6.48,46,601
+686e1265f39bafe3,2026-12-05,2027-01-20,CLO,MIA,COPA,CM 247 · CM 427,tarde,noche,1,PTY,economica,6.17,46,601
+be7c4889d70ec208,2026-12-05,2027-01-20,CLO,MIA,COPA,CM 322 · CM 226,madrugada,mañana,1,PTY,economica,6.8,46,601
+c2fcb869e7a540c4,2026-12-05,2027-01-20,CLO,MIA,American,AA 920,tarde,atardecer,0,,economica,4.02,46,606
+beac9eaa8edc3bf2,2026-12-05,2027-01-20,CLO,MIA,LATAM,LA 4060 · LA 4400,madrugada,tarde,1,BOG,economica,7.17,46,723
+5796528999e72b02,2026-12-05,2027-01-20,CTG,FLL,JetBlue,B6 1784,tarde,atardecer,0,,economica,2.98,46,304
+f4574729dd5d1b99,2026-12-05,2027-01-20,CTG,FLL,Delta,DL 985 · DL 1229,tarde,trasnoche,1,ATL,economica,9.25,46,382
+30726df0d4106d45,2026-12-05,2027-01-20,CTG,FLL,COPA,CM 160 · CM 265,mañana,tarde,1,PTY,economica,5.83,46,450
+956a94a883877b84,2026-12-05,2027-01-20,CTG,FLL,Avianca,AV 9517 · AV 36,noche,tarde,1,BOG,economica,14.58,46,468
+ab13c08c1ea25483,2026-12-05,2027-01-20,CTG,FLL,Avianca,AV 8551 · AV 190,mañana,tarde,1,MDE,economica,6.5,46,471
+09ef32f267fc20cf,2026-12-05,2027-01-20,CTG,FLL,Avianca,AV 8499 · AV 190,noche,tarde,1,MDE,economica,16.58,46,480
+5c0873e0116831f9,2026-12-05,2027-01-20,CTG,FLL,Avianca,AV 9541 · AV 36,madrugada,tarde,1,BOG,economica,7.25,46,519
+1ae7742c9fd0b31c,2026-12-05,2027-01-20,CTG,FLL,COPA,CM 365 · CM 265,tarde,tarde,1,PTY,economica,24.33,46,522
+31023384e1bf5f64,2026-12-05,2027-01-20,CTG,JFK,JetBlue,B6 1784 · B6 2,tarde,noche,1,FLL,economica,10.1,46,357
+e69599d202b851ad,2026-12-05,2027-01-20,CTG,JFK,American,AA 2168 · AA 1093,atardecer,mañana,1,MIA,economica,18.37,46,357
+056e412a0608aa68,2026-12-05,2027-01-20,CTG,JFK,American,AA 2168 · AA 1918 · AA 2898,atardecer,mañana,2,MIA · ORD,economica,17.37,46,362
+4209887c0cabeb4f,2026-12-05,2027-01-20,CTG,JFK,American,AA 2168 · AA 2956 · AA 2898,atardecer,mañana,2,MIA · ORD,economica,17.37,46,362
+d7649ac63dcf17aa,2026-12-05,2027-01-20,CTG,JFK,JetBlue,B6 1532,tarde,noche,0,,economica,4.95,46,366
+b3a6b57701e1d045,2026-12-05,2027-01-20,CTG,JFK,Delta,DL 985 · DL 2420,tarde,mañana,1,ATL,economica,18.5,46,415
+e3e55dc41bddd3f2,2026-12-05,2027-01-20,CTG,JFK,American,AA 2168 · AA 2077,atardecer,trasnoche,1,MIA,economica,8.35,46,421
+42b5a72405f81560,2026-12-05,2027-01-20,CTG,JFK,COPA,CM 160 · CM 813,mañana,atardecer,1,PTY,economica,7.7,46,488
+2736f6ede134ef94,2026-12-05,2027-01-20,CTG,JFK,Avianca,AV 9267 · AV 42,noche,madrugada,1,MDE,economica,8.0,46,826
+dba6cdc4e3c999a7,2026-12-05,2027-01-20,CTG,MCO,JetBlue,B6 1784 · B6 1948,tarde,noche,1,FLL,economica,8.3,46,302
+078a48ee7bf3ea1c,2026-12-05,2027-01-20,CTG,MCO,American,AA 2170 · AA 2822 · AA 449,tarde,mañana,2,MIA · CLT,economica,19.73,46,336
+772233529c0b1e71,2026-12-05,2027-01-20,CTG,MCO,Avianca,AV 9717 · AV 202,mañana,atardecer,1,MDE,economica,6.75,46,372
+ce33a756c457a83c,2026-12-05,2027-01-20,CTG,MCO,American,AA 2168 · AA 3251,atardecer,noche,1,MIA,economica,6.68,46,429
+07f181b010b3cd45,2026-12-05,2027-01-20,CTG,MCO,Delta,DL 985 · DL 1562,tarde,trasnoche,1,ATL,economica,9.3,46,548
+1c7eb71f77ee701f,2026-12-05,2027-01-20,CTG,MCO,COPA,CM 453 · CM 285,tarde,noche,1,PTY,economica,9.92,46,550
+71f84f33b3f7fcda,2026-12-05,2027-01-20,CTG,MCO,COPA,CM 365 · CM 434,tarde,noche,1,PTY,economica,7.28,46,622
+7db2397b028e1fb9,2026-12-05,2027-01-20,CTG,MCO,COPA,CM 160 · CM 478,mañana,tarde,1,PTY,economica,6.0,46,622
+c2e74610f8a1617c,2026-12-05,2027-01-20,CTG,MCO,COPA,CM 203 · CM 867,madrugada,tarde,1,PTY,economica,6.23,46,622
+f95fb090bf7abc40,2026-12-05,2027-01-20,CTG,MCO,COPA,CM 365 · CM 285,tarde,noche,1,PTY,economica,6.92,46,622
+67ea5ce46df548c8,2026-12-05,2027-01-20,CTG,MCO,LATAM,LA 4111 · LA 4406,madrugada,tarde,1,BOG,economica,8.25,46,665
+dd8c511edcc6cda0,2026-12-05,2027-01-20,CTG,MCO,American,AA 2170 · AA 2803,tarde,noche,1,MIA,economica,6.43,46,764
+03e181b998972bb8,2026-12-05,2027-01-20,CTG,MIA,American,AA 2168,atardecer,atardecer,0,,economica,3.08,46,286
+36e9a0d20b5f0b7a,2026-12-05,2027-01-20,CTG,MIA,Avianca,AV 8423 · AV 4,mañana,atardecer,1,BOG,economica,7.67,46,301
+50e9a5ed167d2209,2026-12-05,2027-01-20,CTG,MIA,Avianca,AV 8551 · AV 30,mañana,tarde,1,MDE,economica,6.0,46,303
+020a51a31dcc91a1,2026-12-05,2027-01-20,CTG,MIA,Delta,DL 985 · DL 1589,tarde,trasnoche,1,ATL,economica,9.27,46,382
+b67927d8966069b8,2026-12-05,2027-01-20,CTG,MIA,American,AA 2170,tarde,atardecer,0,,economica,3.08,46,444
+16030e2199305c90,2026-12-05,2027-01-20,CTG,MIA,COPA,CM 203 · CM 419,madrugada,mañana,1,PTY,economica,5.17,46,490
+7944a3d52bfb6166,2026-12-05,2027-01-20,MDE,FLL,Avianca,AV 190,mañana,tarde,0,,economica,3.58,46,335
+4ab7d9d22ee7630b,2026-12-05,2027-01-20,MDE,FLL,Avianca,AV 9335 · AV 36,noche,tarde,1,BOG,economica,14.08,46,340
+56ecc4c8e937311b,2026-12-05,2027-01-20,MDE,FLL,Avianca,AV 9357 · AV 36,madrugada,tarde,1,BOG,economica,6.83,46,420
+7efa4e7d18398fba,2026-12-05,2027-01-20,MDE,FLL,COPA,CM 164 · CM 265,mañana,tarde,1,PTY,economica,6.83,46,421
+befc9af006a4380e,2026-12-05,2027-01-20,MDE,FLL,COPA,CM 398 · CM 265,mañana,tarde,1,PTY,economica,6.17,46,462
+e48bb096d418b037,2026-12-05,2027-01-20,MDE,FLL,COPA,CM 154 · CM 265,tarde,tarde,1,PTY,economica,24.17,46,462
+c2569c4ffc9b13a5,2026-12-05,2027-01-20,MDE,FLL,JetBlue,B6 40,tarde,atardecer,0,,economica,3.57,46,524
+aba10349f39c324e,2026-12-05,2027-01-20,MDE,FLL,Aeromexico,AM 799 · AM 468,trasnoche,tarde,1,MEX,economica,13.17,46,542
+6f4ac1dd4a37bd6e,2026-12-05,2027-01-20,MDE,FLL,Varias,AV 159 · UA 2083 · UA 2261,atardecer,mañana,2,UIO · IAH,economica,17.83,46,1303
+06400fb4d304f6c3,2026-12-05,2027-01-20,MDE,FLL,Varias,AV 656 · UA 1172 · UA 2261,noche,mañana,2,SJO · IAH,economica,14.83,46,1760
+ef097c35893d7ee6,2026-12-05,2027-01-20,MDE,JFK,COPA,CM 164 · CM 804,mañana,trasnoche,1,PTY,economica,16.42,46,416
+3d5157ace0835f99,2026-12-05,2027-01-20,MDE,JFK,JetBlue,B6 1704 · B6 2104,atardecer,mañana,1,SJU,economica,14.83,46,472
+95b93987b292a330,2026-12-05,2027-01-20,MDE,JFK,American,AA 1128 · AA 2822 · AA 3199,tarde,mañana,2,MIA · CLT,economica,19.48,46,507
+5b4d28a51bc2ce85,2026-12-05,2027-01-20,MDE,JFK,COPA,CM 154 · CM 804,tarde,trasnoche,1,PTY,economica,9.75,46,557
+72aa285c8366a46d,2026-12-05,2027-01-20,MDE,JFK,COPA,CM 151 · CM 809,madrugada,tarde,1,PTY,economica,7.95,46,557
+b55005b445e69f96,2026-12-05,2027-01-20,MDE,JFK,COPA,CM 157 · CM 808,atardecer,trasnoche,1,PTY,economica,8.65,46,557
+70201fe75fc12f1e,2026-12-05,2027-01-20,MDE,JFK,Avianca,AV 144,atardecer,noche,0,,economica,5.75,46,620
+e888dd110e3ebf02,2026-12-05,2027-01-20,MDE,JFK,Avianca,AV 42,noche,madrugada,0,,economica,5.5,46,620
+c3805c869b9e730d,2026-12-05,2027-01-20,MDE,JFK,COPA,CM 398 · CM 813,mañana,atardecer,1,PTY,economica,8.03,46,712
+256d017341ca1b07,2026-12-05,2027-01-20,MDE,JFK,JetBlue,B6 40 · B6 2,tarde,noche,1,FLL,economica,9.65,46,1018
+a578ae526499cd17,2026-12-05,2027-01-20,MDE,MCO,Frontier,F9 545,tarde,atardecer,0,,economica,3.98,46,285
+65ca76c31bdbf083,2026-12-05,2027-01-20,MDE,MCO,Avianca,AV 202,tarde,atardecer,0,,economica,3.92,46,403
+1636c035f1222c5f,2026-12-05,2027-01-20,MDE,MCO,Avianca,AV 8435 · AV 216,madrugada,tarde,1,BOG,economica,7.67,46,408
+499e73dc7263a056,2026-12-05,2027-01-20,MDE,MCO,Avianca,AV 9349 · AV 28,madrugada,tarde,1,BOG,economica,7.25,46,408
+857b606b7e53ec10,2026-12-05,2027-01-20,MDE,MCO,COPA,CM 398 · CM 434,mañana,noche,1,PTY,economica,13.12,46,456
+6d89b3580b52796c,2026-12-05,2027-01-20,MDE,MCO,COPA,CM 164 · CM 478,mañana,tarde,1,PTY,economica,7.0,46,506
+859309f6b4376d8d,2026-12-05,2027-01-20,MDE,MCO,COPA,CM 209 · CM 867,madrugada,tarde,1,PTY,economica,6.23,46,506
+f35bfe438d926926,2026-12-05,2027-01-20,MDE,MCO,COPA,CM 154 · CM 434,tarde,noche,1,PTY,economica,7.12,46,506
+ae4a616e624b54ea,2026-12-05,2027-01-20,MDE,MCO,COPA,CM 398 · CM 478,mañana,tarde,1,PTY,economica,6.33,46,572
+3d581fa4deb154c8,2026-12-05,2027-01-20,MDE,MCO,COPA,CM 151 · CM 805,madrugada,mañana,1,PTY,economica,6.0,46,645
+60bdc62657a84eec,2026-12-05,2027-01-20,MDE,MIA,Avianca,AV 370 · AV 450 · AV 450,tarde,noche,2,SAL · MGA,economica,8.75,46,276
+7947afe3a00fb036,2026-12-05,2027-01-20,MDE,MIA,Avianca,AV 9379 · AV 8,atardecer,trasnoche,1,BOG,economica,9.0,46,279
+c9a59829dcf84d8d,2026-12-05,2027-01-20,MDE,MIA,Avianca,AV 9305 · AV 6,atardecer,trasnoche,1,BOG,economica,7.0,46,279
+b0686836a93a6413,2026-12-05,2027-01-20,MDE,MIA,COPA,CM 154 · CM 740,tarde,trasnoche,1,PTY,economica,9.67,46,308
+7704f9a656284f50,2026-12-05,2027-01-20,MDE,MIA,COPA,CM 154 · CM 432,tarde,trasnoche,1,PTY,economica,9.38,46,326
+c5ed523db6d4bb6b,2026-12-05,2027-01-20,MDE,MIA,Avianca,AV 30,mañana,tarde,0,,economica,3.58,46,382
+f274438176e4b183,2026-12-05,2027-01-20,MDE,MIA,LATAM,LA 4041 · LA 4400,noche,tarde,1,BOG,economica,13.08,46,387
+4ee7054dbbfec6e0,2026-12-05,2027-01-20,MDE,MIA,COPA,CM 154 · CM 441,tarde,noche,1,PTY,economica,6.37,46,398
+7fb8c14912b86e3d,2026-12-05,2027-01-20,MDE,MIA,COPA,CM 157 · CM 432,atardecer,trasnoche,1,PTY,economica,6.3,46,398
+869bddc078dcfdf8,2026-12-05,2027-01-20,MDE,MIA,American,AA 1128,tarde,atardecer,0,,economica,3.82,46,624
+a43357f7712c4058,2026-12-05,2027-01-20,MDE,MIA,American,AA 924,madrugada,mañana,0,,economica,3.68,46,624
+ac40ab73283b4205,2026-12-05,2027-02-18,BOG,FLL,Delta,DL 980 · DL 1670,mañana,atardecer,1,ATL,economica,10.5,75,259
+bf087d97b8dbe549,2026-12-05,2027-02-18,BOG,FLL,Delta,DL 983 · DL 1229,tarde,trasnoche,1,ATL,economica,8.83,75,259
+86f7395391eeb393,2026-12-05,2027-02-18,BOG,FLL,American,AA 1122 · AA 1340,noche,mañana,1,DFW,economica,10.92,75,344
+9f6ae3fa699a4925,2026-12-05,2027-02-18,BOG,FLL,Avianca,AV 66,tarde,atardecer,0,,economica,3.92,75,394
+ab5c44780cbd3f5b,2026-12-05,2027-02-18,BOG,FLL,Avianca,AV 36,mañana,tarde,0,,economica,3.92,75,394
+d9c0c77eca07a21b,2026-12-05,2027-02-18,BOG,FLL,Avianca,AV 9338 · AV 190,mañana,tarde,1,MDE,economica,5.75,75,403
+e87589c1591181d0,2026-12-05,2027-02-18,BOG,FLL,COPA,CM 412 · CM 265,mañana,tarde,1,PTY,economica,6.65,75,419
+50627c842b0d4518,2026-12-05,2027-02-18,BOG,FLL,United,UA 206 · UA 2261,trasnoche,mañana,1,IAH,economica,9.6,75,449
+f75a5326fdfb9424,2026-12-05,2027-02-18,BOG,FLL,Delta,DL 980 · DL 2345,mañana,atardecer,1,ATL,economica,8.5,75,457
+6da8c231c588d11e,2026-12-05,2027-02-18,BOG,JFK,LATAM,LA 4910 · LA 2468,atardecer,mañana,1,LIM,economica,13.5,75,644
+482bfd9b5d8deb41,2026-12-05,2027-02-18,BOG,JFK,Delta,DL 983 · DL 2386,tarde,trasnoche,1,ATL,economica,9.07,75,657
+a76173e7b06a21c4,2026-12-05,2027-02-18,BOG,JFK,Varias,LA 4406 · DL 2775,mañana,atardecer,1,MCO,economica,9.67,75,662
+1e8df1d17b9ff5eb,2026-12-05,2027-02-18,BOG,JFK,COPA,CM 837 · CM 809,madrugada,tarde,1,PTY,economica,8.2,75,683
+30e6c744883e83bb,2026-12-05,2027-02-18,BOG,JFK,Delta,DL 980 · DL 2398,mañana,atardecer,1,ATL,economica,8.75,75,711
+29e6f82e915379e6,2026-12-05,2027-02-18,BOG,JFK,Avianca,AV 244,atardecer,noche,0,,economica,5.92,75,765
+775c8b45c55e2693,2026-12-05,2027-02-18,BOG,JFK,Avianca,AV 210,madrugada,tarde,0,,economica,5.92,75,765
+80074ec1d60c50f7,2026-12-05,2027-02-18,BOG,JFK,Avianca,AV 20,noche,madrugada,0,,economica,5.92,75,765
+14ccf043e4fec290,2026-12-05,2027-02-18,BOG,JFK,Avianca,AV 9308 · AV 152,atardecer,trasnoche,1,MDE,economica,7.92,75,774
+a61f16413497e6eb,2026-12-05,2027-02-18,BOG,MCO,Frontier,F9 549,tarde,atardecer,0,,economica,4.35,75,308
+9f880f16674e9ce3,2026-12-05,2027-02-18,BOG,MCO,LATAM,LA 4406,mañana,tarde,0,,economica,4.25,75,403
+086e9fe6382a3c67,2026-12-05,2027-02-18,BOG,MCO,COPA,CM 495 · CM 867,madrugada,tarde,1,PTY,economica,6.53,75,410
+0f0b3d9829a49ca7,2026-12-05,2027-02-18,BOG,MCO,COPA,CM 244 · CM 285,tarde,noche,1,PTY,economica,7.53,75,410
+4dfc793f61f4b787,2026-12-05,2027-02-18,BOG,MCO,COPA,CM 837 · CM 805,madrugada,mañana,1,PTY,economica,6.25,75,410
+aa7fa71607cf0bb8,2026-12-05,2027-02-18,BOG,MCO,Avianca,AV 118,atardecer,noche,0,,economica,4.25,75,440
+35c40a2644e6e7f7,2026-12-05,2027-02-18,BOG,MCO,Avianca,AV 216,mañana,tarde,0,,economica,4.25,75,526
+4bf76f80ad30b818,2026-12-05,2027-02-18,BOG,MCO,Avianca,AV 28,mañana,tarde,0,,economica,4.25,75,526
+acbac009df6cff05,2026-12-05,2027-02-18,BOG,MIA,Arajet,DM 1503 · DM 2104,mañana,atardecer,1,SDQ,economica,8.28,75,235
+7b2e9c7a96879e19,2026-12-05,2027-02-18,BOG,MIA,LATAM,LA 4402,mañana,tarde,0,,economica,4.0,75,254
+4cf492f08630f0f3,2026-12-05,2027-02-18,BOG,MIA,American,AA 916,tarde,atardecer,0,,economica,4.25,75,257
+92fe20cb0501c4a5,2026-12-05,2027-02-18,BOG,MIA,American,AA 1130,mañana,tarde,0,,economica,4.08,75,257
+383c5bb73a686a7b,2026-12-05,2027-02-18,BOG,MIA,Avianca,AV 4,tarde,atardecer,0,,economica,4.0,75,394
+9315d826db85323b,2026-12-05,2027-02-18,BOG,MIA,Avianca,AV 126,madrugada,mañana,0,,economica,4.0,75,394
+a4c1d7e5143651ef,2026-12-05,2027-02-18,BOG,MIA,Avianca,AV 6,noche,trasnoche,0,,economica,4.0,75,394
+f14b696676da2853,2026-12-05,2027-02-18,BOG,MIA,Avianca,AV 8,noche,trasnoche,0,,economica,3.83,75,394
+ec72e35eb9cdd415,2026-12-05,2027-02-18,BOG,MIA,Emirates,EK 214,atardecer,noche,0,,economica,3.92,75,451
+40df28fa0c1ee349,2026-12-05,2027-02-18,CLO,FLL,Avianca,AV 9366 · AV 66,mañana,atardecer,1,BOG,economica,7.08,75,256
+82dbff0473851a7d,2026-12-05,2027-02-18,CLO,FLL,Avianca,AV 9220 · AV 36,noche,tarde,1,BOG,economica,14.25,75,256
+b4d381d2d7719e00,2026-12-05,2027-02-18,CLO,FLL,Avianca,AV 9544 · AV 36,madrugada,tarde,1,BOG,economica,8.0,75,256
+85c7f33d533100be,2026-12-05,2027-02-18,CLO,FLL,Avianca,AV 8448 · AV 190,madrugada,tarde,1,MDE,economica,10.0,75,262
+a4211082a0e4d32e,2026-12-05,2027-02-18,CLO,FLL,JetBlue,B6 1540,tarde,atardecer,0,,economica,4.07,75,266
+1641091912d581bf,2026-12-05,2027-02-18,CLO,FLL,COPA,CM 842 · CM 265,mañana,tarde,1,PTY,economica,6.67,75,307
+ff4b1c106a85692c,2026-12-05,2027-02-18,CLO,FLL,Varias,AV 9220 · UA 206 · UA 2261,noche,mañana,2,BOG · IAH,economica,12.6,75,452
+5338aa373ecbedcd,2026-12-05,2027-02-18,CLO,FLL,Varias,CM 247 · CM 404 · UA 1825,tarde,mañana,2,PTY · IAD,economica,20.75,75,1306
+71c690b078b917a7,2026-12-05,2027-02-18,CLO,JFK,American,AA 920 · AA 1120 · AA 4396,tarde,madrugada,2,MIA · DCA,economica,16.02,75,289
+442231d57b8f0cac,2026-12-05,2027-02-18,CLO,JFK,COPA,CM 322 · CM 809,madrugada,tarde,1,PTY,economica,8.35,75,417
+74ad71c424843697,2026-12-05,2027-02-18,CLO,JFK,JetBlue,B6 1540 · B6 2,tarde,noche,1,FLL,economica,9.02,75,600
+20cb8cd4f8396bd7,2026-12-05,2027-02-18,CLO,JFK,COPA,CM 247 · CM 808,tarde,trasnoche,1,PTY,economica,11.85,75,626
+6fd0c28d24d74a9c,2026-12-05,2027-02-18,CLO,JFK,American,AA 920 · AA 2077,tarde,trasnoche,1,MIA,economica,9.47,75,693
+eb86e3c8eea7a0ba,2026-12-05,2027-02-18,CLO,JFK,Varias,LA 4064 · LA 4402 · DL 2003,madrugada,noche,2,BOG · MIA,economica,12.83,75,712
+f8f3a7f803c1c6fe,2026-12-05,2027-02-18,CLO,JFK,COPA,CM 247 · CM 4804,tarde,noche,1,PTY,economica,8.28,75,725
+79ed70aaac1b3d53,2026-12-05,2027-02-18,CLO,JFK,Avianca,AV 9384 · AV 42,noche,madrugada,1,MDE,economica,7.92,75,819
+b7de5b8df9b3823d,2026-12-05,2027-02-18,CLO,MCO,JetBlue,B6 1540 · B6 1948,tarde,noche,1,FLL,economica,7.15,75,313
+3964b379a2a7ab22,2026-12-05,2027-02-18,CLO,MCO,LATAM,LA 4098 · LA 4406,noche,tarde,1,BOG,economica,13.92,75,316
+6347495516332d3b,2026-12-05,2027-02-18,CLO,MCO,COPA,CM 842 · CM 478,mañana,tarde,1,PTY,economica,6.97,75,318
+f77f47853af95186,2026-12-05,2027-02-18,CLO,MCO,COPA,CM 247 · CM 285,tarde,noche,1,PTY,economica,6.9,75,318
+180b0b424a7986ee,2026-12-05,2027-02-18,CLO,MCO,American,AA 920 · AA 3251,tarde,trasnoche,1,MIA,economica,8.95,75,322
+14f2b9e127b7de2f,2026-12-05,2027-02-18,CLO,MCO,COPA,CM 322 · CM 805,madrugada,mañana,1,PTY,economica,6.4,75,336
+c14ce97d97062ae0,2026-12-05,2027-02-18,CLO,MCO,American,AA 920 · AA 2803,tarde,noche,1,MIA,economica,8.2,75,416
+892442dc44d1fb81,2026-12-05,2027-02-18,CLO,MCO,Varias,AV 9220 · UA 206 · UA 2245,noche,mañana,2,BOG · IAH,economica,12.18,75,436
+1b5947d5e8eda905,2026-12-05,2027-02-18,CLO,MCO,Avianca,AV 8454 · AV 216,madrugada,tarde,1,BOG,economica,7.5,75,463
+b7190e8cc21ad423,2026-12-05,2027-02-18,CLO,MIA,American,AA 920,tarde,atardecer,0,,economica,4.02,75,257
+9b2cc291ae772403,2026-12-05,2027-02-18,CLO,MIA,LATAM,LA 4064 · LA 4402,madrugada,tarde,1,BOG,economica,7.0,75,317
+4781b82f060109a6,2026-12-05,2027-02-18,CLO,MIA,Avianca,AV 9844 · AV 8,atardecer,trasnoche,1,BOG,economica,7.42,75,345
+69ae318530871509,2026-12-05,2027-02-18,CLO,MIA,Avianca,AV 9544 · AV 126,madrugada,mañana,1,BOG,economica,6.92,75,345
+f415963aeb790342,2026-12-05,2027-02-18,CLO,MIA,Avianca,AV 9712 · AV 4,mañana,atardecer,1,BOG,economica,7.08,75,345
+872aee09c7676c9c,2026-12-05,2027-02-18,CLO,MIA,Avianca,AV 8448 · AV 30,madrugada,tarde,1,MDE,economica,9.5,75,351
+038c3ca63f5d14fe,2026-12-05,2027-02-18,CLO,MIA,COPA,CM 247 · CM 427,tarde,noche,1,PTY,economica,6.23,75,546
+237e514c39f38cfb,2026-12-05,2027-02-18,CLO,MIA,COPA,CM 308 · CM 240,mañana,atardecer,1,PTY,economica,7.15,75,546
+2cc382ffaf19e16f,2026-12-05,2027-02-18,CLO,MIA,COPA,CM 842 · CM 485,mañana,tarde,1,PTY,economica,7.03,75,546
+ccb7c191adf3e104,2026-12-05,2027-02-18,CTG,FLL,JetBlue,B6 1784,tarde,atardecer,0,,economica,3.0,75,291
+204c6ca0e7095456,2026-12-05,2027-02-18,CTG,FLL,Avianca,AV 9517 · AV 36,noche,tarde,1,BOG,economica,14.58,75,303
+f3021a2de18188cf,2026-12-05,2027-02-18,CTG,FLL,Avianca,AV 9541 · AV 36,madrugada,tarde,1,BOG,economica,7.25,75,303
+3743abf3e713dfa7,2026-12-05,2027-02-18,CTG,FLL,United,UA 578 · UA 2261,tarde,mañana,1,IAH,economica,20.77,75,305
+bf4a6103d3921ae3,2026-12-05,2027-02-18,CTG,FLL,Avianca,AV 8551 · AV 190,mañana,tarde,1,MDE,economica,6.5,75,306
+a8071eb5b0b09153,2026-12-05,2027-02-18,CTG,FLL,Avianca,AV 8499 · AV 190,noche,tarde,1,MDE,economica,16.58,75,315
+fc5d72c5e468b6d9,2026-12-05,2027-02-18,CTG,FLL,Delta,DL 985 · DL 1229,tarde,trasnoche,1,ATL,economica,9.25,75,323
+37c7bd9045749801,2026-12-05,2027-02-18,CTG,FLL,COPA,CM 160 · CM 265,mañana,tarde,1,PTY,economica,5.73,75,450
+4f4c83b3fc92d4e5,2026-12-05,2027-02-18,CTG,JFK,LATAM,LA 4131 · LA 4910 · LA 2468,tarde,mañana,2,BOG · LIM,economica,16.42,75,336
+a4942f5d6af38df0,2026-12-05,2027-02-18,CTG,JFK,American,AA 914 · AA 3184 · AA 401,atardecer,mañana,2,MIA · CLT,economica,18.57,75,342
+05ac39cddfb5ad79,2026-12-05,2027-02-18,CTG,JFK,JetBlue,B6 1784 · B6 2,tarde,noche,1,FLL,economica,10.1,75,343
+ead677d57a19cdd5,2026-12-05,2027-02-18,CTG,JFK,Varias,LA 4119 · LA 4402 · DL 2003,madrugada,noche,2,BOG · MIA,economica,14.42,75,345
+78f9fda602d2484c,2026-12-05,2027-02-18,CTG,JFK,American,AA 914 · AA 1120 · AA 4396,atardecer,madrugada,2,MIA · DCA,economica,15.07,75,348
+223ff29c2727c67e,2026-12-05,2027-02-18,CTG,JFK,JetBlue,B6 1532,tarde,noche,0,,economica,4.95,75,374
+7d8e3775b5298b33,2026-12-05,2027-02-18,CTG,JFK,LATAM,LA 2391 · LA 2468,atardecer,mañana,1,LIM,economica,14.75,75,447
+678067c4f2b25254,2026-12-05,2027-02-18,CTG,JFK,COPA,CM 825 · CM 808,atardecer,trasnoche,1,PTY,economica,7.9,75,488
+878936531cd8dddf,2026-12-05,2027-02-18,CTG,JFK,Avianca,AV 9267 · AV 42,noche,madrugada,1,MDE,economica,8.0,75,814
+8eebb449e83e9d28,2026-12-05,2027-02-18,CTG,MCO,JetBlue,B6 1784 · B6 1948,tarde,noche,1,FLL,economica,8.23,75,288
+3de7e1ee5f07bf47,2026-12-05,2027-02-18,CTG,MCO,American,AA 1144 · AA 847,tarde,noche,1,MIA,economica,6.62,75,310
+6c21ae184fc05d23,2026-12-05,2027-02-18,CTG,MCO,American,AA 914 · AA 2803,atardecer,noche,1,MIA,economica,7.25,75,310
+f755c5ca25a399fb,2026-12-05,2027-02-18,CTG,MCO,United,UA 578 · UA 2245,tarde,mañana,1,IAH,economica,20.35,75,310
+cf190c8a08d369ae,2026-12-05,2027-02-18,CTG,MCO,United,UA 1534 · UA 689,atardecer,trasnoche,1,IAD,economica,8.77,75,404
+93c9b93e13c2c5b8,2026-12-05,2027-02-18,CTG,MCO,Varias,CM 203 · UA 1249 · UA 496,madrugada,atardecer,2,PTY · IAH,economica,11.33,75,407
+0a7ab6a3defd495c,2026-12-05,2027-02-18,CTG,MCO,Avianca,AV 9785 · AV 216,madrugada,tarde,1,BOG,economica,8.25,75,497
+e3bb6cb0c7c8dd25,2026-12-05,2027-02-18,CTG,MCO,Avianca,AV 9795 · AV 28,madrugada,tarde,1,BOG,economica,7.83,75,497
+6006382f6c5e2cfd,2026-12-05,2027-02-18,CTG,MCO,LATAM,LA 4111 · LA 4406,madrugada,tarde,1,BOG,economica,8.25,75,545
+e3ffc79be18f9f95,2026-12-05,2027-02-18,CTG,MCO,COPA,CM 203 · CM 867,madrugada,tarde,1,PTY,economica,6.28,75,550
+20f903e2e6e5a984,2026-12-05,2027-02-18,CTG,MCO,COPA,CM 160 · CM 478,mañana,tarde,1,PTY,economica,6.03,75,622
+3fc76077dfdf0f94,2026-12-05,2027-02-18,CTG,MIA,American,AA 1144,tarde,atardecer,0,,economica,3.1,75,299
+525eb2ae54b34c4c,2026-12-05,2027-02-18,CTG,MIA,American,AA 914,atardecer,atardecer,0,,economica,3.13,75,299
+ff895b213677a161,2026-12-05,2027-02-18,CTG,MIA,Avianca,AV 8423 · AV 4,mañana,atardecer,1,BOG,economica,7.67,75,301
+19da60062a6785d2,2026-12-05,2027-02-18,CTG,MIA,Avianca,AV 8551 · AV 30,mañana,tarde,1,MDE,economica,6.0,75,303
+95d8913822de3a8f,2026-12-05,2027-02-18,CTG,MIA,United,UA 578 · UA 604,tarde,mañana,1,IAH,economica,20.88,75,305
+d6dd621ae050203c,2026-12-05,2027-02-18,CTG,MIA,LATAM,LA 4119 · LA 4402,madrugada,tarde,1,BOG,economica,8.58,75,316
+e6070cf644d41a3d,2026-12-05,2027-02-18,CTG,MIA,COPA,CM 825 · CM 432,atardecer,trasnoche,1,PTY,economica,5.58,75,490
+023ba3285dd6dd06,2026-12-05,2027-02-18,MDE,FLL,Varias,LA 2393 · DL 150 · DL 1094,atardecer,mañana,2,LIM · ATL,economica,16.33,75,277
+3fe8397b08c1e0de,2026-12-05,2027-02-18,MDE,FLL,Varias,LA 4005 · DL 980 · DL 1670,madrugada,atardecer,2,BOG · ATL,economica,13.92,75,282
+d758ee2c5a9c13d7,2026-12-05,2027-02-18,MDE,FLL,Varias,LA 4045 · DL 983 · DL 1229,tarde,trasnoche,2,BOG · ATL,economica,12.0,75,282
+5f14b655fd015ae7,2026-12-05,2027-02-18,MDE,FLL,JetBlue,B6 40,tarde,atardecer,0,,economica,3.57,75,307
+4ebc84f9e67e428c,2026-12-05,2027-02-18,MDE,FLL,Avianca,AV 190,mañana,tarde,0,,economica,3.58,75,335
+3444d387e73bb168,2026-12-05,2027-02-18,MDE,FLL,JetBlue,B6 1704 · B6 2054,atardecer,trasnoche,1,SJU,economica,7.4,75,338
+2feb1978b7970b9a,2026-12-05,2027-02-18,MDE,FLL,Avianca,AV 9335 · AV 36,noche,tarde,1,BOG,economica,14.08,75,340
+87190bf64731432d,2026-12-05,2027-02-18,MDE,FLL,Avianca,AV 9349 · AV 36,madrugada,tarde,1,BOG,economica,7.42,75,340
+7f673e57d21a0420,2026-12-05,2027-02-18,MDE,FLL,COPA,CM 398 · CM 265,mañana,tarde,1,PTY,economica,6.07,75,344
+258a9d4c70846a03,2026-12-05,2027-02-18,MDE,JFK,American,AA 2164 · AA 1717,trasnoche,atardecer,1,MIA,economica,16.57,75,353
+52a7d6a9b23204e5,2026-12-05,2027-02-18,MDE,JFK,American,AA 924 · AA 2368 · AA 4702,madrugada,trasnoche,2,MIA · DCA,economica,17.15,75,353
+8552874b3dd5bdcb,2026-12-05,2027-02-18,MDE,JFK,American,AA 924 · AA 1769 · AA 4702,madrugada,trasnoche,2,MIA · DCA,economica,17.15,75,353
+d1cf6c2ca1f426aa,2026-12-05,2027-02-18,MDE,JFK,American,AA 2164 · AA 3213 · AA 1529,trasnoche,tarde,2,MIA · ORD,economica,12.58,75,353
+82a1bb5f5373e09a,2026-12-05,2027-02-18,MDE,JFK,JetBlue,B6 1704 · B6 304,atardecer,trasnoche,1,SJU,economica,9.68,75,354
+0394f2766f8a850d,2026-12-05,2027-02-18,MDE,JFK,COPA,CM 151 · CM 809,madrugada,tarde,1,PTY,economica,7.95,75,392
+2dab03d297d0cac8,2026-12-05,2027-02-18,MDE,JFK,American,AA 924 · AA 1717,madrugada,atardecer,1,MIA,economica,10.98,75,427
+9fa51bbea06c3a0f,2026-12-05,2027-02-18,MDE,JFK,American,AA 2164 · AA 1093,trasnoche,mañana,1,MIA,economica,10.12,75,427
+04b0fa213709a095,2026-12-05,2027-02-18,MDE,JFK,Avianca,AV 152,noche,trasnoche,0,,economica,5.67,75,620
+220a2bd8ca0ce266,2026-12-05,2027-02-18,MDE,JFK,Avianca,AV 42,noche,madrugada,0,,economica,5.5,75,620
+d142a01b4bb86dd1,2026-12-05,2027-02-18,MDE,JFK,JetBlue,B6 40 · B6 2,tarde,noche,1,FLL,economica,9.68,75,633
+610a34a34d7da850,2026-12-05,2027-02-18,MDE,MCO,JetBlue,B6 40 · B6 1948,tarde,noche,1,FLL,economica,7.82,75,285
+d8c019c7d1323bbf,2026-12-05,2027-02-18,MDE,MCO,Frontier,F9 545,tarde,atardecer,0,,economica,4.0,75,310
+b77034354d6e5033,2026-12-05,2027-02-18,MDE,MCO,JetBlue,B6 1704 · B6 1434,atardecer,trasnoche,1,SJU,economica,7.93,75,367
+4e3625cb389a8c34,2026-12-05,2027-02-18,MDE,MCO,LATAM,LA 4011 · LA 4406,madrugada,tarde,1,BOG,economica,6.58,75,382
+44f99f0cd337d40c,2026-12-05,2027-02-18,MDE,MCO,COPA,CM 398 · CM 478,mañana,tarde,1,PTY,economica,6.37,75,426
+5f52a8378ce4c8d6,2026-12-05,2027-02-18,MDE,MCO,COPA,CM 766 · CM 434,atardecer,noche,1,PTY,economica,5.87,75,426
+6789bfed510fd708,2026-12-05,2027-02-18,MDE,MCO,COPA,CM 154 · CM 285,tarde,noche,1,PTY,economica,6.78,75,426
+ca7eee1a9de8338f,2026-12-05,2027-02-18,MDE,MCO,COPA,CM 151 · CM 805,madrugada,mañana,1,PTY,economica,6.0,75,426
+e131f823d3165478,2026-12-05,2027-02-18,MDE,MIA,Arajet,DM 1737 · DM 2104,mañana,atardecer,1,SDQ,economica,8.28,75,235
+8becdb122589f996,2026-12-05,2027-02-18,MDE,MIA,American,AA 1128,tarde,atardecer,0,,economica,3.85,75,260
+cd9ad91ec89aed4a,2026-12-05,2027-02-18,MDE,MIA,American,AA 2164,trasnoche,madrugada,0,,economica,3.63,75,260
+fd6be9c7a0f50f81,2026-12-05,2027-02-18,MDE,MIA,American,AA 924,madrugada,mañana,0,,economica,3.8,75,260
+32473eb56c86224d,2026-12-05,2027-02-18,MDE,MIA,LATAM,LA 4009 · LA 4402,madrugada,tarde,1,BOG,economica,6.92,75,266
+92202cf58470ff56,2026-12-05,2027-02-18,MDE,MIA,Avianca,AV 30,mañana,tarde,0,,economica,3.58,75,274
+1478fb317221f285,2026-12-05,2027-02-18,MDE,MIA,Avianca,AV 9303 · AV 8,atardecer,trasnoche,1,BOG,economica,7.25,75,279
+1c3f82efb9ca58c8,2026-12-05,2027-02-18,MDE,MIA,Avianca,AV 9305 · AV 6,atardecer,trasnoche,1,BOG,economica,7.0,75,279

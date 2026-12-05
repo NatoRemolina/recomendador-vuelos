@@ -1,6 +1,6 @@
 """Modelo de precio para las rutas Colombia → Estados Unidos, con los datos del buscador en vivo.
 
-Mismo método que el modelo principal: línea base, Ridge y XGBoost, validación cruzada de 5 pliegues
+Mismo método que el modelo principal: línea base, Ridge, Random Forest y XGBoost, validación cruzada de 5 pliegues
 agrupada por tramos compartidos e intervalos del 95 % por remuestreo de vuelos. Con pocos datos no hay prueba aparte:
 la cifra que se reporta es la de validación cruzada. El modelo se sirve solo si su reducción del error
 frente a la línea base tiene un intervalo por encima de cero; si no, se sirve la línea base y se dice.
@@ -23,6 +23,7 @@ CARPETA = MODELOS / "colombia"
 CANDIDATOS = {
     "linea_base": {},
     "lineal": {"alpha": 3.0},
+    "bosque": {"n_estimators": 300, "max_samples": None, "min_samples_leaf": 2, "max_features": 0.6},
     "xgboost": {"n_estimators": 300, "learning_rate": 0.05, "max_depth": 3, "min_child_weight": 2.0,
                 "subsample": 0.9, "colsample_bytree": 0.9},
 }
@@ -50,7 +51,7 @@ def grupos_por_tramo(vuelos: pd.Series) -> pd.Series:
 
 
 def main() -> dict:
-    opciones, historial, resumen = datos.leer()
+    opciones, historial, resumen = datos.cargar()
     CARPETA.mkdir(parents=True, exist_ok=True)
     if len(opciones) < MINIMO_OPCIONES:
         raise SystemExit(f"Hay {len(opciones)} opciones; hacen falta al menos {MINIMO_OPCIONES}. Corre el recolector.")
@@ -90,6 +91,11 @@ def main() -> dict:
             "fechas_de_vuelo": sorted(opciones["fecha_vuelo"].unique().tolist()),
             "historial_puntos": int(len(historial)),
             "moneda": "USD",
+        },
+        "aerolineas": sorted(opciones["aerolinea"].unique().tolist()),
+        "duracion_mediana_h": {
+            f"{o}-{d}-{int(e)}": float(v)
+            for (o, d, e), v in opciones.groupby(["origen", "destino", "escalas"])["duracion_h"].median().items()
         },
         "validacion": "5 pliegues agrupados por tramos compartidos (un mismo tramo nunca queda a los dos lados); "
         "con pocos datos no hay prueba aparte",

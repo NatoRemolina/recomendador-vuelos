@@ -10,11 +10,15 @@ import pandas as pd
 from vuelos.colombia import DESTINOS, ORIGENES
 from vuelos.config import RAIZ
 
-CARPETA = RAIZ / "datalake" / "raw" / "colombia"
+CARPETA = RAIZ / "datalake" / "raw" / "colombia"          # respuestas crudas del buscador: solo en el equipo local
+TABLAS = RAIZ / "datalake" / "raw" / "colombia-eeuu"      # tablas derivadas, versionadas
 COLUMNAS = [
     "id", "consultado", "fecha_vuelo", "origen", "destino", "aerolinea", "vuelo", "salida", "llegada",
     "escalas", "conexiones", "clase", "duracion_h", "dias_anticipacion", "precio",
 ]
+
+
+FRANJAS = ["madrugada", "mañana", "tarde", "atardecer", "noche", "trasnoche"]
 
 
 def franja(hora: int) -> str:
@@ -114,3 +118,47 @@ def leer(carpeta: Path = CARPETA) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFr
     df = pd.DataFrame(opciones, columns=COLUMNAS).drop_duplicates(subset=["id"]).reset_index(drop=True)
     hist = pd.DataFrame(historial).drop_duplicates(subset=["origen", "destino", "fecha_vuelo", "dia"])
     return df, hist.reset_index(drop=True), pd.DataFrame(resumen)
+
+
+def leer_tablas(tablas: Path = TABLAS) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Las tablas derivadas que se versionan. Si no existen, devuelve tablas vacías."""
+    if not (tablas / "opciones.csv").exists():
+        return pd.DataFrame(columns=COLUMNAS), pd.DataFrame(), pd.DataFrame()
+    opciones = pd.read_csv(tablas / "opciones.csv", dtype={"id": str, "conexiones": str}, keep_default_na=False)
+    historial = pd.read_csv(tablas / "historial.csv")
+    resumen = pd.read_csv(tablas / "resumen.csv")
+    return opciones[COLUMNAS], historial, resumen
+
+
+def cargar(carpeta: Path = CARPETA, tablas: Path = TABLAS) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Todo lo conocido: las tablas versionadas más las respuestas crudas que haya en el equipo, sin repetir."""
+    op_t, hist_t, res_t = leer_tablas(tablas)
+    vacio = (pd.DataFrame(columns=COLUMNAS), pd.DataFrame(), pd.DataFrame())
+    op_c, hist_c, res_c = leer(carpeta) if carpeta.exists() else vacio
+
+    def unir(a: pd.DataFrame, b: pd.DataFrame, llave: list[str]) -> pd.DataFrame:
+        partes = [x for x in (a, b) if not x.empty]
+        if not partes:
+            return a
+        return pd.concat(partes, ignore_index=True).drop_duplicates(subset=llave, keep="last").reset_index(drop=True)
+
+    return (
+        unir(op_t, op_c, ["id"]),
+        unir(hist_t, hist_c, ["origen", "destino", "fecha_vuelo", "dia"]),
+        unir(res_t, res_c, ["origen", "destino", "fecha_vuelo", "consultado"]),
+    )
+
+
+def exportar(carpeta: Path = CARPETA, tablas: Path = TABLAS) -> dict:
+    """Escribe las tablas derivadas (sin respuestas crudas, enlaces ni claves) para versionarlas."""
+    opciones, historial, resumen = cargar(carpeta, tablas)
+    tablas.mkdir(parents=True, exist_ok=True)
+    opciones.sort_values(["consultado", "fecha_vuelo", "origen", "destino", "precio", "id"]).to_csv(
+        tablas / "opciones.csv", index=False)
+    historial.sort_values(["origen", "destino", "fecha_vuelo", "dia"]).to_csv(tablas / "historial.csv", index=False)
+    resumen.sort_values(["origen", "destino", "fecha_vuelo", "consultado"]).to_csv(tablas / "resumen.csv", index=False)
+    return {"opciones": len(opciones), "historial": len(historial), "resumen": len(resumen)}
+
+
+if __name__ == "__main__":
+    print(exportar())

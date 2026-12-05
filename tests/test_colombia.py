@@ -128,3 +128,47 @@ def test_en_vivo_guarda_para_recalibrar_y_respeta_el_tope(cliente_colombia, monk
         assert conn.execute(select(func.count()).select_from(db.vuelos_colombia)).scalar_one() == 3
     assert c.get("/colombia/opciones", params={"origen": "MDE", "destino": "MIA"}).json()["total"] == 3
     assert c.post("/colombia/en-vivo", json={"origen": "MDE", "destino": "MIA", "fecha": fecha}).status_code == 429
+
+
+def test_tablas_derivadas_ida_y_vuelta(tmp_path):
+    crudas, tablas = tmp_path / "crudas", tmp_path / "tablas"
+    crudas.mkdir()
+    respuesta = _respuesta() | {"_recolector": {"origen": "MDE", "destino": "MIA", "fecha": "2027-01-20",
+                                                "consultado": "2026-12-05"}}
+    (crudas / "MDE_MIA_2027-01-20_2026-12-05.json").write_text(json.dumps(respuesta))
+    assert datos.exportar(crudas, tablas) == {"opciones": 3, "historial": 2, "resumen": 1}
+    texto = (tablas / "opciones.csv").read_text()
+    assert "booking" not in texto and "http" not in texto
+    solo_tablas, historial, resumen = datos.cargar(tmp_path / "no-existe", tablas)
+    assert len(solo_tablas) == 3 and len(historial) == 2 and len(resumen) == 1
+    assert solo_tablas["id"].map(type).eq(str).all()
+    assert set(solo_tablas["conexiones"]) == {"", "PTY", "MIA"}
+    juntas, _, _ = datos.cargar(crudas, tablas)
+    assert len(juntas) == 3
+
+
+def test_tablas_versionadas_y_modelo_de_colombia():
+    opciones, historial, resumen = datos.leer_tablas()
+    assert len(opciones) >= 600 and opciones["id"].is_unique
+    assert set(opciones["origen"]) == {"MDE", "BOG", "CLO", "CTG"}
+    assert set(opciones["destino"]) == {"MIA", "FLL", "MCO", "JFK"}
+    assert (opciones["precio"] > 0).all() and opciones["dias_anticipacion"].between(1, 330).all()
+    assert len(historial) > 3000 and len(resumen) >= 64
+
+
+def test_predict_de_colombia(tmp_path):
+    from vuelos.config import MODELOS
+    motor = create_engine(f"sqlite:///{tmp_path / 'p.db'}")
+    vuelo = {"origen": "MDE", "destino": "MIA", "aerolinea": "Avianca", "salida": "mañana", "llegada": "tarde",
+             "escalas": 0, "duracion_h": 3.6, "dias_anticipacion": 30}
+    with TestClient(crear_app(motor, MODELOS, tmp_path / "colombia")) as c:
+        r = c.post("/colombia/predict", json=vuelo)
+        assert r.status_code == 200
+        cuerpo = r.json()
+        bajo, alto = cuerpo["intervalo_80"]
+        assert cuerpo["moneda"] == "USD" and 100 < bajo < cuerpo["precio_esperado"] < alto < 3000
+        assert cuerpo["aerolinea_conocida"] is True
+        assert c.post("/colombia/predict", json={**vuelo, "destino": "LAX"}).status_code == 422
+        assert c.post("/colombia/predict", json={**vuelo, "escalas": 5}).status_code == 422
+    with TestClient(crear_app(motor, tmp_path, tmp_path / "colombia")) as c:
+        assert c.post("/colombia/predict", json=vuelo).status_code == 503
