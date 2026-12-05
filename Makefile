@@ -15,8 +15,10 @@ entrenar:  ## Reentrena y regenera models/ y reports/figuras (unos 3 minutos)
 etl:  ## Carga el catálogo en la base de DATABASE_URL (por omisión, SQLite local)
 	$(PY) -m vuelos.etl
 
-cuadernos:  ## Ejecuta los cuadernos de principio a fin
-	cd notebooks && ../$(PY) -m jupyter nbconvert --to notebook --execute --inplace *.ipynb
+cuadernos:  ## Ejecuta los cuadernos de principio a fin con el entorno del proyecto
+	$(PY) -m ipykernel install --sys-prefix --name vuelos --display-name "Python (vuelos)" > /dev/null
+	cd notebooks && PATH="$(CURDIR)/.venv/bin:$$PATH" jupyter nbconvert --to notebook --execute --inplace \
+		--ExecutePreprocessor.kernel_name=vuelos --ExecutePreprocessor.timeout=600 *.ipynb
 
 articulo:  ## Genera reports/articulo.pdf desde reports/articulo.html (requiere Chrome o Chromium)
 	$(PY) reports/generar_pdf.py
