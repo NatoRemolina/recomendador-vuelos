@@ -18,3 +18,5 @@ datalake/raw/expedia_completo/
 
 # Sistema
 .DS_Store
+datalake/processed/*.parquet
+datalake/processed/*.db
