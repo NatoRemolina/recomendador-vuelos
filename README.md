@@ -273,6 +273,32 @@ Los destinos se confirman con el historial de viajes de la empresa. Muchas de es
 | 4 · Reentrenar | Adaptar `datos.limpiar` a la nueva fuente y correr `make entrenar`. La validación y la regla de servir el modelo solo si supera a la línea base no cambian |
 | 5 · Integrar | El cotizador de la empresa consulta `/predict` y `/recomendar` y muestra el precio justo y la etiqueta de oferta junto a cada opción |
 
+### Ya funciona: datos reales y búsqueda en vivo
+
+La pestaña **Colombia → EE. UU.** de la interfaz muestra estas 16 rutas con precios reales del buscador de vuelos (Google Flights, vía SerpApi):
+
+- el precio más bajo de hoy por ruta, en un mapa de calor;
+- el rango típico y el nivel de precio;
+- unos 60 días de historial;
+- las opciones ordenadas por cuánto más baratas son de lo esperado.
+
+**Búsqueda en vivo.** Con la clave del buscador (`SERPAPI_KEY=... docker compose up --build`), el botón «Buscar ahora» consulta el buscador en ese momento. Cada respuesta se guarda en `datalake/raw/colombia/` para recalibrar el modelo. Tiene un tope diario (`COLOMBIA_TOPE_DIA`, 5 por omisión). Sin clave, la búsqueda queda apagada y el resto funciona con lo ya recogido.
+
+**Calibración.** `make colombia-recolectar FECHA=2027-02-10` recoge las 16 rutas, y `make colombia-entrenar` recalibra con todo lo acumulado.
+
+**Cómo se valida.** La validación agrupa los itinerarios que comparten algún tramo de vuelo, para que un mismo tramo nunca quede a la vez en entrenamiento y en validación. Si el modelo no supera a la línea base con un intervalo positivo, se sirve la línea base.
+
+**Primer resultado** (170 opciones, 5 dic 2026):
+
+| Método | Error |
+|---|---|
+| Línea base | 124 USD |
+| XGBoost | 122 USD |
+
+Todavía no hay diferencia clara, así que se sirve la línea base. Hacen falta más búsquedas, en más fechas.
+
+**Datos fuera del repositorio.** Las respuestas del buscador y el modelo de Colombia no se versionan: son datos de Google Flights y quedan solo en el equipo de quien los recoge.
+
 ## Datos, autoría y referencias
 
 - **Datos:** Bathwal, S. (2022). *Flight Price Prediction* [Conjunto de datos, CC0 1.0]. Kaggle. <https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction>. Columnas, procedencia y huella del archivo en [`datalake/raw/LEEME.md`](datalake/raw/LEEME.md).

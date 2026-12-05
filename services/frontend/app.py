@@ -182,8 +182,9 @@ with colombia_tab:
         mapa = pd.DataFrame(rutas_co["rutas"])
         mapa["ruta"] = mapa["origen_nombre"] + " → " + mapa["destino_nombre"]
         base = alt.Chart(mapa).encode(
-            x=alt.X("destino_nombre:N", title="Destino", sort=list(DESTINOS_US.values())),
-            y=alt.Y("origen_nombre:N", title="Origen", sort=list(ORIGENES_CO.values())),
+            x=alt.X("destino_nombre:N", title=None, sort=list(DESTINOS_US.values()),
+                    axis=alt.Axis(labelAngle=0, orient="top")),
+            y=alt.Y("origen_nombre:N", title=None, sort=list(ORIGENES_CO.values())),
         )
         celdas = base.mark_rect().encode(
             color=alt.Color("precio_mas_bajo:Q", title="US$", scale=alt.Scale(scheme="blues")),
@@ -193,7 +194,7 @@ with colombia_tab:
             text=alt.Text("precio_mas_bajo:Q", format="$,.0f"),
             color=alt.condition("datum.precio_mas_bajo > 450", alt.value("white"), alt.value("#1d1d1f")),
         )
-        st.altair_chart((celdas + texto).properties(height=230, title="Precio más bajo de hoy por ruta (US$)"),
+        st.altair_chart((celdas + texto).properties(height=220, title="Precio más bajo de hoy por ruta (US$)"),
                         use_container_width=True)
 
         c1, c2 = st.columns(2)
@@ -202,7 +203,8 @@ with colombia_tab:
         fila = mapa[(mapa["origen"] == origen_co) & (mapa["destino"] == destino_co)].iloc[0]
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Más bajo hoy", dolares(fila["precio_mas_bajo"]))
-        m2.metric("Rango típico", f"{dolares(fila['tipico_min'])} – {dolares(fila['tipico_max'])}")
+        m2.metric("Rango típico (US$)", f"{fila['tipico_min']:.0f}–{fila['tipico_max']:.0f}"
+                  if fila["tipico_min"] is not None else "—")
         m3.metric("Nivel de precio", NIVELES.get(fila["nivel"], "—"))
         m4.metric("Consultado", fila["consultado"] or "—")
         if fila["fecha_vuelo"]:

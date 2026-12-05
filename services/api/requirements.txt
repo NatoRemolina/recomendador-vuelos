@@ -9,3 +9,4 @@ pyarrow==26.0.1
 scikit-learn==1.9.1
 xgboost-cpu==3.4.1
 joblib==1.6.0
+httpx==0.29.0

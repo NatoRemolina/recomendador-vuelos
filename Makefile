@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 export PYTHONPATH := src
 
-.PHONY: entorno probar entrenar etl cuadernos articulo arriba abajo
+.PHONY: entorno probar entrenar etl cuadernos articulo arriba abajo colombia-recolectar colombia-entrenar
 
 entorno:  ## Crea .venv con Python 3.12 e instala lo necesario para desarrollar y entrenar
 	python3.12 -m venv .venv && $(PY) -m pip install -q --upgrade pip && $(PY) -m pip install -q -r requirements-dev.txt
@@ -28,3 +28,9 @@ arriba:  ## Levanta todo el sistema y espera a que esté sano
 
 abajo:  ## Apaga el sistema (conserva los datos de la base)
 	docker compose down
+
+colombia-recolectar:  ## Busca en vivo las 16 rutas Colombia → EE. UU. para FECHA=AAAA-MM-DD (requiere SERPAPI_KEY)
+	$(PY) -m vuelos.colombia.recolectar --fecha $(FECHA)
+
+colombia-entrenar:  ## Recalibra el modelo de Colombia con todo lo recogido (recolector y búsquedas en vivo)
+	$(PY) -m vuelos.colombia.entrenar
