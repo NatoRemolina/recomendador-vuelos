@@ -70,7 +70,9 @@ salud = pedir("GET", "/health")
 if salud and not salud["modelo"]:
     st.warning("La API no tiene modelo cargado: ejecuta `make entrenar` y reinicia la API.")
 
-precio_tab, ofertas_tab, tablero_tab = st.tabs(["Precio justo", "Ofertas", "Tablero"])
+precio_tab, ofertas_tab, colombia_tab, tablero_tab = st.tabs(
+    ["Precio justo", "Ofertas", "Colombia → EE. UU.", "Tablero"]
+)
 
 with precio_tab:
     with st.form("precio"):
@@ -157,6 +159,123 @@ with ofertas_tab:
                     ).properties(height=40 * len(tabla) + 40)
                     st.altair_chart(grafica, use_container_width=True)
                 st.caption("El precio esperado de cada opción viene de un modelo que nunca vio ese vuelo.")
+
+ORIGENES_CO = {"MDE": "Medellín", "BOG": "Bogotá", "CLO": "Cali", "CTG": "Cartagena"}
+DESTINOS_US = {"MIA": "Miami", "FLL": "Fort Lauderdale", "MCO": "Orlando", "JFK": "Nueva York"}
+NIVELES = {"low": "bajo", "typical": "típico", "high": "alto"}
+
+
+def dolares(valor) -> str:
+    return "—" if valor is None else f"US$ {valor:,.0f}".replace(",", ".")
+
+
+with colombia_tab:
+    st.markdown("Rutas de la empresa desde **Medellín, Bogotá, Cali y Cartagena** hacia **Miami, Fort Lauderdale, "
+                "Orlando y Nueva York**, con precios reales del buscador de vuelos en dólares, "
+                "solo ida y clase económica.")
+    rutas_co = pedir("GET", "/colombia/rutas")
+    modelo_co = pedir("GET", "/colombia/modelo")
+    if rutas_co and not any(r["opciones"] for r in rutas_co["rutas"]):
+        st.info("Todavía no hay datos de estas rutas. Se recogen con `python -m vuelos.colombia.recolectar` "
+                "(requiere la clave del buscador) o con la búsqueda en vivo de abajo.")
+    elif rutas_co:
+        mapa = pd.DataFrame(rutas_co["rutas"])
+        mapa["ruta"] = mapa["origen_nombre"] + " → " + mapa["destino_nombre"]
+        base = alt.Chart(mapa).encode(
+            x=alt.X("destino_nombre:N", title="Destino", sort=list(DESTINOS_US.values())),
+            y=alt.Y("origen_nombre:N", title="Origen", sort=list(ORIGENES_CO.values())),
+        )
+        celdas = base.mark_rect().encode(
+            color=alt.Color("precio_mas_bajo:Q", title="US$", scale=alt.Scale(scheme="blues")),
+            tooltip=["ruta", "precio_mas_bajo", "tipico_min", "tipico_max", "nivel", "opciones", "consultado"],
+        )
+        texto = base.mark_text(fontSize=13).encode(
+            text=alt.Text("precio_mas_bajo:Q", format="$,.0f"),
+            color=alt.condition("datum.precio_mas_bajo > 450", alt.value("white"), alt.value("#1d1d1f")),
+        )
+        st.altair_chart((celdas + texto).properties(height=230, title="Precio más bajo de hoy por ruta (US$)"),
+                        use_container_width=True)
+
+        c1, c2 = st.columns(2)
+        origen_co = c1.selectbox("Origen", list(ORIGENES_CO), format_func=ORIGENES_CO.get, key="co_origen")
+        destino_co = c2.selectbox("Destino", list(DESTINOS_US), format_func=DESTINOS_US.get, key="co_destino")
+        fila = mapa[(mapa["origen"] == origen_co) & (mapa["destino"] == destino_co)].iloc[0]
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Más bajo hoy", dolares(fila["precio_mas_bajo"]))
+        m2.metric("Rango típico", f"{dolares(fila['tipico_min'])} – {dolares(fila['tipico_max'])}")
+        m3.metric("Nivel de precio", NIVELES.get(fila["nivel"], "—"))
+        m4.metric("Consultado", fila["consultado"] or "—")
+        if fila["fecha_vuelo"]:
+            st.caption(f"Vuelo del {fila['fecha_vuelo']}, solo ida, clase económica.")
+
+        hist = pedir("GET", "/colombia/historial", params={"origen": origen_co, "destino": destino_co})
+        if hist and hist["puntos"]:
+            puntos = pd.DataFrame(hist["puntos"])
+            linea = alt.Chart(puntos).mark_line(color=AZUL, strokeWidth=2).encode(
+                x=alt.X("dias_anticipacion:Q", title="Días antes del vuelo", scale=alt.Scale(reverse=True)),
+                y=alt.Y("precio_minimo:Q", title="Precio más bajo (US$)", scale=alt.Scale(zero=False)),
+                tooltip=["dia", "dias_anticipacion", "precio_minimo"],
+            )
+            banda = alt.Chart(pd.DataFrame({"a": [fila["tipico_min"]], "b": [fila["tipico_max"]]})).mark_rect(
+                color=GRIS, opacity=0.15).encode(y="a:Q", y2="b:Q")
+            st.altair_chart((banda + linea).properties(height=260, title="Cómo se movió el precio de esta ruta"),
+                            use_container_width=True)
+            st.caption("Historial del buscador: el precio más bajo de la ruta para esa fecha de vuelo, día a día. "
+                       "La franja gris es el rango típico.")
+
+        ops = pedir("GET", "/colombia/opciones", params={"origen": origen_co, "destino": destino_co, "top": 20})
+        if ops and ops["opciones"]:
+            tabla_co = pd.DataFrame(ops["opciones"])
+            tabla_co["descuento"] = (tabla_co["descuento"] * 100).round(1)
+            st.markdown(f"**{ops['total']} opciones** de la última consulta, ordenadas por cuánto más baratas son "
+                        "de lo esperado para vuelos parecidos.")
+            st.dataframe(tabla_co[["posicion", "aerolinea", "vuelo", "conexiones", "salida", "llegada", "escalas",
+                                   "duracion_h", "precio", "precio_esperado", "descuento", "etiqueta"]].rename(columns={
+                "posicion": "#", "aerolinea": "Aerolínea", "vuelo": "Vuelos", "conexiones": "Conexión",
+                "salida": "Sale", "llegada": "Llega", "escalas": "Escalas", "duracion_h": "Horas",
+                "precio": "US$", "precio_esperado": "Esperado", "descuento": "Descuento %", "etiqueta": "Etiqueta"}),
+                hide_index=True, use_container_width=True)
+
+    st.subheader("Búsqueda en vivo")
+    if rutas_co and not rutas_co["en_vivo"]:
+        st.info("La búsqueda en vivo está apagada en este equipo: requiere la clave del buscador (`SERPAPI_KEY`) "
+                "al levantar el sistema. El resto de la pestaña funciona con los datos ya recogidos.")
+    else:
+        with st.form("en_vivo"):
+            e1, e2, e3 = st.columns(3)
+            v_origen = e1.selectbox("Origen", list(ORIGENES_CO), format_func=ORIGENES_CO.get, key="v_origen")
+            v_destino = e2.selectbox("Destino", list(DESTINOS_US), format_func=DESTINOS_US.get, key="v_destino")
+            v_fecha = e3.date_input("Fecha de salida", value=pd.Timestamp.today().normalize() + pd.Timedelta(days=45))
+            lanzar = st.form_submit_button("Buscar ahora", type="primary")
+        if rutas_co:
+            st.caption(f"Cada búsqueda consulta el buscador real, gasta una del cupo y queda guardada para "
+                       f"recalibrar el modelo. Tope: {rutas_co['tope_dia']} por día.")
+        if lanzar:
+            with st.spinner("Consultando el buscador…"):
+                vivo = pedir("POST", "/colombia/en-vivo", json={"origen": v_origen, "destino": v_destino,
+                                                               "fecha": v_fecha.isoformat()})
+            if vivo:
+                st.success(f"{len(vivo['opciones'])} opciones · más bajo {dolares(vivo['precio_mas_bajo'])} · nivel "
+                           f"{NIVELES.get(vivo['nivel'], '—')} · {vivo['nuevas_para_calibrar']} opciones nuevas "
+                           f"guardadas para recalibrar · quedan {vivo['busquedas_restantes_hoy']} búsquedas hoy.")
+                vivo_df = pd.DataFrame(vivo["opciones"])
+                vivo_df["descuento"] = (vivo_df["descuento"] * 100).round(1)
+                st.dataframe(vivo_df[["posicion", "aerolinea", "vuelo", "escalas", "duracion_h", "precio",
+                                      "precio_esperado", "descuento", "etiqueta"]], hide_index=True,
+                             use_container_width=True)
+
+    if modelo_co and modelo_co["disponible"]:
+        f = modelo_co["ficha"]
+        base_mae = f["metodos"]["linea_base"]["mae_ic95"]
+        mejor = f["metodos"][f["mejor"]]
+        st.caption(
+            f"Modelo de estas rutas ({f['version']}): {f['datos']['opciones']} opciones de "
+            f"{f['datos']['rutas']} rutas. Error de la línea base {base_mae[0]:.0f} US$ y del mejor modelo "
+            f"({f['mejor']}) {mejor['mae_ic95'][0]:.0f} US$ en validación cruzada agrupada por tramos. "
+            + ("Lo supera, así que se sirve el modelo." if f["supera_linea_base"] else
+               "Todavía no la supera con claridad, así que se sirve la línea base. "
+               "Cada búsqueda nueva suma datos para recalibrar.")
+        )
 
 with tablero_tab:
     st.subheader("Recomendaciones")

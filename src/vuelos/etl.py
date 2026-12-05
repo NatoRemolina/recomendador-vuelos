@@ -14,6 +14,8 @@ import pandas as pd
 from sqlalchemy import Engine, func, insert, select
 
 from vuelos import datos, db
+from vuelos.colombia import almacen
+from vuelos.colombia import datos as datos_colombia
 from vuelos.config import CRUDO, MODELOS, PROCESADO
 
 
@@ -82,12 +84,24 @@ def registrar_ficha(motor: Engine, dir_modelos: Path = MODELOS) -> str:
     return "registrada"
 
 
+def cargar_colombia(motor: Engine, carpeta: Path = datos_colombia.CARPETA, dir_modelos: Path = MODELOS) -> str:
+    """Rutas Colombia → Estados Unidos: solo si hay respuestas del buscador guardadas en el equipo."""
+    if not carpeta.exists() or not any(carpeta.glob("*.json")):
+        return "sin datos del buscador"
+    opciones, historial, resumen = datos_colombia.leer(carpeta)
+    archivo = dir_modelos / "colombia" / "precio_esperado.parquet"
+    esperado = pd.read_parquet(archivo) if archivo.exists() else None
+    nuevas = almacen.guardar(motor, almacen.con_esperado(opciones, esperado), historial, resumen, "recolector")
+    return f"{nuevas} opciones nuevas de {len(opciones)}"
+
+
 def main() -> None:
     motor = db.motor()
     df = preparar()
     print(f"ETL: {len(df)} opciones preparadas")
     print(f"ETL: catálogo {cargar(motor, df)}")
     print(f"ETL: ficha {registrar_ficha(motor)}")
+    print(f"ETL: Colombia → Estados Unidos: {cargar_colombia(motor)}")
 
 
 if __name__ == "__main__":

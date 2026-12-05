@@ -28,6 +28,8 @@ services:
       dockerfile: services/etl/Dockerfile
     environment:
       <<: *base-datos
+    volumes:
+      - ./datalake/raw/colombia:/app/datalake/raw/colombia
     depends_on:
       db:
         condition: service_healthy
@@ -39,6 +41,11 @@ services:
       dockerfile: services/api/Dockerfile
     environment:
       <<: *base-datos
+      # Búsqueda en vivo de las rutas Colombia → Estados Unidos: opcional, apagada sin clave
+      SERPAPI_KEY: ${SERPAPI_KEY:-}
+      COLOMBIA_TOPE_DIA: ${COLOMBIA_TOPE_DIA:-5}
+    volumes:
+      - ./datalake/raw/colombia:/app/datalake/raw/colombia
     depends_on:
       etl:
         condition: service_completed_successfully

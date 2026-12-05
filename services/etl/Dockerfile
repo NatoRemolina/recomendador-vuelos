@@ -7,6 +7,6 @@ RUN pip install -r requirements.txt
 RUN useradd --create-home --uid 1000 app && mkdir -p datalake/processed && chown app:app datalake/processed
 COPY --chown=app:app src/ src/
 COPY --chown=app:app datalake/raw/ datalake/raw/
-COPY --chown=app:app models/ficha.json models/precio_esperado.parquet models/
+COPY --chown=app:app models/ models/
 USER app
 CMD ["python", "-m", "vuelos.etl"]

@@ -44,7 +44,7 @@ def ordenar(opciones: pd.DataFrame, top: int = 10) -> list[dict]:
         salida.append(
             {
                 "posicion": posicion,
-                "id": int(fila.id),
+                "id": fila.id if isinstance(fila.id, str) else int(fila.id),
                 "aerolinea": fila.aerolinea,
                 "vuelo": fila.vuelo,
                 "salida": fila.salida,

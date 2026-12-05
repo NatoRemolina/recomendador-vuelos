@@ -17,6 +17,8 @@ from sqlalchemy import Engine, case, desc, func, insert, select
 from sqlalchemy.exc import SQLAlchemyError
 
 from vuelos import __version__, datos, db, recomendar
+from vuelos.colombia import datos as datos_colombia
+from vuelos.colombia import rutas as rutas_colombia
 from vuelos.config import MODELOS, MONEDA
 from vuelos.modelos import RASGOS
 
@@ -140,7 +142,9 @@ def _cargar_modelo(dir_modelos: Path):
     return joblib.load(archivo), json.loads(ficha.read_text())
 
 
-def crear_app(motor: Engine | None = None, dir_modelos: Path | None = None) -> FastAPI:
+def crear_app(
+    motor: Engine | None = None, dir_modelos: Path | None = None, carpeta_colombia: Path | None = None
+) -> FastAPI:
     @asynccontextmanager
     async def vida(app: FastAPI):
         app.state.motor = motor or db.motor()
@@ -435,5 +439,7 @@ def crear_app(motor: Engine | None = None, dir_modelos: Path | None = None) -> F
                 ],
             },
         }
+
+    app.include_router(rutas_colombia.construir(dir_modelos or MODELOS, carpeta_colombia or datos_colombia.CARPETA))
 
     return app

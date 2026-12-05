@@ -64,6 +64,54 @@ modelos = Table(
     Column("cargado", DateTime(timezone=True), nullable=False),
 )
 
+vuelos_colombia = Table(
+    "vuelos_colombia",
+    metadata,
+    Column("id", String(16), primary_key=True),
+    Column("fuente", String(12), nullable=False),
+    Column("consultado", String(10), nullable=False),
+    Column("fecha_vuelo", String(10), nullable=False),
+    Column("origen", String(3), nullable=False),
+    Column("destino", String(3), nullable=False),
+    Column("aerolinea", String(40), nullable=False),
+    Column("vuelo", String(80), nullable=False),
+    Column("salida", String(20), nullable=False),
+    Column("llegada", String(20), nullable=False),
+    Column("escalas", SmallInteger, nullable=False),
+    Column("conexiones", String(40), nullable=False),
+    Column("clase", String(12), nullable=False),
+    Column("duracion_h", Float, nullable=False),
+    Column("dias_anticipacion", SmallInteger, nullable=False),
+    Column("precio", Integer, nullable=False),
+    Column("precio_esperado", Float),
+    Column("descuento", Float),
+)
+Index("ix_vuelos_colombia_ruta", vuelos_colombia.c.origen, vuelos_colombia.c.destino, vuelos_colombia.c.consultado)
+
+historial_colombia = Table(
+    "historial_colombia",
+    metadata,
+    Column("origen", String(3), primary_key=True),
+    Column("destino", String(3), primary_key=True),
+    Column("fecha_vuelo", String(10), primary_key=True),
+    Column("dia", String(10), primary_key=True),
+    Column("dias_anticipacion", SmallInteger, nullable=False),
+    Column("precio_minimo", Integer, nullable=False),
+)
+
+resumen_colombia = Table(
+    "resumen_colombia",
+    metadata,
+    Column("origen", String(3), primary_key=True),
+    Column("destino", String(3), primary_key=True),
+    Column("fecha_vuelo", String(10), primary_key=True),
+    Column("consultado", String(10), primary_key=True),
+    Column("precio_mas_bajo", Integer),
+    Column("nivel", String(10)),
+    Column("tipico_min", Integer),
+    Column("tipico_max", Integer),
+)
+
 COLUMNAS_VUELOS = [c.name for c in vuelos.columns]
 
 

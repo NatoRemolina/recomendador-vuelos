@@ -1,0 +1,178 @@
+"""Endpoints de las rutas Colombia → Estados Unidos: catálogo, historial, modelo y búsqueda en vivo."""
+
+import json
+import logging
+import os
+import time
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from typing import Literal
+
+import httpx
+import joblib
+import numpy as np
+import pandas as pd
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from sqlalchemy import Integer, func, insert, select
+
+from vuelos import db, recomendar
+from vuelos.colombia import DESTINOS, ORIGENES, almacen, datos, recolectar
+from vuelos.modelos import RASGOS
+
+registro = logging.getLogger("vuelos.colombia")
+Origen = Literal[tuple(ORIGENES)]
+Destino = Literal[tuple(DESTINOS)]
+TOPE_DIA = int(os.environ.get("COLOMBIA_TOPE_DIA", "5"))
+
+
+class BusquedaEnVivo(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    origen: Origen
+    destino: Destino
+    fecha: date = Field(description="Fecha de salida, de 1 a 330 días desde hoy")
+
+    @model_validator(mode="after")
+    def _fecha_valida(self):
+        hoy = datetime.now(UTC).date()
+        if not hoy + timedelta(days=1) <= self.fecha <= hoy + timedelta(days=330):
+            raise ValueError("La fecha de salida debe estar entre mañana y 330 días desde hoy")
+        return self
+
+
+def cargar_modelo(dir_modelos: Path):
+    carpeta = dir_modelos / "colombia"
+    if not (carpeta / "modelo.joblib").exists() or not (carpeta / "ficha.json").exists():
+        return None, None
+    return joblib.load(carpeta / "modelo.joblib"), json.loads((carpeta / "ficha.json").read_text())
+
+
+def construir(dir_modelos: Path, carpeta: Path) -> APIRouter:
+    r = APIRouter(prefix="/colombia", tags=["Colombia → Estados Unidos"])
+    modelo, ficha = cargar_modelo(dir_modelos)
+
+    def ultima_consulta(conn, origen: str, destino: str) -> str | None:
+        t = db.vuelos_colombia
+        return conn.execute(
+            select(func.max(t.c.consultado)).where(t.c.origen == origen, t.c.destino == destino)
+        ).scalar()
+
+    @r.get("/modelo")
+    def ficha_modelo():
+        """Ficha del modelo de Colombia: datos usados, error en validación cruzada y si supera a la línea base."""
+        return {"disponible": ficha is not None, "ficha": ficha}
+
+    @r.get("/rutas")
+    def rutas(request: Request):
+        """Las 16 rutas con su precio más bajo, rango típico y nivel de la última consulta."""
+        t, s = db.vuelos_colombia, db.resumen_colombia
+        with request.app.state.motor.connect() as conn:
+            conteo = {
+                (o, d): (int(n), int(ofertas or 0))
+                for o, d, n, ofertas in conn.execute(
+                    select(t.c.origen, t.c.destino, func.count(),
+                           func.sum((t.c.descuento >= recomendar.UMBRAL).cast(Integer)))
+                    .group_by(t.c.origen, t.c.destino)
+                )
+            }
+            resumenes = conn.execute(select(s).order_by(s.c.consultado)).mappings().all()
+        ultimo = {(f["origen"], f["destino"]): dict(f) for f in resumenes}
+        salida = []
+        for o in ORIGENES:
+            for d in DESTINOS:
+                f = ultimo.get((o, d), {})
+                n, ofertas = conteo.get((o, d), (0, 0))
+                salida.append({
+                    "origen": o, "origen_nombre": ORIGENES[o], "destino": d, "destino_nombre": DESTINOS[d],
+                    "opciones": n, "ofertas": ofertas, "precio_mas_bajo": f.get("precio_mas_bajo"),
+                    "tipico_min": f.get("tipico_min"), "tipico_max": f.get("tipico_max"),
+                    "nivel": f.get("nivel"), "consultado": f.get("consultado"), "fecha_vuelo": f.get("fecha_vuelo"),
+                })
+        return {"rutas": salida, "en_vivo": bool(os.environ.get("SERPAPI_KEY")), "tope_dia": TOPE_DIA}
+
+    @r.get("/opciones")
+    def opciones(request: Request, origen: Origen, destino: Destino, top: int = 20):
+        """Opciones de la última consulta de la ruta, ordenadas por cuánto más baratas son de lo esperado."""
+        t = db.vuelos_colombia
+        with request.app.state.motor.connect() as conn:
+            consultado = ultima_consulta(conn, origen, destino)
+            if consultado is None:
+                raise HTTPException(404, f"Todavía no hay datos de {ORIGENES[origen]} a {DESTINOS[destino]}")
+            filas = conn.execute(
+                select(t).where(t.c.origen == origen, t.c.destino == destino, t.c.consultado == consultado)
+            ).mappings().all()
+        df = pd.DataFrame(filas)
+        lista = recomendar.ordenar(df, top=max(1, min(top, 50)))
+        conexiones = dict(zip(df["id"], df["conexiones"], strict=True))
+        for o in lista:
+            o["conexiones"] = conexiones.get(o["id"], "")
+        return {"consultado": consultado, "fecha_vuelo": df["fecha_vuelo"].iloc[0], "total": len(df), "opciones": lista}
+
+    @r.get("/historial")
+    def historial(request: Request, origen: Origen, destino: Destino):
+        """Precio más bajo de la ruta en cada día anterior, según el buscador."""
+        h = db.historial_colombia
+        with request.app.state.motor.connect() as conn:
+            filas = conn.execute(
+                select(h).where(h.c.origen == origen, h.c.destino == destino).order_by(h.c.dia)
+            ).mappings().all()
+        return {"puntos": [dict(f) for f in filas]}
+
+    @r.post("/en-vivo")
+    def en_vivo(busqueda: BusquedaEnVivo, request: Request):
+        """Consulta el buscador ahora, guarda el resultado para recalibrar y lo puntúa con el modelo."""
+        inicio = time.perf_counter()
+        clave = os.environ.get("SERPAPI_KEY")
+        if not clave:
+            raise HTTPException(503, "La búsqueda en vivo está apagada: falta la clave del buscador (SERPAPI_KEY)")
+        p = db.predicciones
+        ahora = datetime.now(UTC)
+        hoy = ahora.date().isoformat()
+        medianoche = datetime(ahora.year, ahora.month, ahora.day, tzinfo=UTC)
+        with request.app.state.motor.connect() as conn:
+            usadas = conn.execute(
+                select(func.count()).where(p.c.tipo == "en_vivo", p.c.creado >= medianoche)
+            ).scalar_one()
+        if usadas >= TOPE_DIA:
+            raise HTTPException(429, f"Se alcanzó el tope de {TOPE_DIA} búsquedas en vivo de hoy")
+        fecha = busqueda.fecha.isoformat()
+        try:
+            respuesta = recolectar.buscar(busqueda.origen, busqueda.destino, fecha, clave)
+        except (httpx.HTTPError, RuntimeError) as error:
+            raise HTTPException(502, f"El buscador no respondió ({type(error).__name__})") from None
+        respuesta["_recolector"] = {"origen": busqueda.origen, "destino": busqueda.destino, "fecha": fecha,
+                                    "consultado": hoy}
+        try:
+            carpeta.mkdir(parents=True, exist_ok=True)
+            (carpeta / f"{busqueda.origen}_{busqueda.destino}_{fecha}_{hoy}.json").write_text(json.dumps(respuesta))
+        except OSError:
+            registro.warning("No se pudo guardar la respuesta en %s", carpeta)
+        ops = pd.DataFrame(datos.opciones_de(respuesta, busqueda.origen, busqueda.destino, fecha, hoy))
+        if ops.empty:
+            raise HTTPException(404, "El buscador no devolvió opciones para esa ruta y fecha")
+        esperado = None
+        if modelo is not None:
+            esperado = pd.DataFrame({"id": ops["id"], "precio_esperado": np.exp(modelo.predict(ops[RASGOS])).round(1)})
+        ops = almacen.con_esperado(ops, esperado)
+        historial_df = pd.DataFrame(datos.historial_de(respuesta, busqueda.origen, busqueda.destino, fecha))
+        insights = respuesta.get("price_insights", {})
+        rango = insights.get("typical_price_range") or [None, None]
+        resumen_df = pd.DataFrame([{"origen": busqueda.origen, "destino": busqueda.destino, "fecha_vuelo": fecha,
+                                    "consultado": hoy, "precio_mas_bajo": insights.get("lowest_price"),
+                                    "nivel": insights.get("price_level"), "tipico_min": rango[0],
+                                    "tipico_max": rango[1]}])
+        nuevas = almacen.guardar(request.app.state.motor, ops, historial_df, resumen_df, "en_vivo")
+        lista = recomendar.ordenar(ops, top=20)
+        resultado = {"opciones": len(ops), "nuevas": nuevas, "primera": lista[0]["vuelo"] if lista else None,
+                     "precio_mas_bajo": insights.get("lowest_price")}
+        with request.app.state.motor.begin() as conn:
+            pid = conn.execute(insert(p).values(
+                creado=datetime.now(UTC), tipo="en_vivo", version_modelo=ficha["version"] if ficha else "sin-modelo",
+                entrada=busqueda.model_dump(mode="json"), resultado=resultado,
+                ms=int((time.perf_counter() - inicio) * 1000)).returning(p.c.id)).scalar_one()
+        return {"consultado": hoy, "fecha_vuelo": fecha, "opciones": lista, "nuevas_para_calibrar": nuevas,
+                "precio_mas_bajo": insights.get("lowest_price"), "nivel": insights.get("price_level"),
+                "tipico": rango, "historial": historial_df.to_dict("records"), "prediccion_id": int(pid),
+                "busquedas_restantes_hoy": TOPE_DIA - usadas - 1}
+
+    return r

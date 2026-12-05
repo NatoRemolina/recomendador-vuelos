@@ -1,0 +1,116 @@
+"""Lee las respuestas del buscador en vivo y las lleva al mismo esquema del catálogo principal."""
+
+import hashlib
+import json
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+import pandas as pd
+
+from vuelos.colombia import DESTINOS, ORIGENES
+from vuelos.config import RAIZ
+
+CARPETA = RAIZ / "datalake" / "raw" / "colombia"
+COLUMNAS = [
+    "id", "consultado", "fecha_vuelo", "origen", "destino", "aerolinea", "vuelo", "salida", "llegada",
+    "escalas", "conexiones", "clase", "duracion_h", "dias_anticipacion", "precio",
+]
+
+
+def franja(hora: int) -> str:
+    """Las mismas franjas del catálogo principal: madrugada 4–8, mañana 8–12, tarde 12–16, atardecer 16–20,
+    noche 20–24 y trasnoche 0–4."""
+    if 4 <= hora < 8:
+        return "madrugada"
+    if 8 <= hora < 12:
+        return "mañana"
+    if 12 <= hora < 16:
+        return "tarde"
+    if 16 <= hora < 20:
+        return "atardecer"
+    if 20 <= hora < 24:
+        return "noche"
+    return "trasnoche"
+
+
+def opciones_de(respuesta: dict, origen: str, destino: str, fecha_vuelo: str, consultado: str) -> list[dict]:
+    """Una fila por opción de la respuesta. Las que no traen precio o tramos se descartan."""
+    filas = []
+    vuelo_dia = date.fromisoformat(fecha_vuelo)
+    for opcion in respuesta.get("best_flights", []) + respuesta.get("other_flights", []):
+        tramos = opcion.get("flights") or []
+        if not tramos or not opcion.get("price") or not opcion.get("total_duration"):
+            continue
+        sale = datetime.strptime(tramos[0]["departure_airport"]["time"], "%Y-%m-%d %H:%M")
+        llega = datetime.strptime(tramos[-1]["arrival_airport"]["time"], "%Y-%m-%d %H:%M")
+        aerolineas = list(dict.fromkeys(t.get("airline", "?") for t in tramos))
+        vuelo = " · ".join(t.get("flight_number", "?") for t in tramos)
+        filas.append(
+            {
+                "id": hashlib.sha1(f"{consultado}|{fecha_vuelo}|{vuelo}|{opcion['price']}".encode()).hexdigest()[:16],
+                "consultado": consultado,
+                "fecha_vuelo": fecha_vuelo,
+                "origen": origen,
+                "destino": destino,
+                "aerolinea": aerolineas[0] if len(aerolineas) == 1 else "Varias",
+                "vuelo": vuelo,
+                "salida": franja(sale.hour),
+                "llegada": franja(llega.hour),
+                "escalas": min(len(opcion.get("layovers") or []), 2),
+                "conexiones": " · ".join(c.get("id", "?") for c in opcion.get("layovers") or []),
+                "clase": "economica",
+                "duracion_h": round(opcion["total_duration"] / 60, 2),
+                "dias_anticipacion": (vuelo_dia - date.fromisoformat(consultado)).days,
+                "precio": int(opcion["price"]),
+            }
+        )
+    return filas
+
+
+def historial_de(respuesta: dict, origen: str, destino: str, fecha_vuelo: str) -> list[dict]:
+    """El precio más bajo de la ruta en cada día anterior, según el buscador."""
+    vuelo_dia = date.fromisoformat(fecha_vuelo)
+    filas = []
+    for marca, precio in respuesta.get("price_insights", {}).get("price_history", []):
+        dia = datetime.fromtimestamp(marca, UTC).date()
+        filas.append(
+            {
+                "origen": origen,
+                "destino": destino,
+                "fecha_vuelo": fecha_vuelo,
+                "dia": dia.isoformat(),
+                "dias_anticipacion": (vuelo_dia - dia).days,
+                "precio_minimo": int(precio),
+            }
+        )
+    return filas
+
+
+def leer(carpeta: Path = CARPETA) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Devuelve (opciones, historial, resumen por ruta) de todas las respuestas guardadas."""
+    opciones, historial, resumen = [], [], []
+    for archivo in sorted(carpeta.glob("*.json")):
+        respuesta = json.loads(archivo.read_text())
+        meta = respuesta.get("_recolector", {})
+        origen, destino = meta.get("origen"), meta.get("destino")
+        if origen not in ORIGENES or destino not in DESTINOS:
+            continue
+        opciones += opciones_de(respuesta, origen, destino, meta["fecha"], meta["consultado"])
+        historial += historial_de(respuesta, origen, destino, meta["fecha"])
+        insights = respuesta.get("price_insights", {})
+        rango = insights.get("typical_price_range") or [None, None]
+        resumen.append(
+            {
+                "origen": origen,
+                "destino": destino,
+                "fecha_vuelo": meta["fecha"],
+                "consultado": meta["consultado"],
+                "precio_mas_bajo": insights.get("lowest_price"),
+                "nivel": insights.get("price_level"),
+                "tipico_min": rango[0],
+                "tipico_max": rango[1],
+            }
+        )
+    df = pd.DataFrame(opciones, columns=COLUMNAS).drop_duplicates(subset=["id"]).reset_index(drop=True)
+    hist = pd.DataFrame(historial).drop_duplicates(subset=["origen", "destino", "fecha_vuelo", "dia"])
+    return df, hist.reset_index(drop=True), pd.DataFrame(resumen)

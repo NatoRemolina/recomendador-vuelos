@@ -20,3 +20,8 @@ datalake/raw/expedia_completo/
 .DS_Store
 datalake/processed/*.parquet
 datalake/processed/*.db
+
+# Respuestas del buscador en vivo (Google Flights vía SerpApi): solo en el equipo local
+datalake/raw/colombia/*
+!datalake/raw/colombia/.gitkeep
+models/colombia/
