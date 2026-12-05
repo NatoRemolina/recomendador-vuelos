@@ -13,7 +13,7 @@ Trabajo final de la Ruta Avanzada del Diplomado de Análisis de Datos y Machine 
 Solo hace falta Docker con Compose.
 
 ```bash
-git clone <url-de-este-repositorio>
+git clone https://github.com/NatoRemolina/recomendador-vuelos.git
 cd recomendador-vuelos
 docker compose up --build
 ```
