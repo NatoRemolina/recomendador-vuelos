@@ -53,7 +53,7 @@ El trabajo tiene dos partes, con el mismo método y el mismo código:
 | **Error** | 118 USD de MAE en validación cruzada | 3 057 INR de MAE en vuelos nunca vistos |
 | **Mejora frente a la línea base** | 25 % (IC 95 %: 12 % a 33 %) | 29 % (IC 95 %: 23 % a 35 %) |
 
-Los datos de Colombia son pocos todavía, y por eso el método se probó antes con un conjunto abierto mucho más grande. El sistema queda listo para seguir recogiendo precios de las rutas de la empresa y recalibrar.
+Los datos de Colombia son pocos todavía, y por eso el método se probó antes con un conjunto abierto mucho más grande: las dos hipótesis del [artículo](reports/articulo.pdf) se contrastan con ese conjunto, y Colombia es su aplicación. El sistema queda listo para seguir recogiendo precios de las rutas de la empresa y recalibrar.
 
 ## Inicio rápido
 
@@ -96,7 +96,7 @@ La interfaz tiene cuatro pestañas y solo habla con la API.
 
 ## Resultados: Colombia → Estados Unidos
 
-**Datos.** 633 opciones de vuelo recogidas el 5 de diciembre de 2026 con el buscador de vuelos (Google Flights, vía SerpApi). Son 16 rutas, 12 aerolíneas y 5 fechas de vuelo, entre 7 y 75 días de anticipación, solo ida y en clase económica. Detalle en [`datalake/raw/colombia-eeuu/LEEME.md`](datalake/raw/colombia-eeuu/LEEME.md).
+**Datos.** 633 opciones de vuelo recogidas el 5 de diciembre de 2026 con el buscador de vuelos (Google Flights, vía SerpApi). Son 16 rutas, 11 aerolíneas (más itinerarios que combinan varias) y 5 fechas de vuelo, entre 7 y 75 días de anticipación (cuatro fechas con las 16 rutas y una con una sola ruta), solo ida y en clase económica. Detalle en [`datalake/raw/colombia-eeuu/LEEME.md`](datalake/raw/colombia-eeuu/LEEME.md).
 
 | Método | MAE en validación cruzada [IC 95 %] | MAPE | Reducción frente a la base [IC 95 %] |
 |---|---|---|---|
@@ -110,7 +110,7 @@ La interfaz tiene cuatro pestañas y solo habla con la API.
 **Lo que hay que leer con cuidado.**
 
 - **Pocas fechas:** con cinco fechas de vuelo, la anticipación y la temporada están mezcladas. El 26 de diciembre cuesta más por ser temporada alta, no solo por faltar 21 días.
-- **Error todavía alto:** 118 dólares sobre tiquetes de unos 450 es un 23 %. Sirve para separar una oferta clara de un precio caro, no para afinar al dólar.
+- **Error todavía alto:** 118 dólares en promedio, un 23 % del precio de cada tiquete. Sirve para separar una oferta clara de un precio caro, no para afinar al dólar.
 - **Regla de uso:** el modelo se sirve porque su mejora frente a la línea base tiene un intervalo por encima de cero. Si al recalibrar deja de cumplirlo, la API vuelve a servir la línea base y lo dice.
 
 ## Resultados del método a gran escala (India)
@@ -144,9 +144,11 @@ El análisis completo está en el [artículo](reports/articulo.pdf) y en los [cu
 
 ```mermaid
 flowchart LR
-  U[Persona en el navegador] --> F["Frontend · Streamlit<br/>Precio justo · Ofertas · Tablero"]
-  F -->|JSON| A["API · FastAPI<br/>/predict · /recomendar<br/>/recomendaciones/resumen · /docs"]
-  A -->|SQL| B[("PostgreSQL 17<br/>vuelos · predicciones · modelos")]
+  U[Persona en el navegador] --> F["Frontend · Streamlit<br/>Colombia → EE. UU. · Precio justo · Ofertas · Tablero"]
+  F -->|JSON| A["API · FastAPI<br/>/predict · /recomendar · /colombia/*<br/>/datos · /metricas · /docs"]
+  A -->|SQL| B[("PostgreSQL 17<br/>vuelos · vuelos_colombia · demanda_colombia<br/>predicciones · modelos")]
+  A -. búsqueda en vivo, opcional .-> S["Buscador de vuelos<br/>Google Flights vía SerpApi"]
+  O["datos.gov.co<br/>Aeronáutica Civil"] -. make colombia-demanda .-> E
   E["ETL<br/>datalake/raw → processed → BD"] --> B
   M["models/<br/>modelo · ficha · precio esperado"] --> A
   M --> E
@@ -235,7 +237,7 @@ El ETL la copia a la tabla `modelos`, y la API la expone en `/metricas`.
 
 ```bash
 make entorno     # .venv con Python 3.12 y requirements-dev.txt
-make probar      # ruff y 49 pruebas con pytest y TestClient
+make probar      # ruff y 57 pruebas con pytest y TestClient
 make entrenar    # reentrena (unos 3 minutos) y regenera models/ y reports/figuras/
 make cuadernos   # ejecuta los cuadernos de principio a fin
 make articulo    # genera reports/articulo.pdf y reports/presentacion.pdf desde sus HTML
@@ -258,17 +260,21 @@ Las pruebas cubren:
 recomendador-vuelos/
 ├── datalake/
 │   ├── raw/                CSV abierto de India, tablas de Colombia → EE. UU. (colombia-eeuu/) y sus fichas
+│   │   └── colombia/       respuestas crudas del buscador (solo en el equipo, no se versionan)
 │   └── processed/          lo genera el ETL (no se versiona)
 ├── models/                 modelo, ficha y precio esperado de cada opción; en colombia/, el modelo de esas rutas
-├── notebooks/              01 exploración · 02 modelado · 03 evaluación
-├── reports/                artículo (HTML y PDF), figuras, capturas y propuesta
+├── notebooks/              01 exploración · 02 modelado · 03 evaluación (método, con el conjunto de India)
+├── reports/                artículo y presentación (HTML y PDF), generar_pdf.py, figuras, capturas y propuesta
 ├── services/
 │   ├── api/                Dockerfile, requirements.txt y punto de entrada
 │   ├── etl/                Dockerfile y requirements.txt
 │   └── frontend/           Dockerfile, requirements.txt e interfaz Streamlit
 ├── src/vuelos/             datos, modelos, evaluación, entrenamiento, ETL, recomendador y API
+│   └── colombia/           recolector, tablas, modelo, demanda por ruta y rutas /colombia de la API
 ├── tests/                  pruebas con pytest
+├── .github/workflows/      integración continua
 ├── docker-compose.yml
+├── .env.example            valores por omisión; la clave del buscador va vacía
 ├── Makefile
 └── requirements-dev.txt
 ```
@@ -287,7 +293,7 @@ El modelo de Colombia mejora con cada búsqueda nueva. El ciclo es este:
 | Paso | Cómo |
 |---|---|
 | 1 · Recoger | `make colombia-recolectar FECHA=2027-03-10` busca las 16 rutas para esa fecha (requiere la clave del buscador en `SERPAPI_KEY`). La búsqueda en vivo de la interfaz también guarda lo que trae, con un tope diario (`COLOMBIA_TOPE_DIA`, 5 por omisión) |
-| 2 · Derivar | `python -m vuelos.colombia.datos` actualiza las tablas versionadas de `datalake/raw/colombia-eeuu/`. Las respuestas crudas del buscador quedan solo en el equipo |
+| 2 · Derivar | `make colombia-tablas` actualiza las tablas versionadas de `datalake/raw/colombia-eeuu/`. Las respuestas crudas del buscador quedan solo en el equipo |
 | 3 · Recalibrar | `make colombia-entrenar` reentrena y compara contra la línea base con la misma validación |
 | 4 · Servir | Al levantar de nuevo, el ETL carga las opciones con su precio esperado y la API usa el modelo nuevo |
 

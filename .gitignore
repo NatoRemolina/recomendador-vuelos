@@ -11,9 +11,8 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 
-# Experimentos y datos pesados (ver README: cómo regenerarlos)
+# Experimentos (MLflow) y bases locales
 mlruns/
-datalake/raw/expedia_completo/
 *.db
 
 # Sistema

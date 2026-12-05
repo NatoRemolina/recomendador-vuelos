@@ -186,7 +186,7 @@ with colombia_tab:
     rutas_co = pedir("GET", "/colombia/rutas", params={"fecha_vuelo": fecha_co} if fecha_co else None)
     modelo_co = pedir("GET", "/colombia/modelo")
     if rutas_co and not any(r["opciones"] for r in rutas_co["rutas"]):
-        st.info("Todavía no hay datos de estas rutas. Se recogen con `python -m vuelos.colombia.recolectar` "
+        st.info("Todavía no hay datos de estas rutas. Se recogen con `make colombia-recolectar FECHA=AAAA-MM-DD` "
                 "(requiere la clave del buscador) o con la búsqueda en vivo de abajo.")
     elif rutas_co:
         mapa = pd.DataFrame(rutas_co["rutas"])

@@ -5,6 +5,11 @@ mlruns
 **/.pytest_cache
 **/.ruff_cache
 datalake/processed
+# Respuestas crudas del buscador: solo en el equipo; el ETL y la API las reciben montadas
+datalake/raw/colombia/*
+!datalake/raw/colombia/.gitkeep
+.env
+.env.*
 notebooks
 reports
 tests
