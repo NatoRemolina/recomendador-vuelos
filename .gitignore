@@ -1,0 +1,20 @@
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Experimentos y datos pesados (ver README: cómo regenerarlos)
+mlruns/
+datalake/raw/expedia_completo/
+*.db
+
+# Sistema
+.DS_Store
