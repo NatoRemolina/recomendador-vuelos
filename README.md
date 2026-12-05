@@ -30,7 +30,8 @@ Facultad de Ciencias Exactas y Naturales, Universidad de Antioquia · 2026
 8. [Desarrollo](#desarrollo)
 9. [Estructura del repositorio](#estructura-del-repositorio)
 10. [Límites](#límites)
-11. [Datos, autoría y referencias](#datos-autoría-y-referencias)
+11. [Aplicación a la empresa: Medellín → Estados Unidos](#aplicación-a-la-empresa-medellín--estados-unidos)
+12. [Datos, autoría y referencias](#datos-autoría-y-referencias)
 
 ## Resumen
 
@@ -242,6 +243,26 @@ recomendador-vuelos/
 - **Alcance de los datos:** 50 días de 2022, un solo sitio de reservas y vuelos de ida dentro de India, con precios en rupias. El modelo no se debe usar para otras rutas, otros años ni otra moneda sin reentrenarlo.
 - **El consejo de comprar o esperar:** compara vuelos distintos con distinta anticipación, no la serie de precios de un mismo tiquete. Es una estimación, no una garantía.
 - **Las ofertas:** una opción marcada como oferta puede reflejar algo que el modelo no ve, por ejemplo una tarifa sin equipaje.
+
+## Aplicación a la empresa: Medellín → Estados Unidos
+
+Este trabajo nace de una empresa con sede en Medellín que viaja sobre todo a ciudades de Estados Unidos, empezando por Miami. El modelo entregado **no** sirve todavía para esas rutas: aprendió con vuelos dentro de India, en rupias, y no conoce esas ciudades ni sus aerolíneas. Lo que sí se traslada sin cambios es el método completo:
+
+- el esquema de una opción de vuelo;
+- la validación agrupada por vuelo;
+- la línea base, los modelos y Optuna;
+- la ficha versionada;
+- la API, el tablero y el recomendador de ofertas.
+
+**Rutas prioritarias:** Medellín (MDE) hacia Miami (MIA), Fort Lauderdale (FLL), Orlando (MCO) y Nueva York (JFK). Es una propuesta que se confirma con el historial de viajes de la empresa.
+
+| Paso | Qué hace falta |
+|---|---|
+| 1 · Datos | Recolectar a diario las opciones de esas rutas con anticipaciones de 1 a 60 días, con el mismo esquema: aerolínea, escalas, duración, franjas, clase, anticipación y precio en dólares. La fuente es el buscador con licencia que ya usa la empresa |
+| 2 · Volumen | Seis a ocho semanas de recolección. La curva de aprendizaje muestra que con unos 300 vuelos el error todavía baja: hacen falta cientos de vuelos distintos, no solo muchas filas |
+| 3 · Rasgos nuevos | Temporada y festivos de Colombia y Estados Unidos, equipaje facturado y si el vuelo es directo o con conexión |
+| 4 · Reentrenar | Adaptar `datos.limpiar` a la nueva fuente y correr `make entrenar`. La validación y la regla de servir el modelo solo si supera a la línea base no cambian |
+| 5 · Integrar | El cotizador de la empresa consulta `/predict` y `/recomendar` y muestra el precio justo y la etiqueta de oferta junto a cada opción |
 
 ## Datos, autoría y referencias
 
