@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Precio justo de vuelos · Presentación del trabajo final</title>
+<style>
+:root {
+  --marca: #00727f; --marca-osc: #005c66; --marca-suave: #e3f4f6; --grafito: #111c24;
+  --cian: #5fd0dc; --fondo: #f5f6f8; --sec: #4b5563; --linea: #dde3e8; --alerta: #a3541a;
+  --fuente: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+}
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: var(--fuente); color: var(--grafito); -webkit-font-smoothing: antialiased; }
+.pagina { position: relative; width: 1280px; height: 720px; overflow: hidden; padding: 44px 64px 56px; background: #fff; break-after: page; }
+.pagina:last-child { break-after: auto; }
+.pagina::before { content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 100%; background: var(--marca); }
+.oscura::before { display: none; }
+.pie { position: absolute; left: 64px; right: 64px; bottom: 20px; font-size: 11px; color: var(--sec); letter-spacing: .02em; border-top: 1px solid var(--linea); padding-top: 8px; }
+.marca-pie { font-weight: 700; color: var(--marca-osc); letter-spacing: .08em; }
+.oscura .pie { color: #9fb0bb; border-top-color: rgba(255,255,255,.12); }
+.oscura .marca-pie { color: var(--cian); }
+.ceja { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--marca); margin-bottom: 8px; }
+h1 { font-size: 33px; line-height: 1.14; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+.entrada { font-size: 17px; line-height: 1.45; color: var(--sec); margin: 10px 0 0; max-width: 1000px; }
+.cab { margin-bottom: 22px; }
+.nota { font-size: 13px; color: var(--sec); margin: 12px 0 0; font-style: italic; }
+b.m { color: var(--marca-osc); }
+
+/* Portada */
+.portada { padding: 0; display: flex; background: var(--grafito); }
+.portada-izq { width: 560px; padding: 52px 36px 70px 64px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+.logo { display: flex; flex-direction: column; line-height: 1; }
+.logo b { font-size: 26px; letter-spacing: .02em; font-weight: 700; }
+.logo span { font-size: 11px; letter-spacing: .42em; margin-top: 6px; color: #c7d3da; }
+.sello { display: inline-block; border: 1px solid var(--cian); color: var(--cian); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; letter-spacing: .04em; margin-bottom: 22px; }
+.titulo-portada { font-size: 48px; line-height: 1.06; margin: 0; font-weight: 700; letter-spacing: -.02em; }
+.sub-portada { font-size: 18px; line-height: 1.45; color: #c7d3da; margin: 20px 0 0; max-width: 450px; }
+.datos-portada { display: grid; gap: 9px; font-size: 15px; }
+.datos-portada .et { display: inline-block; width: 100px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8aa0ab; }
+.datos-portada .enl { color: var(--cian); font-weight: 600; }
+.portada-der { flex: 1; background: linear-gradient(160deg, #0d4a52 0%, var(--marca) 55%, #138a96 100%); display: flex; align-items: center; justify-content: center; padding-bottom: 30px; }
+.portada-der .nav { width: 640px; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+
+/* Navegador */
+.nav { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #d6dde2; box-shadow: 0 14px 32px rgba(17,28,36,.14), 0 2px 6px rgba(17,28,36,.06); }
+.barra { height: 26px; background: #eef1f4; border-bottom: 1px solid #dde3e8; display: flex; align-items: center; padding: 0 10px; gap: 6px; }
+.barra i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+.barra i:nth-child(1) { background: #f08a7e; } .barra i:nth-child(2) { background: #f3c766; } .barra i:nth-child(3) { background: #7cc98a; }
+.url { margin-left: 10px; flex: 1; background: #fff; border-radius: 5px; font-size: 10.5px; color: #5b6772; padding: 2px 10px; border: 1px solid #e3e8ec; }
+.nav img { display: block; width: 100%; height: auto; }
+.pie-foto { font-size: 12.5px; color: var(--sec); margin: 8px 0 0; }
+
+/* Bloques y cifras */
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.bloque { border-top: 3px solid var(--marca); padding-top: 14px; }
+.num { font-size: 13px; font-weight: 700; color: var(--marca); letter-spacing: .1em; }
+.bloque h3 { font-size: 24px; margin: 6px 0 10px; }
+.bloque p { font-size: 17px; line-height: 1.55; color: var(--sec); margin: 0; }
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+.cifra { background: var(--marca-suave); border-radius: 14px; padding: 28px 24px 26px; }
+.grande { font-size: 56px; font-weight: 700; color: var(--marca-osc); line-height: 1; letter-spacing: -.02em; }
+.grande small { font-size: 26px; color: var(--marca); font-weight: 600; }
+.cifra .lbl { font-size: 16px; line-height: 1.4; margin-top: 10px; }
+
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.tarjeta { background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 26px 28px 22px; box-shadow: 0 6px 18px rgba(17,28,36,.06); }
+.tarjeta .n { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--marca); font-weight: 600; }
+.tarjeta h2 { margin: 4px 0 12px; font-size: 25px; line-height: 1.2; }
+.fila { border-top: 1px solid var(--linea); padding: 12px 0 8px; }
+.fila .et { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--marca); font-weight: 600; }
+.fila p { font-size: 16.5px; line-height: 1.5; margin: 5px 0 0; }
+.ok { display: inline-block; background: var(--marca); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+
+.col { display: flex; gap: 30px; align-items: flex-start; }
+.lista { flex: 1; }
+.punto { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--linea); }
+.punto p { margin: 0; font-size: 16px; line-height: 1.45; }
+.check { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--marca); }
+.fig { border: 1px solid var(--linea); border-radius: 12px; padding: 10px; background: #fff; }
+.fig img { display: block; width: 100%; }
+
+.tabla { border-collapse: collapse; width: 100%; font-size: 15px; }
+.tabla th { background: var(--grafito); color: #fff; text-align: left; font-weight: 600; padding: 10px 14px; font-size: 14px; }
+.tabla td { padding: 10px 14px; border-bottom: 1px solid var(--linea); vertical-align: top; line-height: 1.38; }
+.tabla tbody tr:nth-child(even) td { background: #fafbfc; }
+.tabla td:first-child { font-weight: 600; color: var(--marca-osc); }
+.tabla .num-c { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabla tr.servido td { background: var(--marca-suave) !important; font-weight: 700; }
+
+/* Flujo del método */
+.flujo { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 6px; }
+.paso { background: var(--fondo); border-radius: 12px; padding: 14px 14px 12px; position: relative; }
+.paso .n { font-size: 26px; font-weight: 700; color: var(--marca); line-height: 1; }
+.paso h4 { margin: 8px 0 6px; font-size: 15.5px; line-height: 1.25; }
+.paso p { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--sec); }
+.aviso { display: flex; gap: 22px; align-items: center; background: var(--grafito); color: #fff; border-radius: 16px; padding: 22px 28px; margin-top: 24px; }
+.aviso .g { font-size: 44px; font-weight: 700; color: var(--cian); line-height: 1; white-space: nowrap; }
+.aviso p { margin: 0; font-size: 16.5px; line-height: 1.5; color: #d3dde3; }
+.aviso b { color: #fff; }
+
+.tres-capturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tres-capturas .nav img { height: 250px; object-fit: cover; object-position: top; }
+
+.rutas { display: grid; grid-template-columns: 170px repeat(4, 1fr); gap: 8px; font-size: 15px; }
+.rutas div { padding: 10px 12px; border-radius: 10px; }
+.rutas .h { background: var(--grafito); color: #fff; font-weight: 600; text-align: center; display: flex; align-items: center; justify-content: center; }
+.rutas .o { background: var(--marca); color: #fff; font-weight: 700; }
+.rutas .c { background: var(--marca-suave); color: var(--marca-osc); text-align: center; font-weight: 600; }
+.pasos-num { counter-reset: c; margin: 0; padding: 0; list-style: none; }
+.pasos-num li { counter-increment: c; position: relative; padding: 9px 0 9px 38px; font-size: 15px; line-height: 1.45; border-top: 1px solid var(--linea); }
+.pasos-num li::before { content: counter(c); position: absolute; left: 0; top: 9px; width: 24px; height: 24px; border-radius: 50%; background: var(--marca); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+.cierre { background: var(--grafito); color: #fff; padding: 64px 64px 56px; }
+.cierre h1 { font-size: 46px; color: #fff; }
+.cierre .ceja { color: var(--cian); }
+.concl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
+.concl div { border-top: 3px solid var(--cian); padding-top: 14px; }
+.concl h3 { margin: 0 0 8px; font-size: 21px; }
+.concl p { margin: 0; font-size: 16px; line-height: 1.5; color: #c7d3da; }
+.enlaces { margin-top: 40px; display: grid; gap: 10px; font-size: 17px; }
+.enlaces .et { display: inline-block; width: 130px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8aa0ab; }
+.enlaces .v { color: var(--cian); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Portada -->
+<section class="pagina portada oscura">
+  <div class="portada-izq">
+    <div class="logo"><b>PRECIO JUSTO</b><span>DE VUELOS</span></div>
+    <div>
+      <span class="sello">Trabajo final · Ruta Avanzada</span>
+      <h2 class="titulo-portada">Un modelo que señala ofertas y dice cuándo comprar</h2>
+      <p class="sub-portada">Aprende cuánto debería costar un vuelo y convierte esa cifra en dos decisiones: qué opción es una oferta y si conviene esperar.</p>
+    </div>
+    <div class="datos-portada">
+      <div><span class="et">Autora</span>Natalia Patricia Remolina Rodríguez</div>
+      <div><span class="et">Diplomado</span>Análisis de Datos y ML en Python · UdeA</div>
+      <div><span class="et">Fecha</span>5 de diciembre de 2026</div>
+      <div><span class="et">Código</span><span class="enl">github.com/NatoRemolina/recomendador-vuelos</span></div>
+    </div>
+  </div>
+  <div class="portada-der">
+    <figure class="nav"><div class="barra"><i></i><i></i><i></i><span class="url">localhost:8501 · Tablero</span></div><img src="capturas/00_tablero_recomendaciones.jpg" alt="Tablero de recomendaciones"></figure>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 1</div>
+</section>
+
+<!-- 2 · Resumen -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Resumen en una página</div><h1>De 300 mil precios reales a una recomendación que se puede usar</h1></div>
+  <div class="tres">
+    <div class="bloque"><div class="num">01</div><h3>El problema</h3><p>Quien compra un tiquete ve decenas de opciones y no sabe si un precio es bueno <em>para ese vuelo</em>, ni si comprar ya o esperar.</p></div>
+    <div class="bloque"><div class="num">02</div><h3>La solución</h3><p>Un modelo que estima el precio justo de cada opción, un recomendador que marca las ofertas y un consejo de cuándo comprar, todo servido con una API y un tablero.</p></div>
+    <div class="bloque"><div class="num">03</div><h3>El resultado</h3><p>Un producto de datos de punta a punta que levanta con un solo comando, evaluado con honestidad en vuelos que el modelo nunca vio.</p></div>
+  </div>
+  <div class="cifras">
+    <div class="cifra"><div class="grande">300<small> mil</small></div><div class="lbl">opciones reales de vuelo, en 1&nbsp;561 vuelos y 30 rutas</div></div>
+    <div class="cifra"><div class="grande">−29<small> %</small></div><div class="lbl">de error frente a la línea base en vuelos no vistos</div></div>
+    <div class="cifra"><div class="grande">2,5<small> ×</small></div><div class="lbl">más caro el mismo vuelo comprado con 1 a 3 días</div></div>
+    <div class="cifra"><div class="grande">39<small> + CI</small></div><div class="lbl">pruebas automáticas e integración continua en verde</div></div>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 2</div>
+</section>
+
+<!-- 3 · Pregunta e hipótesis -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Pregunta e hipótesis</div><h1>¿Se puede estimar el precio justo de un vuelo que el modelo no ha visto?</h1>
+  <p class="entrada">Con un error útil para señalar ofertas y aconsejar cuándo comprar. Dos hipótesis, cada una con una regla clara para decir si se sostiene.</p></div>
+  <div class="dos">
+    <div class="tarjeta"><div class="n">Hipótesis 1</div><h2>Un modelo aprendido supera a una regla razonable</h2>
+      <div class="fila"><div class="et">Qué se compara</div><p>El error absoluto medio (MAE) del modelo frente a la mediana del precio por ruta, clase y escalas.</p></div>
+      <div class="fila"><div class="et">Se sostiene si</div><p>El intervalo del 95 % de la reducción del error excluye el cero.</p></div>
+      <div class="fila"><div class="et">Resultado</div><p><span class="ok">Se sostiene</span> &nbsp;−29 % (IC 95 %: −23 % a −35 %)</p></div>
+    </div>
+    <div class="tarjeta"><div class="n">Hipótesis 2</div><h2>Comprar tarde cuesta más, en el mismo vuelo</h2>
+      <div class="fila"><div class="et">Qué se compara</div><p>El precio del mismo vuelo comprado con 1 a 3 días de anticipación frente a 15 a 49 días.</p></div>
+      <div class="fila"><div class="et">Se sostiene si</div><p>El intervalo del 95 % de la razón de precios excluye el 1.</p></div>
+      <div class="fila"><div class="et">Resultado</div><p><span class="ok">Se sostiene</span> &nbsp;2,52 × en económica (IC 95 %: 2,46 a 2,59)</p></div>
+    </div>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 3</div>
+</section>
+
+<!-- 4 · Datos -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Datos</div><h1>300&nbsp;153 opciones reales, con licencia libre y sin datos personales</h1></div>
+  <div class="col">
+    <div class="lista" style="max-width: 470px;">
+      <div class="punto"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>Fuente:</b> <em>Flight Price Prediction</em> (Kaggle, licencia CC0), del sitio de reservas Ease My Trip, 11 feb a 31 mar 2022.</p></div>
+      <div class="punto"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>Cobertura:</b> 6 aerolíneas, 6 ciudades, 30 rutas y 1&nbsp;561 vuelos distintos. Precio en rupias (INR).</p></div>
+      <div class="punto"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>Variables:</b> aerolínea, origen, destino, franja de salida y llegada, escalas, clase, duración y días de anticipación.</p></div>
+      <div class="punto"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>ETL:</b> traduce, valida rangos y carga en PostgreSQL. El archivo se versiona con su huella SHA-256.</p></div>
+      <div class="punto"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>Precio bimodal:</b> la clase ejecutiva cuesta unas ocho veces la económica, por eso se modela el logaritmo del precio.</p></div>
+    </div>
+    <div style="flex: 1;">
+      <div class="fig"><img src="figuras/01_precio_por_anticipacion.png" alt="Precio por anticipación"></div>
+      <p class="pie-foto">Precio mediano según los días de anticipación. En clase económica el precio se dispara en las dos últimas semanas.</p>
+    </div>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 4</div>
+</section>
+
+<!-- 5 · Método -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Método</div><h1>Evaluar con vuelos que el modelo nunca vio</h1>
+  <p class="entrada">Cada vuelo aparece una vez por día de anticipación. Si sus filas quedan a la vez en entrenamiento y en prueba, el modelo «recuerda» el vuelo. Por eso todo se separa por vuelo.</p></div>
+  <div class="flujo">
+    <div class="paso"><div class="n">1</div><h4>Separar por vuelo</h4><p>20 % de los vuelos (313) para la prueba final; no se mira hasta el final.</p></div>
+    <div class="paso"><div class="n">2</div><h4>Validación cruzada</h4><p>5 pliegues agrupados por vuelo sobre el 80 % restante.</p></div>
+    <div class="paso"><div class="n">3</div><h4>Cuatro candidatos</h4><p>Línea base, Ridge, Random Forest y XGBoost.</p></div>
+    <div class="paso"><div class="n">4</div><h4>Ajuste con Optuna</h4><p>20 ensayos de XGBoost, cada uno registrado en MLflow.</p></div>
+    <div class="paso"><div class="n">5</div><h4>Prueba única</h4><p>Intervalos del 95 % remuestreando vuelos completos.</p></div>
+    <div class="paso"><div class="n">6</div><h4>Servir</h4><p>Reentrenar con todo; precio esperado de cada opción fuera de pliegue.</p></div>
+  </div>
+  <div class="aviso">
+    <div class="g">−26 %</div>
+    <p><b>Lo que habría pasado sin agrupar por vuelo.</b> Con pliegues al azar, el mismo modelo reporta un error de 2&nbsp;133 rupias; con pliegues agrupados, 2&nbsp;870. Un 26 % de optimismo que no se cumpliría con vuelos nuevos.</p>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 5</div>
+</section>
+
+<!-- 6 · Resultados -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Resultados</div><h1>XGBoost ajustado con Optuna baja el error un 29 %</h1></div>
+  <div class="col">
+    <div style="width: 640px;">
+      <table class="tabla">
+        <thead><tr><th>Método</th><th class="num-c">MAE validación</th><th class="num-c">MAE prueba [IC 95 %]</th><th class="num-c">MAPE</th><th class="num-c">R²</th></tr></thead>
+        <tbody>
+          <tr><td>Línea base</td><td class="num-c">4&nbsp;045 ± 184</td><td class="num-c">4&nbsp;304 [3&nbsp;820; 4&nbsp;808]</td><td class="num-c">26,5 %</td><td class="num-c">0,901</td></tr>
+          <tr><td>Ridge</td><td class="num-c">4&nbsp;766 ± 142</td><td class="num-c">5&nbsp;332 [4&nbsp;807; 5&nbsp;715]</td><td class="num-c">23,9 %</td><td class="num-c">0,837</td></tr>
+          <tr><td>Random Forest</td><td class="num-c">2&nbsp;909 ± 196</td><td class="num-c">3&nbsp;340 [2&nbsp;864; 3&nbsp;758]</td><td class="num-c">16,2 %</td><td class="num-c">0,934</td></tr>
+          <tr><td>XGBoost</td><td class="num-c">2&nbsp;968 ± 139</td><td class="num-c">3&nbsp;345 [2&nbsp;939; 3&nbsp;697]</td><td class="num-c">16,3 %</td><td class="num-c">0,936</td></tr>
+          <tr class="servido"><td>XGBoost + Optuna</td><td class="num-c">2&nbsp;870 ± 101</td><td class="num-c">3&nbsp;057 [2&nbsp;687; 3&nbsp;381]</td><td class="num-c">16,0 %</td><td class="num-c">0,947</td></tr>
+        </tbody>
+      </table>
+      <p class="pie-foto">Error en rupias (INR). Validación: media ± desviación de 5 pliegues. Prueba: 313 vuelos que ningún modelo vio.</p>
+      <div class="punto" style="margin-top: 14px;"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>Ridge pierde contra la línea base:</b> un modelo aditivo no captura que el efecto de la anticipación depende de la clase; la línea base sí, porque agrupa por clase.</p></div>
+      <div class="punto"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>Rango probable:</b> el intervalo del 80 % va de −23 % a +29 % del precio esperado y cubre el 80 % de las opciones, como debe.</p></div>
+    </div>
+    <div style="flex: 1;"><div class="fig"><img src="figuras/02_comparacion_metodos.png" alt="Comparación de métodos"></div>
+    <p class="pie-foto">Error en la prueba con su intervalo del 95 %. Gris: línea base; azul: modelos.</p></div>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 6</div>
+</section>
+
+<!-- 7 · Qué aprendió -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Explicabilidad</div><h1>Qué mueve el precio, y si más datos ayudarían</h1></div>
+  <div class="dos">
+    <div><div class="fig"><img src="figuras/03_shap.png" alt="SHAP"></div>
+      <p class="pie-foto"><b>SHAP (TreeExplainer).</b> Primero la clase, luego la anticipación, la duración y la aerolínea. La hora de salida casi no pesa.</p></div>
+    <div><div class="fig"><img src="figuras/04_curva_aprendizaje.png" alt="Curva de aprendizaje"></div>
+      <p class="pie-foto"><b>Curva de aprendizaje.</b> El error baja de 3&nbsp;851 rupias con 62 vuelos a 3&nbsp;057 con 1&nbsp;248, y no se ha aplanado: más vuelos seguirían ayudando.</p></div>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 7</div>
+</section>
+
+<!-- 8 · Del modelo al recomendador -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Del modelo al recomendador</div><h1>Una oferta es una opción que cuesta claramente menos de lo esperado</h1></div>
+  <div class="col">
+    <div style="width: 640px;"><figure class="nav"><div class="barra"><i></i><i></i><i></i><span class="url">localhost:8501 · Ofertas</span></div><img src="capturas/02_ofertas.jpg" alt="Ofertas"></figure></div>
+    <div class="lista">
+      <ol class="pasos-num">
+        <li>Para cada opción del catálogo, el modelo estima su precio <b>sin haber visto ese vuelo</b> (fuera de pliegue), así no se juzga con un modelo que ya la conocía.</li>
+        <li>El descuento es <b class="m">1 − precio / esperado</b>. Con 15 % o más, la opción es «oferta»; con −15 % o menos, «cara».</li>
+        <li>La búsqueda ordena las opciones de la ruta por descuento y marca la más barata y la más rápida.</li>
+        <li>El consejo de cuándo comprar compara el precio esperado de hoy con el de las anticipaciones que quedan.</li>
+        <li>El 20,5 % de las opciones del catálogo queda marcado como oferta.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 8</div>
+</section>
+
+<!-- 9 · Arquitectura -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Arquitectura</div><h1>Todo levanta con un solo comando y sin claves</h1>
+  <p class="entrada"><b class="m">docker compose up --build</b> en un equipo limpio: base de datos, ETL, API e interfaz, cada servicio con su Dockerfile y arrancando cuando el anterior está sano.</p></div>
+  <svg viewBox="0 0 1150&nbsp;250" width="1150" font-family="Avenir Next, Helvetica Neue, Arial" font-size="15">
+    <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+    <rect x="2" y="2" width="1146" height="150" rx="14" fill="none" stroke="#00727f" stroke-dasharray="7 6" stroke-width="1.5"/>
+    <text x="22" y="28" fill="#00727f" font-weight="600" font-size="14">docker compose up --build</text>
+    <rect x="22" y="48" width="200" height="84" rx="10" fill="#e3f4f6" stroke="#00727f"/><text x="122" y="82" text-anchor="middle" font-weight="700">Frontend</text><text x="122" y="104" text-anchor="middle" font-size="13" fill="#4b5563">Streamlit · 3 pestañas</text><text x="122" y="121" text-anchor="middle" font-size="13" fill="#4b5563">tablero de recomendaciones</text>
+    <rect x="300" y="48" width="290" height="84" rx="10" fill="#e3f4f6" stroke="#00727f"/><text x="445" y="76" text-anchor="middle" font-weight="700">API · FastAPI</text><text x="445" y="98" text-anchor="middle" font-size="13" fill="#4b5563">/health · /predict · /predict/curva</text><text x="445" y="116" text-anchor="middle" font-size="13" fill="#4b5563">/recomendar · /datos · /metricas · /docs</text>
+    <rect x="668" y="48" width="230" height="84" rx="10" fill="#e3f4f6" stroke="#00727f"/><text x="783" y="82" text-anchor="middle" font-weight="700">PostgreSQL 17</text><text x="783" y="104" text-anchor="middle" font-size="13" fill="#4b5563">vuelos · predicciones</text><text x="783" y="121" text-anchor="middle" font-size="13" fill="#4b5563">modelos</text>
+    <rect x="958" y="48" width="170" height="84" rx="10" fill="#f5f6f8" stroke="#9aa5ad"/><text x="1043" y="82" text-anchor="middle" font-weight="700">ETL</text><text x="1043" y="104" text-anchor="middle" font-size="13" fill="#4b5563">datalake → BD</text><text x="1043" y="121" text-anchor="middle" font-size="13" fill="#4b5563">idempotente</text>
+    <line x1="222" y1="90" x2="296" y2="90" stroke="#4b5563" stroke-width="1.5" marker-end="url(#f)"/><text x="259" y="82" text-anchor="middle" font-size="12" fill="#4b5563">JSON</text>
+    <line x1="590" y1="90" x2="664" y2="90" stroke="#4b5563" stroke-width="1.5" marker-end="url(#f)"/><text x="627" y="82" text-anchor="middle" font-size="12" fill="#4b5563">SQL</text>
+    <line x1="958" y1="90" x2="902" y2="90" stroke="#4b5563" stroke-width="1.5" marker-end="url(#f)"/>
+    <rect x="300" y="186" width="290" height="58" rx="10" fill="#f5f6f8" stroke="#9aa5ad"/><text x="445" y="210" text-anchor="middle" font-weight="700">models/</text><text x="445" y="231" text-anchor="middle" font-size="13" fill="#4b5563">modelo · ficha versionada · precio esperado</text>
+    <line x1="445" y1="186" x2="445" y2="136" stroke="#4b5563" stroke-width="1.5" marker-end="url(#f)"/>
+    <rect x="668" y="186" width="460" height="58" rx="10" fill="#fff" stroke="#9aa5ad" stroke-dasharray="4 4"/><text x="898" y="210" text-anchor="middle" font-weight="700">Entrenamiento fuera de línea</text><text x="898" y="231" text-anchor="middle" font-size="13" fill="#4b5563">make entrenar · Optuna · MLflow · SHAP</text>
+    <line x1="668" y1="215" x2="594" y2="215" stroke="#4b5563" stroke-width="1.5" marker-end="url(#f)"/>
+  </svg>
+  <div class="tres" style="margin-top: 22px;">
+    <div class="bloque"><h3 style="font-size: 19px;">Robusta</h3><p style="font-size: 15.5px;">Valida la entrada con Pydantic (422 si el origen es igual al destino) y responde 503 si no hay modelo.</p></div>
+    <div class="bloque"><h3 style="font-size: 19px;">Trazable</h3><p style="font-size: 15.5px;">Cada predicción queda en la base con su versión de modelo y su tiempo; la mediana es de 14 ms.</p></div>
+    <div class="bloque"><h3 style="font-size: 19px;">Probada</h3><p style="font-size: 15.5px;">39 pruebas con pytest y TestClient, y GitHub Actions levanta el sistema completo en cada cambio.</p></div>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 9</div>
+</section>
+
+<!-- 10 · Interfaz -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">La interfaz</div><h1>Tres pestañas que responden a quien compra</h1></div>
+  <div class="tres-capturas">
+    <div><figure class="nav"><div class="barra"><i></i><i></i><i></i><span class="url">Precio justo</span></div><img src="capturas/01_precio_justo.jpg" alt="Precio justo"></figure>
+      <p class="pie-foto"><b>Precio justo.</b> Precio esperado, rango probable y curva de «compra ahora o espera».</p></div>
+    <div><figure class="nav"><div class="barra"><i></i><i></i><i></i><span class="url">Ofertas</span></div><img src="capturas/02_ofertas.jpg" alt="Ofertas"></figure>
+      <p class="pie-foto"><b>Ofertas.</b> Las 10 opciones que más bajan frente a lo esperado, con su precio y el esperado.</p></div>
+    <div><figure class="nav"><div class="barra"><i></i><i></i><i></i><span class="url">Tablero</span></div><img src="capturas/00_tablero_recomendaciones.jpg" alt="Tablero"></figure>
+      <p class="pie-foto"><b>Tablero.</b> Recomendaciones por ruta, datos, desempeño del modelo, hipótesis y uso de la API.</p></div>
+  </div>
+  <div class="aviso" style="margin-top: 22px;">
+    <div class="g">313 / 313</div>
+    <p><b>Verificada antes de la entrega.</b> Peticiones sin fallos sobre las 30 rutas, las dos clases y varias anticipaciones; entradas inválidas rechazadas; la interfaz probada en escritorio y en celular (375 px), sin errores en la consola.</p>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 10</div>
+</section>
+
+<!-- 11 · Cumplimiento -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Cierre del diplomado</div><h1>Cada componente de la guía, en el repositorio</h1></div>
+  <table class="tabla" style="font-size: 14.5px;">
+    <thead><tr><th style="width: 190px;">Componente</th><th>Mínimo para aprobar</th><th>Lo que suma para destacar</th></tr></thead>
+    <tbody>
+      <tr><td>Docker y Compose</td><td>Un Dockerfile por servicio; <code>docker-compose.yml</code> con base, API y frontend; <code>.env.example</code> sin secretos</td><td><code>healthcheck</code> y <code>depends_on</code>, imágenes <em>slim</em> con usuario sin privilegios y Makefile</td></tr>
+      <tr><td>Base de datos</td><td>PostgreSQL en contenedor; ETL de <code>datalake/</code> a tablas; la API lee de la base</td><td>Esquema con índices y una tabla que registra cada predicción</td></tr>
+      <tr><td>API FastAPI</td><td><code>/health</code>, <code>/predict</code> con Pydantic, <code>/datos</code> y <code>/docs</code>; el modelo se carga al iniciar</td><td>39 pruebas con TestClient, manejo de errores y registro, y la versión del modelo en cada respuesta</td></tr>
+      <tr><td>Modelo y MLOps</td><td>Línea base y tres modelos (Ridge, Random Forest y XGBoost), validación cruzada, modelo guardado y versionado</td><td>Optuna, MLflow, SHAP, validación agrupada e intervalos por remuestreo</td></tr>
+      <tr><td>Frontend</td><td>Formulario que llama a la API, muestra la predicción y gráficas</td><td>Tablero de recomendaciones e historial de predicciones desde la base</td></tr>
+      <tr><td>Buenas prácticas</td><td>README con arquitectura, capturas y endpoints; commits frecuentes; sin secretos ni datos personales</td><td>Integración continua con GitHub Actions que prueba el sistema completo</td></tr>
+      <tr><td>Artículo</td><td>PDF en <code>reports/</code>, máximo 4 páginas, portada y resumen en la primera</td><td>Hipótesis contrastadas con intervalos y límites discutidos, en 3 páginas</td></tr>
+    </tbody>
+  </table>
+  <p class="nota">Pendiente: el servicio opcional de búsqueda web no se construyó.</p>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 11</div>
+</section>
+
+<!-- 12 · Siguiente paso -->
+<section class="pagina">
+  <div class="cab"><div class="ceja">Siguiente paso</div><h1>Llevarlo a las rutas de la empresa: Colombia → Estados Unidos</h1>
+  <p class="entrada">El modelo entregado aprendió con vuelos dentro de India y todavía no sirve para estas rutas. Lo que sí se traslada sin cambios es el método: el esquema, la validación, los modelos, la API y el tablero.</p></div>
+  <div class="col">
+    <div style="width: 640px;">
+      <div class="rutas">
+        <div class="h">Origen</div><div class="h">Miami</div><div class="h">Fort Lauderdale</div><div class="h">Orlando</div><div class="h">Nueva York</div>
+        <div class="o">Medellín · MDE</div><div class="c">MIA</div><div class="c">FLL</div><div class="c">MCO</div><div class="c">JFK</div>
+        <div class="o">Bogotá · BOG</div><div class="c">MIA</div><div class="c">FLL</div><div class="c">MCO</div><div class="c">JFK</div>
+        <div class="o">Cali · CLO</div><div class="c">MIA</div><div class="c">FLL</div><div class="c">MCO</div><div class="c">JFK</div>
+        <div class="o">Cartagena · CTG</div><div class="c">MIA</div><div class="c">FLL</div><div class="c">MCO</div><div class="c">JFK</div>
+      </div>
+      <p class="pie-foto">16 rutas prioritarias; los destinos se confirman con el historial de viajes de la empresa.</p>
+    </div>
+    <div class="lista">
+      <ol class="pasos-num">
+        <li><b>Datos:</b> recolectar a diario las opciones de esas rutas, de 1 a 60 días de anticipación, con el mismo esquema y en dólares.</li>
+        <li><b>Volumen:</b> seis a ocho semanas, para tener cientos de vuelos distintos.</li>
+        <li><b>Rasgos nuevos:</b> ciudad de origen, aeropuerto de conexión, temporada, festivos y equipaje.</li>
+        <li><b>Reentrenar</b> con <code>make entrenar</code>: la validación y la regla de servir no cambian.</li>
+        <li><b>Integrar:</b> el cotizador muestra el precio justo y la etiqueta de oferta en cada opción.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 12</div>
+</section>
+
+<!-- 13 · Cierre -->
+<section class="pagina cierre oscura">
+  <div class="ceja">Conclusiones</div>
+  <h1>Una cifra honesta convertida en dos decisiones</h1>
+  <div class="concl">
+    <div><h3>Las dos hipótesis se sostienen</h3><p>El modelo estima el precio de vuelos nunca vistos con un 16 % de error medio y baja el de la línea base un 29 %. Comprar tarde cuesta 2,5 veces más.</p></div>
+    <div><h3>Validar bien cambia la historia</h3><p>Agrupar por vuelo evitó reportar un resultado un 26 % mejor de lo real. Es el aporte metodológico del trabajo.</p></div>
+    <div><h3>Un producto, no un cuaderno</h3><p>Base, ETL, API, tablero, pruebas e integración continua: cualquiera lo levanta con un comando.</p></div>
+  </div>
+  <div class="enlaces">
+    <div><span class="et">Repositorio</span><span class="v">github.com/NatoRemolina/recomendador-vuelos</span></div>
+    <div><span class="et">Artículo</span><span class="v">reports/articulo.pdf</span></div>
+    <div><span class="et">Ejecutar</span><span class="v">docker compose up --build</span></div>
+  </div>
+  <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 13</div>
+</section>
+
+</body>
+</html>

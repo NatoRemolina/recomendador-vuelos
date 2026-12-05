@@ -1,4 +1,7 @@
-"""Genera reports/articulo.pdf desde reports/articulo.html con Chrome o Chromium sin interfaz."""
+"""Genera el PDF de un documento de reports/ con Chrome o Chromium sin interfaz.
+
+Uso: python reports/generar_pdf.py [articulo|presentacion]   (por omisión, los dos)
+"""
 
 import shutil
 import subprocess
@@ -15,11 +18,11 @@ CANDIDATOS = [
 ]
 
 
-def main() -> None:
+def generar(nombre: str) -> None:
     navegador = next((c for c in CANDIDATOS if c and Path(c).exists()), None)
     if navegador is None:
-        sys.exit("No se encontró Chrome ni Chromium: abre reports/articulo.html e imprime a PDF.")
-    salida = AQUI / "articulo.pdf"
+        sys.exit(f"No se encontró Chrome ni Chromium: abre reports/{nombre}.html e imprime a PDF.")
+    salida = AQUI / f"{nombre}.pdf"
     subprocess.run(
         [
             navegador,
@@ -27,7 +30,7 @@ def main() -> None:
             "--disable-gpu",
             "--no-pdf-header-footer",
             f"--print-to-pdf={salida}",
-            (AQUI / "articulo.html").as_uri(),
+            (AQUI / f"{nombre}.html").as_uri(),
         ],
         check=True,
         capture_output=True,
@@ -36,4 +39,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    for documento in sys.argv[1:] or ["articulo", "presentacion"]:
+        generar(documento)

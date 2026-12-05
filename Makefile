@@ -20,7 +20,7 @@ cuadernos:  ## Ejecuta los cuadernos de principio a fin con el entorno del proye
 	cd notebooks && PATH="$(CURDIR)/.venv/bin:$$PATH" jupyter nbconvert --to notebook --execute --inplace \
 		--ExecutePreprocessor.kernel_name=vuelos --ExecutePreprocessor.timeout=600 *.ipynb
 
-articulo:  ## Genera reports/articulo.pdf desde reports/articulo.html (requiere Chrome o Chromium)
+articulo:  ## Genera reports/articulo.pdf y reports/presentacion.pdf (requiere Chrome o Chromium)
 	$(PY) reports/generar_pdf.py
 
 arriba:  ## Levanta todo el sistema y espera a que esté sano

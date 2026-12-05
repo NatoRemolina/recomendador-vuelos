@@ -12,7 +12,7 @@
 Trabajo final · Ruta Avanzada · Diplomado de Análisis de Datos y Machine Learning en Python
 Facultad de Ciencias Exactas y Naturales, Universidad de Antioquia · 2026
 
-[Artículo (PDF)](reports/articulo.pdf) · [Inicio rápido](#inicio-rápido) · [Resultados](#resultados) · [Arquitectura](#arquitectura) · [API](#api)
+[Artículo (PDF)](reports/articulo.pdf) · [Presentación (PDF)](reports/presentacion.pdf) · [Inicio rápido](#inicio-rápido) · [Resultados](#resultados) · [Arquitectura](#arquitectura) · [API](#api)
 
 ![Tablero de recomendaciones](reports/capturas/00_tablero_recomendaciones.jpg)
 
@@ -203,7 +203,7 @@ make entorno     # .venv con Python 3.12 y requirements-dev.txt
 make probar      # ruff y 39 pruebas con pytest y TestClient
 make entrenar    # reentrena (unos 3 minutos) y regenera models/ y reports/figuras/
 make cuadernos   # ejecuta los cuadernos de principio a fin
-make articulo    # genera reports/articulo.pdf desde reports/articulo.html
+make articulo    # genera reports/articulo.pdf y reports/presentacion.pdf desde sus HTML
 make arriba      # levanta todo y espera a que esté sano
 make abajo       # apaga el sistema
 ```
@@ -277,5 +277,6 @@ Los destinos se confirman con el historial de viajes de la empresa. Muchas de es
 
 - **Datos:** Bathwal, S. (2022). *Flight Price Prediction* [Conjunto de datos, CC0 1.0]. Kaggle. <https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction>. Columnas, procedencia y huella del archivo en [`datalake/raw/LEEME.md`](datalake/raw/LEEME.md).
 - **Autora:** Natalia Patricia Remolina Rodríguez.
+- **Presentación del trabajo final:** [`reports/presentacion.pdf`](reports/presentacion.pdf), 13 diapositivas; se regenera con `make articulo` desde [`reports/presentacion.html`](reports/presentacion.html).
 - **Propuesta y cambio de alcance:** [`reports/propuesta.md`](reports/propuesta.md).
 - **Referencias del método** (XGBoost, Optuna, SHAP, validación agrupada y otras): sección 7 del [artículo](reports/articulo.pdf).
