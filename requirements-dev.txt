@@ -1,0 +1,26 @@
+# Entorno de desarrollo y entrenamiento (las imágenes usan services/*/requirements.txt).
+# En macOS y Windows se usa xgboost; en Linux, xgboost-cpu (el mismo motor sin las librerías de GPU).
+fastapi==0.165.1
+uvicorn==0.55.0
+pydantic==2.14.4
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.9
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+scikit-learn==1.9.1
+xgboost==3.4.1; sys_platform != "linux"
+xgboost-cpu==3.4.1; sys_platform == "linux"
+joblib==1.6.0
+streamlit==1.68.0
+httpx==0.29.0
+altair==6.3.0
+matplotlib==3.11.2
+optuna==5.1.0
+mlflow==3.18.0
+shap==0.54.1
+pytest==9.2.0
+ruff==0.17.6
+jupyter
+nbconvert==7.17.2
+ipykernel

@@ -1,0 +1,11 @@
+.git
+.venv
+.claude
+mlruns
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+datalake/processed
+notebooks
+reports
+tests
