@@ -48,6 +48,15 @@ def metricas():
     return pedir("GET", "/metricas")
 
 
+@st.cache_data(ttl=30)
+def recomendaciones(clase: str):
+    return pedir("GET", "/recomendaciones/resumen", params={"clase": clase, "top": 10})
+
+
+def porcentaje(valor: float) -> str:
+    return f"{valor:.1%}".replace(".", ",")
+
+
 def rupias(valor) -> str:
     return f"₹ {valor:,.0f}".replace(",", ".")
 
@@ -150,6 +159,68 @@ with ofertas_tab:
                 st.caption("El precio esperado de cada opción viene de un modelo que nunca vio ese vuelo.")
 
 with tablero_tab:
+    st.subheader("Recomendaciones")
+    t_clase = st.radio("Clase", list(CLASES), horizontal=True, key="t_clase")
+    rec = recomendaciones(CLASES[t_clase])
+    if rec and rec["opciones"] == 0:
+        st.info("Todavía no hay catálogo en la base: el servicio `etl` no ha terminado de cargarlo.")
+    elif rec:
+        rutas = pd.DataFrame(rec["por_ruta"])
+        rutas["ruta"] = rutas["origen"] + " → " + rutas["destino"]
+        sobre = rutas.dropna(subset=["sobreprecio_comprar_tarde"])
+        top_ruta = rutas.sort_values("pct_ofertas", ascending=False).iloc[0]
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Opciones que son oferta", porcentaje(rec["ofertas"] / rec["opciones"]),
+                  help=f"Cuestan al menos {rec['umbral_oferta']:.0%} menos de lo que el modelo espera")
+        c2.metric("Ruta con más ofertas", top_ruta["ruta"])
+        c2.caption(f"{porcentaje(top_ruta['pct_ofertas'])} de sus opciones son oferta")
+        if not sobre.empty:
+            c3.metric("Comprar con 1 a 3 días cuesta", f"{sobre['sobreprecio_comprar_tarde'].median():.2f} veces más"
+                      .replace(".", ","))
+            c3.caption("que con 15 días o más (mediana de las rutas)")
+
+        def calor(campo: str, titulo: str, esquema: str, formato: str, umbral: float):
+            base = alt.Chart(rutas).encode(x=alt.X("destino:N", title="Destino"), y=alt.Y("origen:N", title="Origen"))
+            celdas = base.mark_rect().encode(
+                color=alt.Color(f"{campo}:Q", title=None, scale=alt.Scale(scheme=esquema),
+                                legend=alt.Legend(format=formato)),
+                tooltip=["ruta", "opciones", alt.Tooltip(f"{campo}:Q", format=formato)],
+            )
+            texto = base.mark_text(fontSize=11).encode(
+                text=alt.Text(f"{campo}:Q", format=formato),
+                color=alt.condition(f"datum.{campo} > {umbral}", alt.value("white"), alt.value("#1d1d1f")),
+            )
+            return (celdas + texto).properties(height=300, title=titulo)
+
+        g1, g2 = st.columns(2)
+        g1.altair_chart(calor("pct_ofertas", "Dónde hay más ofertas (% de opciones)", "blues", ".0%", 0.3),
+                        use_container_width=True)
+        if not sobre.empty:
+            g2.altair_chart(
+                calor("sobreprecio_comprar_tarde", "Cuántas veces más cuesta comprar con 1–3 días", "oranges",
+                      ".1f", 2.8),
+                use_container_width=True,
+            )
+        st.markdown("**Mayores ofertas del catálogo**: lo que más baja frente a lo esperado para vuelos parecidos.")
+        mejores = pd.DataFrame(rec["mejores_ofertas"])
+        if not mejores.empty:
+            mejores["descuento"] = (mejores["descuento"] * 100).round(1)
+            st.dataframe(mejores.drop(columns=["id"]).rename(columns={
+                "ruta": "Ruta", "dias_anticipacion": "Días antes", "aerolinea": "Aerolínea", "vuelo": "Vuelo",
+                "escalas": "Escalas", "duracion_h": "Horas", "precio": "Precio", "precio_esperado": "Esperado",
+                "descuento": "Descuento %"}), hide_index=True, use_container_width=True)
+        st.markdown("**Últimas recomendaciones pedidas**")
+        if rec["ultimas"]:
+            ultimas = pd.DataFrame(rec["ultimas"]).drop(columns=["id"])
+            ultimas["creado"] = pd.to_datetime(ultimas["creado"], format="ISO8601").dt.strftime("%Y-%m-%d %H:%M")
+            st.dataframe(ultimas.rename(columns={
+                "creado": "Cuándo (UTC)", "ruta": "Ruta", "clase": "Clase", "dias_pedidos": "Días pedidos",
+                "dias_usados": "Días usados", "opciones": "Opciones", "primera": "Primera recomendada"}),
+                hide_index=True, use_container_width=True)
+        else:
+            st.info("Todavía nadie ha pedido ofertas: usa la pestaña Ofertas.")
+        st.caption("El precio esperado de cada opción sale de un modelo que nunca vio ese vuelo (fuera de pliegue).")
+    st.divider()
     res, met = resumen(), metricas()
     if res:
         st.subheader("Datos")

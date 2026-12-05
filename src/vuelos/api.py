@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import Engine, desc, func, insert, select
+from sqlalchemy import Engine, case, desc, func, insert, select
 from sqlalchemy.exc import SQLAlchemyError
 
 from vuelos import __version__, datos, db, recomendar
@@ -321,6 +321,97 @@ def crear_app(motor: Engine | None = None, dir_modelos: Path | None = None) -> F
                 "por_escalas": agrupar("clase", "escalas"),
                 "por_ruta": agrupar("origen", "destino"),
             }
+
+    @app.get("/recomendaciones/resumen")
+    def resumen_recomendaciones(
+        request: Request,
+        clase: Clase = "economica",
+        top: int = Query(10, ge=1, le=50),
+    ):
+        """Lo que recomienda el sistema, agregado para el tablero: ofertas por ruta, cuánto cuesta comprar
+        tarde en cada ruta, las mayores ofertas del catálogo y las últimas recomendaciones pedidas."""
+        t, p = db.vuelos, db.predicciones
+        es_oferta = case((t.c.descuento >= recomendar.UMBRAL, 1), else_=0)
+        tarde = case((t.c.dias_anticipacion <= 3, t.c.precio))
+        temprano = case((t.c.dias_anticipacion >= 15, t.c.precio))
+        with request.app.state.motor.connect() as conn:
+            rutas = conn.execute(
+                select(
+                    t.c.origen,
+                    t.c.destino,
+                    func.count().label("opciones"),
+                    func.sum(es_oferta).label("ofertas"),
+                    func.avg(tarde).label("precio_tarde"),
+                    func.avg(temprano).label("precio_temprano"),
+                )
+                .where(t.c.clase == clase)
+                .group_by(t.c.origen, t.c.destino)
+                .order_by(t.c.origen, t.c.destino)
+            ).mappings().all()
+            mejores = conn.execute(
+                select(t)
+                .where(t.c.clase == clase, t.c.descuento.is_not(None))
+                .order_by(desc(t.c.descuento), t.c.precio, t.c.id)
+                .limit(top)
+            ).mappings().all()
+            ultimas = conn.execute(
+                select(p.c.id, p.c.creado, p.c.entrada, p.c.resultado)
+                .where(p.c.tipo == "recomendacion")
+                .order_by(desc(p.c.id))
+                .limit(10)
+            ).mappings().all()
+        por_ruta = []
+        for r in rutas:
+            ofertas = int(r["ofertas"] or 0)
+            sobreprecio = None
+            if r["precio_tarde"] and r["precio_temprano"]:
+                sobreprecio = round(float(r["precio_tarde"]) / float(r["precio_temprano"]), 3)
+            por_ruta.append(
+                {
+                    "origen": r["origen"],
+                    "destino": r["destino"],
+                    "opciones": int(r["opciones"]),
+                    "ofertas": ofertas,
+                    "pct_ofertas": round(ofertas / r["opciones"], 4) if r["opciones"] else 0.0,
+                    "sobreprecio_comprar_tarde": sobreprecio,
+                }
+            )
+        total = sum(r["opciones"] for r in por_ruta)
+        return {
+            "clase": clase,
+            "umbral_oferta": recomendar.UMBRAL,
+            "opciones": total,
+            "ofertas": sum(r["ofertas"] for r in por_ruta),
+            "por_ruta": por_ruta,
+            "mejores_ofertas": [
+                {
+                    "id": int(f["id"]),
+                    "ruta": f"{f['origen']} → {f['destino']}",
+                    "dias_anticipacion": int(f["dias_anticipacion"]),
+                    "aerolinea": f["aerolinea"],
+                    "vuelo": f["vuelo"],
+                    "escalas": int(f["escalas"]),
+                    "duracion_h": float(f["duracion_h"]),
+                    "precio": int(f["precio"]),
+                    "precio_esperado": round(float(f["precio_esperado"])),
+                    "descuento": round(float(f["descuento"]), 4),
+                }
+                for f in mejores
+            ],
+            "ultimas": [
+                {
+                    "id": int(u["id"]),
+                    "creado": u["creado"].isoformat() if isinstance(u["creado"], datetime) else u["creado"],
+                    "ruta": f"{u['entrada'].get('origen')} → {u['entrada'].get('destino')}",
+                    "clase": u["entrada"].get("clase"),
+                    "dias_pedidos": u["entrada"].get("dias_anticipacion"),
+                    "dias_usados": u["resultado"].get("dias_usados"),
+                    "opciones": u["resultado"].get("total_opciones"),
+                    "primera": u["resultado"].get("primera"),
+                }
+                for u in ultimas
+            ],
+        }
 
     @app.get("/metricas")
     def metricas(request: Request):

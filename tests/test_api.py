@@ -98,3 +98,24 @@ def test_base_vacia(tmp_path, dir_modelos):
         assert c.get("/metricas").json()["predicciones"]["total"] == 0
     with vacia.connect() as conn:
         assert conn.execute(select(func.count()).select_from(db.predicciones)).scalar_one() == 0
+
+
+def test_resumen_de_recomendaciones(cliente):
+    cliente.post("/recomendar", json={"origen": "Delhi", "destino": "Mumbai", "clase": "economica"})
+    r = cliente.get("/recomendaciones/resumen", params={"clase": "economica", "top": 5})
+    assert r.status_code == 200
+    cuerpo = r.json()
+    assert cuerpo["opciones"] > 0 and len(cuerpo["por_ruta"]) > 1
+    assert all(0 <= f["pct_ofertas"] <= 1 for f in cuerpo["por_ruta"])
+    assert sum(f["ofertas"] for f in cuerpo["por_ruta"]) == cuerpo["ofertas"]
+    descuentos = [o["descuento"] for o in cuerpo["mejores_ofertas"]]
+    assert len(descuentos) == 5 and descuentos == sorted(descuentos, reverse=True)
+    assert cuerpo["ultimas"][0]["ruta"] == "Delhi → Mumbai"
+    assert cliente.get("/recomendaciones/resumen", params={"clase": "primera"}).status_code == 422
+
+
+def test_resumen_de_recomendaciones_con_base_vacia(tmp_path, dir_modelos):
+    vacia = create_engine(f"sqlite:///{tmp_path / 'vacia2.db'}")
+    with TestClient(crear_app(vacia, dir_modelos)) as c:
+        cuerpo = c.get("/recomendaciones/resumen").json()
+    assert cuerpo["opciones"] == 0 and cuerpo["por_ruta"] == [] and cuerpo["mejores_ofertas"] == []
