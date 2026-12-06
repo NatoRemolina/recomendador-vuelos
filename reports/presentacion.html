@@ -160,7 +160,7 @@ b.m { color: var(--marca-osc); }
     <div class="cifra"><div class="grande">16<small> rutas</small></div><div class="lbl">de Colombia a Estados Unidos, con 633 opciones reales en dólares</div></div>
     <div class="cifra"><div class="grande">−25<small> %</small></div><div class="lbl">de error frente a la línea base en esas rutas</div></div>
     <div class="cifra"><div class="grande">−29<small> %</small></div><div class="lbl">en la validación del método con 300 mil vuelos abiertos</div></div>
-    <div class="cifra"><div class="grande">60<small> + CI</small></div><div class="lbl">pruebas automáticas e integración continua</div></div>
+    <div class="cifra"><div class="grande">64<small> + CI</small></div><div class="lbl">pruebas automáticas e integración continua</div></div>
   </div>
   <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 2</div>
 </section>
@@ -349,7 +349,7 @@ b.m { color: var(--marca-osc); }
   <div class="tres" style="margin-top: 22px;">
     <div class="bloque"><h3 style="font-size: 19px;">Robusta</h3><p style="font-size: 15.5px;">Valida la entrada con Pydantic (422 si el origen es igual al destino) y responde 503 si no hay modelo.</p></div>
     <div class="bloque"><h3 style="font-size: 19px;">Trazable</h3><p style="font-size: 15.5px;">Cada predicción queda en la base con su versión de modelo y su tiempo; la mediana es de 14 ms.</p></div>
-    <div class="bloque"><h3 style="font-size: 19px;">Probada</h3><p style="font-size: 15.5px;">60 pruebas con pytest y TestClient, y GitHub Actions levanta el sistema completo en cada cambio.</p></div>
+    <div class="bloque"><h3 style="font-size: 19px;">Probada</h3><p style="font-size: 15.5px;">64 pruebas con pytest y TestClient, y GitHub Actions levanta el sistema completo en cada cambio.</p></div>
   </div>
   <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 11</div>
 </section>
@@ -380,7 +380,7 @@ b.m { color: var(--marca-osc); }
     <tbody>
       <tr><td>Docker y Compose</td><td>Un Dockerfile por servicio; <code>docker-compose.yml</code> con base, API y frontend; <code>.env.example</code> sin secretos</td><td><code>healthcheck</code> y <code>depends_on</code>, imágenes <em>slim</em> con usuario sin privilegios y Makefile</td></tr>
       <tr><td>Base de datos</td><td>PostgreSQL en contenedor; ETL de <code>datalake/</code> a tablas; la API lee de la base</td><td>Esquema con índices y una tabla que registra cada predicción</td></tr>
-      <tr><td>API FastAPI</td><td><code>/health</code>, <code>/predict</code> con Pydantic, <code>/datos</code> y <code>/docs</code>; el modelo se carga al iniciar</td><td>60 pruebas con TestClient, manejo de errores y registro, y la versión del modelo en cada respuesta</td></tr>
+      <tr><td>API FastAPI</td><td><code>/health</code>, <code>/predict</code> con Pydantic, <code>/datos</code> y <code>/docs</code>; el modelo se carga al iniciar</td><td>64 pruebas con TestClient, manejo de errores y registro, y la versión del modelo en cada respuesta</td></tr>
       <tr><td>Modelo y MLOps</td><td>Línea base y tres modelos (Ridge, Random Forest y XGBoost), validación cruzada, modelo guardado y versionado</td><td>Optuna, MLflow, SHAP, validación agrupada e intervalos por remuestreo</td></tr>
       <tr><td>Frontend</td><td>Formularios que llaman a la API, muestran la predicción y gráficas</td><td>Mapa de precios por ruta, tablero de recomendaciones e historial de predicciones desde la base</td></tr>
       <tr><td>Buenas prácticas</td><td>README con arquitectura, capturas y endpoints; commits frecuentes; sin secretos ni datos personales</td><td>Integración continua con GitHub Actions que prueba el sistema completo</td></tr>

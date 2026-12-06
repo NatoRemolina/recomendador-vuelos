@@ -5,6 +5,7 @@ from functools import lru_cache
 from sqlalchemy import (
     JSON,
     Column,
+    Date,
     DateTime,
     Engine,
     Float,
@@ -121,6 +122,13 @@ demanda_colombia = Table(
     Column("mes", SmallInteger, primary_key=True),
     Column("aerolinea", String(40), primary_key=True),
     Column("pasajeros", Integer, nullable=False),
+)
+
+cupo_en_vivo = Table(
+    "cupo_en_vivo",
+    metadata,
+    Column("dia", Date, primary_key=True),
+    Column("usadas", Integer, nullable=False),
 )
 
 COLUMNAS_VUELOS = [c.name for c in vuelos.columns]

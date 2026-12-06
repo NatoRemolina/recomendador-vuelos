@@ -237,7 +237,7 @@ El ETL la copia a la tabla `modelos`, y la API la expone en `/metricas`.
 
 ```bash
 make entorno     # .venv con Python 3.12 y requirements-dev.txt
-make probar      # ruff y 60 pruebas con pytest y TestClient
+make probar      # ruff y 64 pruebas con pytest y TestClient
 make entrenar    # reentrena (unos 3 minutos) y regenera models/ y reports/figuras/
 make cuadernos   # ejecuta los cuadernos de principio a fin
 make articulo    # genera reports/articulo.pdf y reports/presentacion.pdf desde sus HTML
@@ -292,7 +292,7 @@ El modelo de Colombia mejora con cada búsqueda nueva. El ciclo es este:
 
 | Paso | Cómo |
 |---|---|
-| 1 · Recoger | `make colombia-recolectar FECHA=2027-03-10` busca las 16 rutas para esa fecha (requiere la clave del buscador en `SERPAPI_KEY`). La búsqueda en vivo de la interfaz también guarda lo que trae, con un tope diario (`COLOMBIA_TOPE_DIA`, 5 por omisión) |
+| 1 · Recoger | `make colombia-recolectar FECHA=2027-03-10` busca las 16 rutas para esa fecha (requiere la clave del buscador en `SERPAPI_KEY`). La búsqueda en vivo de la interfaz también guarda lo que trae, con un tope diario (`COLOMBIA_TOPE_DIA`, 5 por omisión) que se reserva antes de buscar: cuenta toda búsqueda pagada, también la que falla, y no se pasa aunque lleguen varias peticiones a la vez |
 | 2 · Derivar | `make colombia-tablas` actualiza las tablas versionadas de `datalake/raw/colombia-eeuu/`. Las respuestas crudas del buscador quedan solo en el equipo |
 | 3 · Recalibrar | `make colombia-entrenar` reentrena y compara contra la línea base con la misma validación |
 | 4 · Servir | Al levantar de nuevo, el ETL carga las opciones con su precio esperado y la API usa el modelo nuevo |

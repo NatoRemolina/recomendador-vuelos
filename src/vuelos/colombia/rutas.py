@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import Integer, func, insert, select
 
 from vuelos import db, recomendar
-from vuelos.colombia import DESTINOS, ORIGENES, almacen, datos, demanda, recolectar
+from vuelos.colombia import DESTINOS, ORIGENES, almacen, cupo, datos, demanda, recolectar
 from vuelos.modelos import RASGOS
 
 registro = logging.getLogger("vuelos.colombia")
@@ -198,14 +198,11 @@ def construir(dir_modelos: Path, carpeta: Path) -> APIRouter:
         if not clave:
             raise HTTPException(503, "La búsqueda en vivo está apagada: falta la clave del buscador (SERPAPI_KEY)")
         p = db.predicciones
-        ahora = datetime.now(UTC)
-        hoy = ahora.date().isoformat()
-        medianoche = datetime(ahora.year, ahora.month, ahora.day, tzinfo=UTC)
-        with request.app.state.motor.connect() as conn:
-            usadas = conn.execute(
-                select(func.count()).where(p.c.tipo == "en_vivo", p.c.creado >= medianoche)
-            ).scalar_one()
-        if usadas >= TOPE_DIA:
+        dia = datetime.now(UTC).date()
+        hoy = dia.isoformat()
+        # Se reserva antes de buscar: cuenta aunque la búsqueda falle, porque igual se paga.
+        usadas = cupo.reservar(request.app.state.motor, dia, TOPE_DIA)
+        if usadas is None:
             raise HTTPException(429, f"Se alcanzó el tope de {TOPE_DIA} búsquedas en vivo de hoy")
         fecha = busqueda.fecha.isoformat()
         try:
@@ -245,6 +242,6 @@ def construir(dir_modelos: Path, carpeta: Path) -> APIRouter:
         return {"consultado": hoy, "fecha_vuelo": fecha, "opciones": lista, "nuevas_para_calibrar": nuevas,
                 "precio_mas_bajo": insights.get("lowest_price"), "nivel": insights.get("price_level"),
                 "tipico": rango, "historial": historial_df.to_dict("records"), "prediccion_id": int(pid),
-                "busquedas_restantes_hoy": TOPE_DIA - usadas - 1}
+                "busquedas_restantes_hoy": TOPE_DIA - usadas}
 
     return r

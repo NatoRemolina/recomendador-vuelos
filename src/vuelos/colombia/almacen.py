@@ -2,6 +2,7 @@
 
 import pandas as pd
 from sqlalchemy import Engine, delete, insert, select
+from sqlalchemy.exc import IntegrityError
 
 from vuelos import db
 
@@ -20,9 +21,20 @@ def guardar(
     """Inserta lo que no exista todavía y devuelve cuántas opciones nuevas entraron.
 
     Con `actualizar`, las que ya existían se reescriben: así el ETL deja al día su precio esperado
-    cuando el modelo se recalibra.
+    cuando el modelo se recalibra. Si otra escritura simultánea guardó las mismas filas (dos búsquedas iguales a la
+    vez), se reintenta una vez: la segunda pasada ya las encuentra y no las repite.
     """
     db.crear_tablas(motor)
+    try:
+        return _guardar(motor, opciones, historial, resumen, fuente, actualizar)
+    except IntegrityError:
+        return _guardar(motor, opciones, historial, resumen, fuente, actualizar)
+
+
+def _guardar(
+    motor: Engine, opciones: pd.DataFrame, historial: pd.DataFrame, resumen: pd.DataFrame, fuente: str,
+    actualizar: bool,
+) -> int:
     nuevas = 0
     with motor.begin() as conn:
         if not opciones.empty:
