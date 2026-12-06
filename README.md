@@ -263,7 +263,7 @@ recomendador-vuelos/
 │   │   └── colombia/       respuestas crudas del buscador (solo en el equipo, no se versionan)
 │   └── processed/          lo genera el ETL (no se versiona)
 ├── models/                 modelo, ficha y precio esperado de cada opción; en colombia/, el modelo de esas rutas
-├── notebooks/              01 exploración · 02 modelado · 03 evaluación (método, con el conjunto de India)
+├── notebooks/              01 exploración · 02 modelado · 03 evaluación (método, con el conjunto de India) · 04 el modelo de Colombia por dentro
 ├── reports/                artículo y presentación (HTML y PDF), generar_pdf.py, figuras, capturas y propuesta
 ├── services/
 │   ├── api/                Dockerfile, requirements.txt y punto de entrada
@@ -294,7 +294,7 @@ El modelo de Colombia mejora con cada búsqueda nueva. El ciclo es este:
 |---|---|
 | 1 · Recoger | `make colombia-recolectar FECHA=2027-03-10` busca las 16 rutas para esa fecha (requiere la clave del buscador en `SERPAPI_KEY`). La búsqueda en vivo de la interfaz también guarda lo que trae, con un tope diario (`COLOMBIA_TOPE_DIA`, 5 por omisión) que se reserva antes de buscar: cuenta toda búsqueda pagada, también la que falla, y no se pasa aunque lleguen varias peticiones a la vez |
 | 2 · Derivar | `make colombia-tablas` actualiza las tablas versionadas de `datalake/raw/colombia-eeuu/`. Las respuestas crudas del buscador quedan solo en el equipo |
-| 3 · Recalibrar | `make colombia-entrenar` reentrena y compara contra la línea base con la misma validación |
+| 3 · Recalibrar | `make colombia-entrenar` reentrena y compara contra la línea base con la misma validación. [`notebooks/04_modelo_colombia.ipynb`](notebooks/04_modelo_colombia.ipynb) abre el modelo servido: error frente a la línea base, qué características usa, qué aprendió de cada una, un árbol que resume sus reglas y dónde se equivoca |
 | 4 · Servir | Al levantar de nuevo, el ETL carga las opciones con su precio esperado y la API usa el modelo nuevo |
 
 **Qué falta para un modelo más firme:** más fechas de vuelo, para separar la anticipación de la temporada; recoger las mismas rutas en días distintos, para ver cómo se mueve el precio de un mismo vuelo; y rasgos de temporada y festivos.
