@@ -11,6 +11,7 @@ Uso: python -m vuelos.colombia.recolectar --fecha 2027-01-20 [--rutas MDE-MIA,BO
 
 import argparse
 import json
+import logging
 import os
 import time
 from datetime import UTC, datetime
@@ -23,6 +24,11 @@ from vuelos.config import RAIZ
 
 CARPETA = RAIZ / "datalake" / "raw" / "colombia"
 URL = "https://serpapi.com/search.json"
+
+# La clave va en la dirección de cada búsqueda y httpx escribe esa dirección completa en sus registros de nivel
+# INFO. Por eso sus registros solo salen desde WARNING en cualquier programa que use este módulo.
+for _nombre in ("httpx", "httpcore"):
+    logging.getLogger(_nombre).setLevel(logging.WARNING)
 
 
 def archivo(origen: str, destino: str, fecha: str, consultado: str) -> Path:
@@ -44,7 +50,9 @@ def buscar(origen: str, destino: str, fecha: str, clave: str) -> dict:
         "api_key": clave,
     }
     r = httpx.get(URL, params=parametros, timeout=60)
-    r.raise_for_status()
+    if r.is_error:
+        # El error de httpx lleva la dirección con la clave: se reemplaza por uno que solo dice el código.
+        raise RuntimeError(f"el buscador respondió {r.status_code}")
     datos = r.json()
     if "error" in datos:
         raise RuntimeError(datos["error"])

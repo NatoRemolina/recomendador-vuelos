@@ -237,7 +237,7 @@ El ETL la copia a la tabla `modelos`, y la API la expone en `/metricas`.
 
 ```bash
 make entorno     # .venv con Python 3.12 y requirements-dev.txt
-make probar      # ruff y 57 pruebas con pytest y TestClient
+make probar      # ruff y 60 pruebas con pytest y TestClient
 make entrenar    # reentrena (unos 3 minutos) y regenera models/ y reports/figuras/
 make cuadernos   # ejecuta los cuadernos de principio a fin
 make articulo    # genera reports/articulo.pdf y reports/presentacion.pdf desde sus HTML
