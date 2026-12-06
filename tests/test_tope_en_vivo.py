@@ -11,8 +11,8 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
+from test_colombia import _respuesta
 
-from tests.test_colombia import _respuesta
 from vuelos import db
 from vuelos.api import crear_app
 from vuelos.colombia import cupo, recolectar
