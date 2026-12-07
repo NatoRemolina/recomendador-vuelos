@@ -92,7 +92,7 @@ La interfaz tiene cuatro pestañas y solo habla con la API.
 |---|---|
 | ![Mapa de precios](reports/capturas/05_colombia_mapa.jpg) | ![Ruta en detalle](reports/capturas/06_colombia_ruta.jpg) |
 | **Predicción en dólares y modelos** | **Tablero del método** |
-| ![Predicción](reports/capturas/07_colombia_prediccion.jpg) | ![Tablero](reports/capturas/00_tablero_recomendaciones.jpg) |
+| ![Predicción](reports/capturas/07_colombia_prediccion.jpg) | ![Tablero](reports/capturas/00_tablero_metodo.jpg) |
 
 ## Resultados: Colombia → Estados Unidos
 
