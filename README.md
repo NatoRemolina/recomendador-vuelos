@@ -32,7 +32,8 @@ Facultad de Ciencias Exactas y Naturales, Universidad de Antioquia · 2026
 10. [Estructura del repositorio](#estructura-del-repositorio)
 11. [Límites](#límites)
 12. [Cómo se sigue calibrando](#cómo-se-sigue-calibrando)
-13. [Datos, autoría y referencias](#datos-autoría-y-referencias)
+13. [La aplicación: el método en la plataforma de la empresa](#la-aplicación-el-método-en-la-plataforma-de-la-empresa)
+14. [Datos, autoría y referencias](#datos-autoría-y-referencias)
 
 ## Resumen
 
@@ -304,6 +305,22 @@ El modelo de Colombia mejora con cada búsqueda nueva. El ciclo es este:
 **Temporada y competencia.** La pestaña muestra, por ruta, cuánto se aleja cada mes del mes promedio en pasajeros y qué aerolíneas los llevan. Sale de los datos abiertos de la Aeronáutica Civil (`make colombia-demanda` los actualiza, sin clave). Son pasajeros, no precios: hoy dan contexto para leer el precio y sirven para elegir qué fechas recoger. Entrarán al modelo como rasgo cuando haya fechas de vuelo en más meses; con las de hoy, en tres meses distintos, no se podría calibrar.
 
 **Sin clave del buscador** todo lo demás funciona: la pestaña usa los datos versionados y la búsqueda en vivo queda apagada.
+
+## La aplicación: el método en la plataforma de la empresa
+
+Este trabajo nace de una necesidad real. La empresa que motiva el caso cotiza viajes de trabajo desde Colombia hacia Estados Unidos y necesita saber si el precio de un vuelo es razonable antes de comprarlo. El método de este repositorio se llevó a su plataforma de operación como el **módulo de predicción de precios de sus 16 rutas**. Allí se construyó de nuevo con los datos que recoge la propia plataforma; el código de la plataforma es privado y aquí solo se describe.
+
+| Pieza | Cómo funciona en la plataforma |
+|---|---|
+| Datos | Cada dos días busca las 16 rutas, rotando la anticipación entre 7, 21, 45 y 75 días, y nunca gasta la reserva del cupo de búsquedas pagas que se deja para cotizar |
+| Modelo | Las mismas prácticas de este trabajo, con scikit-learn y numpy: línea base (mediana de la ruta), Ridge, Random Forest y XGBoost; todo el preprocesamiento dentro de un `Pipeline`, sin fuga; validación agrupada (las búsquedas que comparten un vuelo quedan del mismo lado); búsqueda de hiperparámetros anidada; intervalos del 95 % remuestreando grupos completos e importancia por permutación |
+| Regla de uso | Entre los métodos cuya mejora frente a la línea base tiene el límite inferior del intervalo por encima de cero, se usa el de menor error. Si ninguno lo cumple, no se muestra un precio esperado y se dice por qué |
+| Ciclo de vida | Se reentrena cada semana con lo recogido; el modelo se guarda con su huella, que se verifica antes de cargarlo |
+| Pantalla | Una sección de predicción para administración, con la misma tabla del «Tablero del método» de este repositorio: error medio con su intervalo, MAPE, mejora frente a la línea base y cuál se usa |
+
+**Resultado con los datos que tiene hoy la plataforma** (777 opciones de ida y vuelta): Ridge se equivoca 122 USD [IC 95 %: 81 a 163], un 26 % menos que la línea base [13 % a 37 %]. Random Forest y XGBoost también bajan el error, pero sus intervalos todavía cruzan el cero, así que no se usan. El rango del 80 %, medido con límites de otros pliegues, contiene el precio real en el 75 % de los casos.
+
+**Estado:** integrado y probado (unas 1.760 pruebas en SQLite y PostgreSQL y 760 en la interfaz web), en revisión final antes de publicarse. Todavía no está en producción.
 
 ## Datos, autoría y referencias
 
