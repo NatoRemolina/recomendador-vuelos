@@ -2,6 +2,7 @@
 
 import json
 import logging
+import math
 import time
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -12,11 +13,15 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import Engine, case, desc, func, insert, select
 from sqlalchemy.exc import SQLAlchemyError
 
 from vuelos import __version__, datos, db, recomendar
+from vuelos.colombia import almacen as almacen_colombia
 from vuelos.colombia import datos as datos_colombia
 from vuelos.colombia import rutas as rutas_colombia
 from vuelos.config import MODELOS, MONEDA
@@ -142,6 +147,17 @@ def _cargar_modelo(dir_modelos: Path):
     return joblib.load(archivo), json.loads(ficha.read_text())
 
 
+def _apto_json(valor):
+    """Los números no finitos (NaN, infinito) no caben en JSON: en el detalle del error van como texto."""
+    if isinstance(valor, float) and not math.isfinite(valor):
+        return str(valor)
+    if isinstance(valor, dict):
+        return {clave: _apto_json(v) for clave, v in valor.items()}
+    if isinstance(valor, list | tuple):
+        return [_apto_json(v) for v in valor]
+    return valor
+
+
 def crear_app(
     motor: Engine | None = None, dir_modelos: Path | None = None, carpeta_colombia: Path | None = None
 ) -> FastAPI:
@@ -153,7 +169,15 @@ def crear_app(
         except SQLAlchemyError as error:
             registro.error("No se pudo preparar la base: %s", type(error).__name__)
         app.state.modelo, app.state.ficha = _cargar_modelo(dir_modelos or MODELOS)
+        try:
+            completadas = almacen_colombia.completar_esperado(app.state.motor, colombia.modelo)
+            if completadas:
+                registro.info("Precio esperado calculado para %s opciones de Colombia que no lo tenían", completadas)
+        except SQLAlchemyError as error:
+            registro.error("No se pudo completar el precio esperado de Colombia: %s", type(error).__name__)
         yield
+
+    colombia = rutas_colombia.construir(dir_modelos or MODELOS, carpeta_colombia or datos_colombia.CARPETA)
 
     app = FastAPI(
         title="Precio justo de vuelos",
@@ -161,6 +185,11 @@ def crear_app(
         description="Predice el precio esperado de un vuelo, aconseja cuándo comprar y recomienda ofertas.",
         lifespan=vida,
     )
+
+    @app.exception_handler(RequestValidationError)
+    async def entrada_invalida(request: Request, error: RequestValidationError):
+        # Sin esto, una entrada con NaN o infinito se rechaza bien pero el 422 no se puede escribir y sale un 500.
+        return JSONResponse(status_code=422, content={"detail": _apto_json(jsonable_encoder(error.errors()))})
 
     @app.middleware("http")
     async def medir(request: Request, siguiente):
@@ -285,7 +314,7 @@ def crear_app(
         destino: Ciudad | None = None,
         clase: Clase | None = None,
         limite: int = Query(50, ge=1, le=500),
-        desplazamiento: int = Query(0, ge=0),
+        desplazamiento: int = Query(0, ge=0, le=10_000_000),
     ):
         """Catálogo de opciones de vuelo, paginado, con su precio esperado y su descuento."""
         t = db.vuelos
@@ -440,6 +469,6 @@ def crear_app(
             },
         }
 
-    app.include_router(rutas_colombia.construir(dir_modelos or MODELOS, carpeta_colombia or datos_colombia.CARPETA))
+    app.include_router(colombia)
 
     return app

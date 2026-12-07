@@ -5,6 +5,9 @@ agrupada por tramos compartidos e intervalos del 95 % por remuestreo de vuelos. 
 la cifra que se reporta es la de validación cruzada. El modelo se sirve solo si su reducción del error
 frente a la línea base tiene un intervalo por encima de cero; si no, se sirve la línea base y se dice.
 
+Entrena con las tablas versionadas de datalake/raw/colombia-eeuu/ (lo recogido en el equipo entra con
+`make colombia-tablas`).
+
 Uso: python -m vuelos.colombia.entrenar
 """
 
@@ -51,7 +54,10 @@ def grupos_por_tramo(vuelos: pd.Series) -> pd.Series:
 
 
 def main() -> dict:
-    opciones, historial, resumen = datos.cargar()
+    # Solo las tablas versionadas, ordenadas por id: quien clone el repositorio obtiene exactamente las mismas cifras.
+    # Lo recogido en el equipo entra al modelo después de `make colombia-tablas`, que lo pasa a esas tablas.
+    opciones, historial, resumen = datos.leer_tablas()
+    opciones = opciones.sort_values("id").reset_index(drop=True)
     CARPETA.mkdir(parents=True, exist_ok=True)
     if len(opciones) < MINIMO_OPCIONES:
         raise SystemExit(f"Hay {len(opciones)} opciones; hacen falta al menos {MINIMO_OPCIONES}. Corre el recolector.")

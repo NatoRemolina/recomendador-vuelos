@@ -27,3 +27,13 @@ def test_preparar_une_el_precio_esperado(dir_modelos):
     assert len(con_estimacion) > 0
     fila = con_estimacion.iloc[0]
     assert abs(fila["descuento"] - (1 - fila["precio"] / fila["precio_esperado"])) < 1e-3
+
+
+def test_el_etl_no_necesita_las_librerias_del_modelo():
+    """La imagen del ETL no instala scikit-learn ni xgboost: importar el ETL no debe arrastrarlas."""
+    import subprocess
+    import sys
+
+    codigo = "import sys, vuelos.etl; print(sorted(m for m in ('sklearn', 'xgboost') if m in sys.modules))"
+    salida = subprocess.run([sys.executable, "-c", codigo], capture_output=True, text=True, check=True)
+    assert salida.stdout.strip() == "[]"

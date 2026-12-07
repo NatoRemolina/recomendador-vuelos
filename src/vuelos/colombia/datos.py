@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import logging
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -9,6 +10,8 @@ import pandas as pd
 
 from vuelos.colombia import DESTINOS, ORIGENES
 from vuelos.config import RAIZ
+
+registro = logging.getLogger("vuelos.colombia")
 
 CARPETA = RAIZ / "datalake" / "raw" / "colombia"          # respuestas crudas del buscador: solo en el equipo local
 TABLAS = RAIZ / "datalake" / "raw" / "colombia-eeuu"      # tablas derivadas, versionadas
@@ -39,7 +42,7 @@ def franja(hora: int) -> str:
 
 def opciones_de(respuesta: dict, origen: str, destino: str, fecha_vuelo: str, consultado: str) -> list[dict]:
     """Una fila por opción de la respuesta. Las que no traen precio o tramos se descartan."""
-    filas = []
+    filas, vistos = [], set()
     vuelo_dia = date.fromisoformat(fecha_vuelo)
     for opcion in respuesta.get("best_flights", []) + respuesta.get("other_flights", []):
         tramos = opcion.get("flights") or []
@@ -49,9 +52,13 @@ def opciones_de(respuesta: dict, origen: str, destino: str, fecha_vuelo: str, co
         llega = datetime.strptime(tramos[-1]["arrival_airport"]["time"], "%Y-%m-%d %H:%M")
         aerolineas = list(dict.fromkeys(t.get("airline", "?") for t in tramos))
         vuelo = " · ".join(t.get("flight_number", "?") for t in tramos)
+        identificador = hashlib.sha1(f"{consultado}|{fecha_vuelo}|{vuelo}|{opcion['price']}".encode()).hexdigest()[:16]
+        if identificador in vistos:  # la misma opción repetida dentro de una respuesta cuenta una vez
+            continue
+        vistos.add(identificador)
         filas.append(
             {
-                "id": hashlib.sha1(f"{consultado}|{fecha_vuelo}|{vuelo}|{opcion['price']}".encode()).hexdigest()[:16],
+                "id": identificador,
                 "consultado": consultado,
                 "fecha_vuelo": fecha_vuelo,
                 "origen": origen,
@@ -94,17 +101,17 @@ def leer(carpeta: Path = CARPETA) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFr
     """Devuelve (opciones, historial, resumen por ruta) de todas las respuestas guardadas."""
     opciones, historial, resumen = [], [], []
     for archivo in sorted(carpeta.glob("*.json")):
-        respuesta = json.loads(archivo.read_text())
-        meta = respuesta.get("_recolector", {})
-        origen, destino = meta.get("origen"), meta.get("destino")
-        if origen not in ORIGENES or destino not in DESTINOS:
-            continue
-        opciones += opciones_de(respuesta, origen, destino, meta["fecha"], meta["consultado"])
-        historial += historial_de(respuesta, origen, destino, meta["fecha"])
-        insights = respuesta.get("price_insights", {})
-        rango = insights.get("typical_price_range") or [None, None]
-        resumen.append(
-            {
+        try:
+            respuesta = json.loads(archivo.read_text())
+            meta = respuesta.get("_recolector", {})
+            origen, destino = meta.get("origen"), meta.get("destino")
+            if origen not in ORIGENES or destino not in DESTINOS:
+                continue
+            nuevas_opciones = opciones_de(respuesta, origen, destino, meta["fecha"], meta["consultado"])
+            nuevo_historial = historial_de(respuesta, origen, destino, meta["fecha"])
+            insights = respuesta.get("price_insights") or {}
+            rango = insights.get("typical_price_range") or [None, None]
+            fila_resumen = {
                 "origen": origen,
                 "destino": destino,
                 "fecha_vuelo": meta["fecha"],
@@ -114,7 +121,13 @@ def leer(carpeta: Path = CARPETA) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFr
                 "tipico_min": rango[0],
                 "tipico_max": rango[1],
             }
-        )
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as error:
+            # Un archivo a medio escribir o ajeno no debe impedir que arranque el sistema.
+            registro.warning("Se omite %s: no se pudo leer (%s)", archivo.name, type(error).__name__)
+            continue
+        opciones += nuevas_opciones
+        historial += nuevo_historial
+        resumen.append(fila_resumen)
     df = pd.DataFrame(opciones, columns=COLUMNAS).drop_duplicates(subset=["id"]).reset_index(drop=True)
     hist = pd.DataFrame(historial).drop_duplicates(subset=["origen", "destino", "fecha_vuelo", "dia"])
     return df, hist.reset_index(drop=True), pd.DataFrame(resumen)

@@ -35,6 +35,13 @@ def archivo(origen: str, destino: str, fecha: str, consultado: str) -> Path:
     return CARPETA / f"{origen}_{destino}_{fecha}_{consultado}.json"
 
 
+def escribir(destino: Path, datos: dict) -> None:
+    """Escribe el JSON en un temporal y lo renombra: nunca queda un archivo a medio escribir."""
+    temporal = destino.with_suffix(".tmp")
+    temporal.write_text(json.dumps(datos, ensure_ascii=False))
+    os.replace(temporal, destino)
+
+
 def buscar(origen: str, destino: str, fecha: str, clave: str) -> dict:
     parametros = {
         "engine": "google_flights",
@@ -82,7 +89,7 @@ def main(fecha: str, rutas: list[tuple[str, str]], tope: int) -> None:
             print(f"{origen}→{destino}: falló ({type(error).__name__}: {str(error)[:80]})")
             continue
         datos["_recolector"] = {"origen": origen, "destino": destino, "fecha": fecha, "consultado": hoy}
-        destino_archivo.write_text(json.dumps(datos, ensure_ascii=False))
+        escribir(destino_archivo, datos)
         opciones = len(datos.get("best_flights", [])) + len(datos.get("other_flights", []))
         historial = len(datos.get("price_insights", {}).get("price_history", []))
         print(f"{origen}→{destino}: {opciones} opciones, {historial} días de historial")

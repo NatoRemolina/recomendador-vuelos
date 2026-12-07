@@ -207,25 +207,28 @@ def construir(dir_modelos: Path, carpeta: Path) -> APIRouter:
         fecha = busqueda.fecha.isoformat()
         try:
             respuesta = recolectar.buscar(busqueda.origen, busqueda.destino, fecha, clave)
-        except (httpx.HTTPError, RuntimeError) as error:
-            raise HTTPException(502, f"El buscador no respondió ({type(error).__name__})") from None
+            ops = pd.DataFrame(datos.opciones_de(respuesta, busqueda.origen, busqueda.destino, fecha, hoy))
+            historial_df = pd.DataFrame(datos.historial_de(respuesta, busqueda.origen, busqueda.destino, fecha))
+            insights = respuesta.get("price_insights") or {}
+            rango = (list(insights.get("typical_price_range") or []) + [None, None])[:2]
+        except (httpx.HTTPError, RuntimeError, ValueError, KeyError, TypeError, AttributeError) as error:
+            # Respuesta caída o con una forma que no se entiende: el cupo ya se descontó, porque se pagó.
+            raise HTTPException(502, f"El buscador no respondió bien ({type(error).__name__})") from None
         respuesta["_recolector"] = {"origen": busqueda.origen, "destino": busqueda.destino, "fecha": fecha,
                                     "consultado": hoy}
         try:
             carpeta.mkdir(parents=True, exist_ok=True)
-            (carpeta / f"{busqueda.origen}_{busqueda.destino}_{fecha}_{hoy}.json").write_text(json.dumps(respuesta))
+            # Con la hora en el nombre, una segunda búsqueda del mismo día no pisa la primera.
+            nombre = f"{busqueda.origen}_{busqueda.destino}_{fecha}_{hoy}_{datetime.now(UTC):%H%M%S%f}.json"
+            recolectar.escribir(carpeta / nombre, respuesta)
         except OSError:
             registro.warning("No se pudo guardar la respuesta en %s", carpeta)
-        ops = pd.DataFrame(datos.opciones_de(respuesta, busqueda.origen, busqueda.destino, fecha, hoy))
         if ops.empty:
             raise HTTPException(404, "El buscador no devolvió opciones para esa ruta y fecha")
         esperado = None
         if modelo is not None:
             esperado = pd.DataFrame({"id": ops["id"], "precio_esperado": np.exp(modelo.predict(ops[RASGOS])).round(1)})
         ops = almacen.con_esperado(ops, esperado)
-        historial_df = pd.DataFrame(datos.historial_de(respuesta, busqueda.origen, busqueda.destino, fecha))
-        insights = respuesta.get("price_insights", {})
-        rango = insights.get("typical_price_range") or [None, None]
         resumen_df = pd.DataFrame([{"origen": busqueda.origen, "destino": busqueda.destino, "fecha_vuelo": fecha,
                                     "consultado": hoy, "precio_mas_bajo": insights.get("lowest_price"),
                                     "nivel": insights.get("price_level"), "tipico_min": rango[0],
@@ -244,4 +247,5 @@ def construir(dir_modelos: Path, carpeta: Path) -> APIRouter:
                 "tipico": rango, "historial": historial_df.to_dict("records"), "prediccion_id": int(pid),
                 "busquedas_restantes_hoy": TOPE_DIA - usadas}
 
+    r.modelo = modelo  # la API lo usa al arrancar para estimar las opciones que no traen precio esperado
     return r

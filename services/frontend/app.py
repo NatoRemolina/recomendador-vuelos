@@ -134,7 +134,9 @@ with ofertas_tab:
             if r:
                 if r["aviso"]:
                     st.info(r["aviso"])
-                st.write(f"**{r['total_opciones']}** opciones en el catálogo; estas son las 10 más baratas "
+                mostradas = len(r["opciones"])
+                cuales = "esta es la más barata" if mostradas == 1 else f"estas son las {mostradas} más baratas"
+                st.write(f"**{r['total_opciones']}** opciones en el catálogo; {cuales} "
                          "frente a lo que el modelo espera para un vuelo con sus características.")
                 tabla = pd.DataFrame(r["opciones"])
                 if not tabla.empty:
@@ -169,8 +171,13 @@ MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto
 MESES_CORTOS = [m[:3] for m in MESES]
 
 
+def vacio(valor) -> bool:
+    """La API manda null; pandas lo vuelve NaN. Las dos cosas son «sin dato»."""
+    return valor is None or bool(pd.isna(valor))
+
+
 def dolares(valor) -> str:
-    return "—" if valor is None else f"US$ {valor:,.0f}".replace(",", ".")
+    return "—" if vacio(valor) else f"US$ {valor:,.0f}".replace(",", ".")
 
 
 with colombia_tab:
@@ -197,10 +204,16 @@ with colombia_tab:
             y=alt.Y("origen_nombre:N", title=None, sort=list(ORIGENES_CO.values())),
         )
         celdas = base.mark_rect().encode(
-            color=alt.Color("precio_mas_bajo:Q", title="US$", scale=alt.Scale(scheme="blues")),
-            tooltip=["ruta", "precio_mas_bajo", "tipico_min", "tipico_max", "nivel", "opciones", "consultado"],
+            color=alt.Color("precio_mas_bajo:Q", title="US$", scale=alt.Scale(scheme="blues"),
+                            legend=alt.Legend(format="$,.0f")),
+            tooltip=[alt.Tooltip("ruta:N", title="Ruta"),
+                     alt.Tooltip("precio_mas_bajo:Q", title="Más bajo (US$)", format=",.0f"),
+                     alt.Tooltip("tipico_min:Q", title="Típico desde (US$)", format=",.0f"),
+                     alt.Tooltip("tipico_max:Q", title="Típico hasta (US$)", format=",.0f"),
+                     alt.Tooltip("opciones:Q", title="Opciones"),
+                     alt.Tooltip("consultado:N", title="Consultado")],
         )
-        texto = base.mark_text(fontSize=13).encode(
+        texto = base.transform_filter("isValid(datum.precio_mas_bajo)").mark_text(fontSize=13).encode(
             text=alt.Text("precio_mas_bajo:Q", format="$,.0f"),
             color=alt.condition("datum.precio_mas_bajo > 450", alt.value("white"), alt.value("#1d1d1f")),
         )
@@ -211,14 +224,21 @@ with colombia_tab:
         origen_co = c1.selectbox("Origen", list(ORIGENES_CO), format_func=ORIGENES_CO.get, key="co_origen")
         destino_co = c2.selectbox("Destino", list(DESTINOS_US), format_func=DESTINOS_US.get, key="co_destino")
         fila = mapa[(mapa["origen"] == origen_co) & (mapa["destino"] == destino_co)].iloc[0]
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Más bajo hoy", dolares(fila["precio_mas_bajo"]))
-        m2.metric("Rango típico (US$)", f"{fila['tipico_min']:.0f}–{fila['tipico_max']:.0f}"
-                  if fila["tipico_min"] is not None else "—")
-        m3.metric("Nivel de precio", NIVELES.get(fila["nivel"], "—"))
-        m4.metric("Consultado", fila["consultado"] or "—")
-        st.caption(f"Vuelo del {pd.Timestamp(rutas_co['fecha_vuelo']).strftime('%d/%m/%Y')}, solo ida, "
-                   "clase económica.")
+        fecha_txt = pd.Timestamp(rutas_co["fecha_vuelo"]).strftime("%d/%m/%Y")
+        con_datos = bool(fila["opciones"])
+        con_rango = not vacio(fila["tipico_min"]) and not vacio(fila["tipico_max"])
+        if con_datos:
+            m1, m2, m3, m4 = st.columns(4)
+            m1.metric("Más bajo en la consulta", dolares(fila["precio_mas_bajo"]))
+            m2.metric("Rango típico (US$)", f"{fila['tipico_min']:.0f}–{fila['tipico_max']:.0f}" if con_rango else "—")
+            m3.metric("Nivel de precio", NIVELES.get(fila["nivel"], "—"))
+            m4.metric("Consultado", "—" if vacio(fila["consultado"]) else fila["consultado"])
+            st.caption(f"Vuelo del {fecha_txt}, solo ida, clase económica.")
+        else:
+            con_precio = mapa[mapa["opciones"] > 0]["ruta"].tolist()
+            st.info(f"No hay datos de {fila['ruta']} para el vuelo del {fecha_txt}. "
+                    + (f"Esa fecha solo tiene {', '.join(con_precio)}; elige otra fecha para ver esta ruta."
+                       if con_precio else "Elige otra fecha."))
 
         dem = pedir("GET", "/colombia/demanda", params={"origen": origen_co, "destino": destino_co,
                                                         "fecha_vuelo": rutas_co["fecha_vuelo"]})
@@ -274,8 +294,8 @@ with colombia_tab:
                 "no precios: ayudan a leer el precio, y el modelo todavía no los usa. "
                 f"Fuente: [{dem['fuente']['nombre']}]({dem['fuente']['url']}), {dem['fuente']['licencia']}.")
 
-        hist = pedir("GET", "/colombia/historial", params={"origen": origen_co, "destino": destino_co,
-                                                           "fecha_vuelo": rutas_co["fecha_vuelo"]})
+        params_ruta = {"origen": origen_co, "destino": destino_co, "fecha_vuelo": rutas_co["fecha_vuelo"]}
+        hist = pedir("GET", "/colombia/historial", params=params_ruta) if con_datos else None
         if hist and hist["puntos"]:
             puntos = pd.DataFrame(hist["puntos"])
             linea = alt.Chart(puntos).mark_line(color=AZUL, strokeWidth=2).encode(
@@ -283,20 +303,25 @@ with colombia_tab:
                 y=alt.Y("precio_minimo:Q", title="Precio más bajo (US$)", scale=alt.Scale(zero=False)),
                 tooltip=["dia", "dias_anticipacion", "precio_minimo"],
             )
-            banda = alt.Chart(pd.DataFrame({"a": [fila["tipico_min"]], "b": [fila["tipico_max"]]})).mark_rect(
-                color=GRIS, opacity=0.15).encode(y="a:Q", y2="b:Q")
-            st.altair_chart((banda + linea).properties(height=260, title="Cómo se movió el precio de esta ruta"),
+            grafico = linea
+            if con_rango:
+                banda = alt.Chart(pd.DataFrame({"a": [fila["tipico_min"]], "b": [fila["tipico_max"]]})).mark_rect(
+                    color=GRIS, opacity=0.15).encode(y="a:Q", y2="b:Q")
+                grafico = banda + linea
+            st.altair_chart(grafico.properties(height=260, title="Cómo se movió el precio de esta ruta"),
                             use_container_width=True)
-            st.caption("Historial del buscador: el precio más bajo de la ruta para esa fecha de vuelo, día a día. "
-                       "La franja gris es el rango típico.")
+            st.caption("Historial del buscador: el precio más bajo de la ruta para esa fecha de vuelo, día a día."
+                       + (" La franja gris es el rango típico." if con_rango else ""))
 
-        ops = pedir("GET", "/colombia/opciones", params={"origen": origen_co, "destino": destino_co,
-                                                         "fecha_vuelo": rutas_co["fecha_vuelo"], "top": 20})
+        ops = pedir("GET", "/colombia/opciones", params={**params_ruta, "top": 20}) if con_datos else None
         if ops and ops["opciones"]:
             tabla_co = pd.DataFrame(ops["opciones"])
             tabla_co["descuento"] = (tabla_co["descuento"] * 100).round(1)
-            st.markdown(f"**{ops['total']} opciones** de la última consulta, ordenadas por cuánto más baratas son "
-                        "de lo esperado para vuelos parecidos.")
+            if tabla_co["precio_esperado"].notna().any():
+                orden_co = "ordenadas por cuánto más baratas son de lo esperado para vuelos parecidos."
+            else:
+                orden_co = "ordenadas por precio: el modelo todavía no las ha estimado."
+            st.markdown(f"**{ops['total']} opciones** de la última consulta, {orden_co}")
             st.dataframe(tabla_co[["posicion", "aerolinea", "vuelo", "conexiones", "salida", "llegada", "escalas",
                                    "duracion_h", "precio", "precio_esperado", "descuento", "etiqueta"]].rename(columns={
                 "posicion": "#", "aerolinea": "Aerolínea", "vuelo": "Vuelos", "conexiones": "Conexión",
@@ -321,7 +346,9 @@ with colombia_tab:
             pc_llegada = p6.selectbox("Llega en la", FRANJAS, index=2, key="pc_llegada")
             pc_duracion = p7.number_input("Duración total (horas)", min_value=1.0, max_value=60.0, value=4.0,
                                           step=0.25, key="pc_duracion")
-            pc_dias = p8.slider("Días de anticipación", 1, 120, 30, key="pc_dias")
+            pc_dias = p8.slider("Días de anticipación", 7, 75, 30, key="pc_dias",
+                                help="Los datos van de 7 a 75 días antes del vuelo: fuera de ese rango el modelo "
+                                     "no tiene evidencia.")
             estimar_co = st.form_submit_button("Estimar precio en dólares", type="primary")
         if estimar_co:
             pred = pedir("POST", "/colombia/predict", json={

@@ -81,14 +81,6 @@ def test_guardar_es_idempotente(tmp_path):
         assert conn.execute(select(func.count()).select_from(db.historial_colombia)).scalar_one() == 2
 
 
-@pytest.fixture
-def cliente_colombia(tmp_path, dir_modelos, monkeypatch):
-    monkeypatch.delenv("SERPAPI_KEY", raising=False)
-    motor = create_engine(f"sqlite:///{tmp_path / 'col.db'}")
-    with TestClient(crear_app(motor, dir_modelos, tmp_path / "colombia")) as c:
-        yield c, motor, tmp_path / "colombia"
-
-
 def test_sin_datos_las_rutas_salen_vacias(cliente_colombia):
     c, _, _ = cliente_colombia
     cuerpo = c.get("/colombia/rutas").json()
@@ -172,3 +164,60 @@ def test_predict_de_colombia(tmp_path):
         assert c.post("/colombia/predict", json={**vuelo, "escalas": 5}).status_code == 422
     with TestClient(crear_app(motor, tmp_path, tmp_path / "colombia")) as c:
         assert c.post("/colombia/predict", json=vuelo).status_code == 503
+
+
+def test_el_entrenamiento_usa_solo_las_tablas_versionadas_y_no_depende_del_orden(tmp_path, monkeypatch):
+    crudas = tmp_path / "crudas"
+    crudas.mkdir()
+    extra = _respuesta() | {"_recolector": {"origen": "MDE", "destino": "MIA", "fecha": "2027-01-20",
+                                            "consultado": "2026-12-01"}}
+    (crudas / "MDE_MIA_2027-01-20_2026-12-01.json").write_text(json.dumps(extra))
+    monkeypatch.setattr(datos, "CARPETA", crudas)
+    monkeypatch.setattr(entrenar, "CANDIDATOS", {"linea_base": {}, "lineal": {"alpha": 3.0},
+                                                 "bosque": {"n_estimators": 20, "min_samples_leaf": 2}})
+    tablas = datos.leer_tablas()
+    resultados = []
+    for semilla in (None, 1):
+        carpeta = tmp_path / f"modelo_{semilla}"
+        monkeypatch.setattr(entrenar, "CARPETA", carpeta)
+        if semilla is not None:
+            barajadas = (tablas[0].sample(frac=1, random_state=semilla), *tablas[1:])
+            monkeypatch.setattr(datos, "leer_tablas", lambda *a, b=barajadas, **k: b)
+        ficha = entrenar.main()
+        assert ficha["datos"]["opciones"] == len(tablas[0])
+        resultados.append((ficha["metodos"], pd.read_parquet(carpeta / "precio_esperado.parquet")))
+    def redondear(x):
+        if isinstance(x, dict):
+            return {k: redondear(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [redondear(v) for v in x]
+        return round(x, 8) if isinstance(x, float) else x
+
+    assert redondear(resultados[0][0]) == redondear(resultados[1][0])
+    pd.testing.assert_frame_equal(resultados[0][1], resultados[1][1], check_exact=False, rtol=1e-9)
+
+
+def test_recargar_sin_estimacion_no_borra_el_precio_esperado_ni_la_fuente(tmp_path):
+    motor = create_engine(f"sqlite:///{tmp_path / 'r.db'}")
+    ops = pd.DataFrame(datos.opciones_de(_respuesta(), "MDE", "MIA", "2027-01-20", "2026-12-05"))
+    hist = pd.DataFrame(datos.historial_de(_respuesta(), "MDE", "MIA", "2027-01-20"))
+    esperado = pd.DataFrame({"id": ops["id"], "precio_esperado": [400.0, 400.0, 400.0]})
+    almacen.guardar(motor, almacen.con_esperado(ops, esperado), hist, pd.DataFrame(), "en_vivo")
+    almacen.guardar(motor, almacen.con_esperado(ops, None), hist, pd.DataFrame(), "catalogo", actualizar=True)
+    with motor.connect() as conn:
+        filas = conn.execute(select(db.vuelos_colombia.c.fuente, db.vuelos_colombia.c.precio_esperado)).all()
+    assert filas and all(f == ("en_vivo", 400.0) for f in filas)
+
+
+def test_la_api_estima_al_arrancar_las_opciones_sin_precio_esperado(tmp_path):
+    from vuelos.config import MODELOS
+    motor = create_engine(f"sqlite:///{tmp_path / 'e.db'}")
+    ops = pd.DataFrame(datos.opciones_de(_respuesta(), "MDE", "MIA", "2027-01-20", "2026-12-05"))
+    res = pd.DataFrame([{"origen": "MDE", "destino": "MIA", "fecha_vuelo": "2027-01-20", "consultado": "2026-12-05",
+                         "precio_mas_bajo": 300, "nivel": "typical", "tipico_min": 250, "tipico_max": 600}])
+    almacen.guardar(motor, almacen.con_esperado(ops, None), pd.DataFrame(), res, "recolector")
+    with TestClient(crear_app(motor, MODELOS, tmp_path / "colombia")) as c:
+        cuerpo = c.get("/colombia/opciones", params={"origen": "MDE", "destino": "MIA",
+                                                     "fecha_vuelo": "2027-01-20"}).json()
+    assert cuerpo["total"] == 3
+    assert all(o["precio_esperado"] and o["etiqueta"] != "sin estimación" for o in cuerpo["opciones"])

@@ -66,3 +66,11 @@ def vuelo_valido():
         "duracion_h": 2.25,
         "dias_anticipacion": 10,
     }
+
+
+@pytest.fixture
+def cliente_colombia(tmp_path, dir_modelos, monkeypatch):
+    monkeypatch.delenv("SERPAPI_KEY", raising=False)
+    motor = create_engine(f"sqlite:///{tmp_path / 'col.db'}")
+    with TestClient(crear_app(motor, dir_modelos, tmp_path / "colombia")) as c:
+        yield c, motor, tmp_path / "colombia"

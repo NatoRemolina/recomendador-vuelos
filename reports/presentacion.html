@@ -160,7 +160,7 @@ b.m { color: var(--marca-osc); }
     <div class="cifra"><div class="grande">16<small> rutas</small></div><div class="lbl">de Colombia a Estados Unidos, con 633 opciones reales en dólares</div></div>
     <div class="cifra"><div class="grande">−25<small> %</small></div><div class="lbl">de error frente a la línea base en esas rutas</div></div>
     <div class="cifra"><div class="grande">−29<small> %</small></div><div class="lbl">en la validación del método con 300 mil vuelos abiertos</div></div>
-    <div class="cifra"><div class="grande">64<small> + CI</small></div><div class="lbl">pruebas automáticas e integración continua</div></div>
+    <div class="cifra"><div class="grande">83<small> + CI</small></div><div class="lbl">pruebas automáticas e integración continua</div></div>
   </div>
   <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 2</div>
 </section>
@@ -198,10 +198,10 @@ b.m { color: var(--marca-osc); }
       <table class="tabla">
         <thead><tr><th>Método</th><th class="num-c">MAE [IC 95 %]</th><th class="num-c">MAPE</th><th class="num-c">Reducción vs. base</th></tr></thead>
         <tbody>
-          <tr><td>Línea base</td><td class="num-c">156 USD [141; 175]</td><td class="num-c">31,5 %</td><td class="num-c">—</td></tr>
-          <tr><td>Ridge</td><td class="num-c">120 USD [105; 142]</td><td class="num-c">22,9 %</td><td class="num-c">23 % [11; 30]</td></tr>
-          <tr class="servido"><td>Random Forest</td><td class="num-c">118 USD [100; 146]</td><td class="num-c">22,7 %</td><td class="num-c">25 % [12; 33]</td></tr>
-          <tr><td>XGBoost</td><td class="num-c">130 USD [107; 161]</td><td class="num-c">25,5 %</td><td class="num-c">17 % [1; 30]</td></tr>
+          <tr><td>Línea base</td><td class="num-c">156 USD [141; 174]</td><td class="num-c">31,4 %</td><td class="num-c">—</td></tr>
+          <tr><td>Ridge</td><td class="num-c">120 USD [106; 142]</td><td class="num-c">22,9 %</td><td class="num-c">23 % [11; 30]</td></tr>
+          <tr class="servido"><td>Random Forest</td><td class="num-c">117 USD [100; 146]</td><td class="num-c">22,5 %</td><td class="num-c">25 % [12; 34]</td></tr>
+          <tr><td>XGBoost</td><td class="num-c">130 USD [106; 162]</td><td class="num-c">25,4 %</td><td class="num-c">17 % [1; 31]</td></tr>
         </tbody>
       </table>
       <p class="pie-foto">Validación cruzada de 5 pliegues. Los itinerarios que comparten algún tramo quedan en el mismo pliegue.</p>
@@ -288,7 +288,7 @@ b.m { color: var(--marca-osc); }
       </table>
       <p class="pie-foto">Error en rupias (INR). Validación: media ± desviación de 5 pliegues. Prueba: 313 vuelos que ningún modelo vio.</p>
       <div class="punto" style="margin-top: 14px;"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>Ridge pierde contra la línea base:</b> un modelo aditivo no captura que el efecto de la anticipación depende de la clase; la línea base sí, porque agrupa por clase.</p></div>
-      <div class="punto"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>Rango probable:</b> el intervalo del 80 % va de −23 % a +29 % del precio esperado y cubre el 80 % de las opciones, como debe.</p></div>
+      <div class="punto"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg><p><b>Rango probable:</b> el intervalo del 80 % va de −23 % a +29 % del precio esperado y en los vuelos de prueba contiene el precio real en el 82 % de los casos.</p></div>
     </div>
     <div style="flex: 1;"><div class="fig"><img src="figuras/02_comparacion_metodos.png" alt="Comparación de métodos"></div>
     <p class="pie-foto">Error en la prueba con su intervalo del 95 %. Gris: línea base; azul: modelos.</p></div>
@@ -349,7 +349,7 @@ b.m { color: var(--marca-osc); }
   <div class="tres" style="margin-top: 22px;">
     <div class="bloque"><h3 style="font-size: 19px;">Robusta</h3><p style="font-size: 15.5px;">Valida la entrada con Pydantic (422 si el origen es igual al destino) y responde 503 si no hay modelo.</p></div>
     <div class="bloque"><h3 style="font-size: 19px;">Trazable</h3><p style="font-size: 15.5px;">Cada predicción queda en la base con su versión de modelo y su tiempo; la mediana es de 14 ms.</p></div>
-    <div class="bloque"><h3 style="font-size: 19px;">Probada</h3><p style="font-size: 15.5px;">64 pruebas con pytest y TestClient, y GitHub Actions levanta el sistema completo en cada cambio.</p></div>
+    <div class="bloque"><h3 style="font-size: 19px;">Probada</h3><p style="font-size: 15.5px;">83 pruebas con pytest y TestClient, y GitHub Actions levanta el sistema completo en cada cambio.</p></div>
   </div>
   <div class="pie"><span class="marca-pie">PRECIO JUSTO DE VUELOS</span> · Trabajo final · página 11</div>
 </section>
@@ -380,7 +380,7 @@ b.m { color: var(--marca-osc); }
     <tbody>
       <tr><td>Docker y Compose</td><td>Un Dockerfile por servicio; <code>docker-compose.yml</code> con base, API y frontend; <code>.env.example</code> sin secretos</td><td><code>healthcheck</code> y <code>depends_on</code>, imágenes <em>slim</em> con usuario sin privilegios y Makefile</td></tr>
       <tr><td>Base de datos</td><td>PostgreSQL en contenedor; ETL de <code>datalake/</code> a tablas; la API lee de la base</td><td>Esquema con índices y una tabla que registra cada predicción</td></tr>
-      <tr><td>API FastAPI</td><td><code>/health</code>, <code>/predict</code> con Pydantic, <code>/datos</code> y <code>/docs</code>; el modelo se carga al iniciar</td><td>64 pruebas con TestClient, manejo de errores y registro, y la versión del modelo en cada respuesta</td></tr>
+      <tr><td>API FastAPI</td><td><code>/health</code>, <code>/predict</code> con Pydantic, <code>/datos</code> y <code>/docs</code>; el modelo se carga al iniciar</td><td>83 pruebas con TestClient, manejo de errores y registro, y la versión del modelo en cada respuesta</td></tr>
       <tr><td>Modelo y MLOps</td><td>Línea base y tres modelos (Ridge, Random Forest y XGBoost), validación cruzada, modelo guardado y versionado</td><td>Optuna, MLflow, SHAP, validación agrupada e intervalos por remuestreo</td></tr>
       <tr><td>Frontend</td><td>Formularios que llaman a la API, muestran la predicción y gráficas</td><td>Mapa de precios por ruta, tablero de recomendaciones e historial de predicciones desde la base</td></tr>
       <tr><td>Buenas prácticas</td><td>README con arquitectura, capturas y endpoints; commits frecuentes; sin secretos ni datos personales</td><td>Integración continua con GitHub Actions que prueba el sistema completo</td></tr>

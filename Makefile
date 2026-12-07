@@ -35,7 +35,7 @@ colombia-recolectar:  ## Busca en vivo las 16 rutas Colombia → EE. UU. para FE
 colombia-tablas:  ## Regenera las tablas versionadas de datalake/raw/colombia-eeuu/ con lo que haya recogido el buscador
 	$(PY) -m vuelos.colombia.datos
 
-colombia-entrenar:  ## Recalibra el modelo de Colombia con todo lo recogido (recolector y búsquedas en vivo)
+colombia-entrenar:  ## Recalibra el modelo de Colombia con las tablas versionadas (antes, make colombia-tablas)
 	$(PY) -m vuelos.colombia.entrenar
 
 colombia-demanda:  ## Actualiza los pasajeros por ruta y aerolínea desde datos.gov.co (Aeronáutica Civil, sin clave)

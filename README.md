@@ -50,8 +50,8 @@ El trabajo tiene dos partes, con el mismo método y el mismo código:
 |---|---|---|
 | **Datos** | 633 opciones reales en dólares: 16 rutas desde Medellín, Bogotá, Cali y Cartagena hacia Miami, Fort Lauderdale, Orlando y Nueva York | 300 153 opciones de vuelos nacionales de India, en rupias (conjunto abierto, CC0) |
 | **Modelo servido** | Random Forest | XGBoost ajustado con Optuna |
-| **Error** | 118 USD de MAE en validación cruzada | 3 057 INR de MAE en vuelos nunca vistos |
-| **Mejora frente a la línea base** | 25 % (IC 95 %: 12 % a 33 %) | 29 % (IC 95 %: 23 % a 35 %) |
+| **Error** | 117 USD de MAE en validación cruzada | 3 057 INR de MAE en vuelos nunca vistos |
+| **Mejora frente a la línea base** | 25 % (IC 95 %: 12 % a 34 %) | 29 % (IC 95 %: 23 % a 35 %) |
 
 Los datos de Colombia son pocos todavía, y por eso el método se probó antes con un conjunto abierto mucho más grande: las dos hipótesis del [artículo](reports/articulo.pdf) se contrastan con ese conjunto, y Colombia es su aplicación. El sistema queda listo para seguir recogiendo precios de las rutas de la empresa y recalibrar.
 
@@ -100,17 +100,19 @@ La interfaz tiene cuatro pestañas y solo habla con la API.
 
 | Método | MAE en validación cruzada [IC 95 %] | MAPE | Reducción frente a la base [IC 95 %] |
 |---|---|---|---|
-| Línea base (mediana por ruta, clase y escalas) | 156 USD [141; 175] | 31,5 % | — |
-| Ridge | 120 USD [105; 142] | 22,9 % | 23 % [11; 30] |
-| **Random Forest (servido)** | **118 USD [100; 146]** | **22,7 %** | **25 % [12; 33]** |
-| XGBoost | 130 USD [107; 161] | 25,5 % | 17 % [1; 30] |
+| Línea base (mediana por ruta, clase y escalas) | 156 USD [141; 174] | 31,4 % | — |
+| Ridge | 120 USD [106; 142] | 22,9 % | 23 % [11; 30] |
+| **Random Forest (servido)** | **117 USD [100; 146]** | **22,5 %** | **25 % [12; 34]** |
+| XGBoost | 130 USD [106; 162] | 25,4 % | 17 % [1; 31] |
 
-**Cómo se validó.** Validación cruzada de 5 pliegues. Los itinerarios que comparten algún tramo de vuelo (por ejemplo, el mismo AV 36 en dos opciones) quedan siempre en el mismo pliegue, para que el modelo no «recuerde» un tramo que ya vio. Con tan pocos datos no hay un conjunto de prueba aparte: la cifra es la de validación cruzada.
+**Cómo se validó.** Validación cruzada de 5 pliegues. Los itinerarios que comparten algún tramo de vuelo (por ejemplo, el mismo AV 36 en dos opciones) quedan siempre en el mismo pliegue, para que el modelo no «recuerde» un tramo que ya vio. Con tan pocos datos no hay un conjunto de prueba aparte: la cifra es la de validación cruzada. El modelo se entrena solo con las tablas versionadas, ordenadas por opción, así que `make colombia-entrenar` da las mismas cifras en cualquier copia del repositorio.
 
 **Lo que hay que leer con cuidado.**
 
 - **Pocas fechas:** con cinco fechas de vuelo, la anticipación y la temporada están mezcladas. El 26 de diciembre cuesta más por ser temporada alta, no solo por faltar 21 días.
-- **Error todavía alto:** 118 dólares en promedio, un 23 % del precio de cada tiquete. Sirve para separar una oferta clara de un precio caro, no para afinar al dólar.
+- **Error todavía alto:** 117 dólares en promedio, un 23 % del precio de cada tiquete. Sirve para separar una oferta clara de un precio caro, no para afinar al dólar.
+- **Random Forest y Ridge empatan:** los dos superan a la línea base, pero la diferencia entre ellos (3 %, IC 95 %: −5 % a 9 %) no se distingue de cero. Se sirve Random Forest porque tuvo el menor error en validación cruzada, no porque sea claramente mejor.
+- **Rango del 80 %:** el rango probable sale de los residuos fuera de pliegue. Calculado solo con los otros pliegues, contiene el precio real en el 80 % de las opciones de Colombia; en India, en el 82 % de los vuelos de prueba.
 - **Regla de uso:** el modelo se sirve porque su mejora frente a la línea base tiene un intervalo por encima de cero. Si al recalibrar deja de cumplirlo, la API vuelve a servir la línea base y lo dice.
 
 ## Resultados del método a gran escala (India)
@@ -237,7 +239,7 @@ El ETL la copia a la tabla `modelos`, y la API la expone en `/metricas`.
 
 ```bash
 make entorno     # .venv con Python 3.12 y requirements-dev.txt
-make probar      # ruff y 64 pruebas con pytest y TestClient
+make probar      # ruff y 83 pruebas con pytest y TestClient
 make entrenar    # reentrena (unos 3 minutos) y regenera models/ y reports/figuras/
 make cuadernos   # ejecuta los cuadernos de principio a fin
 make articulo    # genera reports/articulo.pdf y reports/presentacion.pdf desde sus HTML
