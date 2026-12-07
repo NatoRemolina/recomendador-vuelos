@@ -67,3 +67,22 @@ def test_una_ruta_con_datos_muestra_sus_cifras(api_colombia, monkeypatch):
     metricas = {m.label: m.value for m in at.metric}
     assert metricas["Más bajo en la consulta"].startswith("US$ ")
     assert not re.search(r"\bnan\b", " ".join(metricas.values()).lower())
+
+
+def test_el_tablero_muestra_la_tabla_del_modelo_de_colombia(api_colombia, monkeypatch):
+    import json
+
+    monkeypatch.setenv("API_URL", api_colombia)
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert not at.exception
+    ficha = json.loads((MODELOS / "colombia" / "ficha.json").read_text())
+    tablas = [d.value for d in at.dataframe if "Reducción frente a la línea base" in d.value.columns]
+    assert len(tablas) == 1
+    tabla = tablas[0].set_index("Método")
+    assert list(tabla.index) == ["Línea base", "Ridge", "Random Forest", "XGBoost"]
+    servido = {"bosque": "Random Forest", "lineal": "Ridge", "xgboost": "XGBoost", "linea_base": "Línea base"}
+    assert tabla.loc[servido[ficha["modelo_servido"]], "Servido"] == "Sí"
+    mae = ficha["metodos"]["bosque"]["mae_ic95"]
+    assert tabla.loc["Random Forest", "Error medio (US$)"] == f"{mae[0]:.0f} [{mae[1]:.0f}; {mae[2]:.0f}]"
+    assert tabla.loc["Línea base", "Reducción frente a la línea base"] == "—"
+    assert any(ficha["version"] in m.value for m in at.markdown)

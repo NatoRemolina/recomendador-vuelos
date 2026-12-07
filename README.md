@@ -86,7 +86,7 @@ La interfaz tiene cuatro pestañas y solo habla con la API.
 | **Colombia → EE. UU.** | Mapa de precios de las 16 rutas por fecha de vuelo; por ruta, el precio más bajo, el rango típico, la temporada del mes de vuelo y las aerolíneas que compiten, el historial de 60 días y las opciones ordenadas por descuento. Un formulario estima el precio en dólares de cualquier vuelo, y la búsqueda en vivo consulta el buscador en ese momento |
 | **Precio justo (India)** | Precio esperado de un vuelo del conjunto abierto, con su rango y la curva de «compra ahora o espera» |
 | **Ofertas (India)** | Las 10 opciones del catálogo abierto que más bajan frente a lo esperado |
-| **Tablero del método** | Recomendaciones por ruta, datos, errores con intervalos, hipótesis, SHAP, curva de aprendizaje y uso de la API |
+| **Tablero del método** | La tabla del modelo de Colombia (error, intervalo, MAPE y mejora frente a la línea base de cada método) y, para India, recomendaciones por ruta, datos, errores con intervalos, hipótesis, SHAP, curva de aprendizaje y uso de la API |
 
 | Mapa de precios | Una ruta en detalle |
 |---|---|
@@ -239,7 +239,7 @@ El ETL la copia a la tabla `modelos`, y la API la expone en `/metricas`.
 
 ```bash
 make entorno     # .venv con Python 3.12 y requirements-dev.txt
-make probar      # ruff y 83 pruebas con pytest y TestClient
+make probar      # ruff y 84 pruebas con pytest y TestClient
 make entrenar    # reentrena (unos 3 minutos) y regenera models/ y reports/figuras/
 make cuadernos   # ejecuta los cuadernos de principio a fin
 make articulo    # genera reports/articulo.pdf y reports/presentacion.pdf desde sus HTML

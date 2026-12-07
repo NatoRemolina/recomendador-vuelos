@@ -180,6 +180,40 @@ def dolares(valor) -> str:
     return "—" if vacio(valor) else f"US$ {valor:,.0f}".replace(",", ".")
 
 
+def tabla_modelo_colombia(ficha: dict) -> pd.DataFrame:
+    """Una fila por método con su error, su intervalo y su reducción frente a la línea base, como en el README."""
+    filas = []
+    for nombre, r in ficha["metodos"].items():
+        mae, bajo, alto = r["mae_ic95"]
+        red = r.get("reduccion_vs_base_ic95")
+        filas.append({
+            "Método": NOMBRES_METODO.get(nombre, nombre),
+            "Error medio (US$)": f"{mae:.0f} [{bajo:.0f}; {alto:.0f}]",
+            "MAPE": f"{r['fuera_de_pliegue']['mape']:.1f} %".replace(".", ","),
+            "Reducción frente a la línea base": (f"{red[0]:.0%} [{red[1] * 100:.0f}; {red[2] * 100:.0f}]"
+                                                 .replace("%", " %") if red else "—"),
+            "Servido": "Sí" if nombre == ficha["modelo_servido"] else "",
+        })
+    return pd.DataFrame(filas)
+
+
+def grafico_modelo_colombia(ficha: dict):
+    filas = [{"Método": NOMBRES_METODO.get(n, n), "grupo": "Línea base" if n == "linea_base" else "Modelo",
+              "MAE": r["mae_ic95"][0], "bajo": r["mae_ic95"][1], "alto": r["mae_ic95"][2]}
+             for n, r in ficha["metodos"].items()]
+    datos = pd.DataFrame(filas)
+    eje = "Error absoluto medio en validación cruzada (US$), con IC 95 %"
+    barras = alt.Chart(datos).mark_bar().encode(
+        y=alt.Y("Método:N", sort=None, title=None),
+        x=alt.X("MAE:Q", title=eje),
+        color=alt.Color("grupo:N", scale=alt.Scale(domain=["Línea base", "Modelo"], range=[GRIS, AZUL]),
+                        title=None),
+    )
+    bigotes = alt.Chart(datos).mark_errorbar().encode(y=alt.Y("Método:N", sort=None), x=alt.X("bajo:Q", title=eje),
+                                                      x2="alto:Q")
+    return (barras + bigotes).properties(height=200)
+
+
 with colombia_tab:
     st.markdown("Rutas de la empresa desde **Medellín, Bogotá, Cali y Cartagena** hacia **Miami, Fort Lauderdale, "
                 "Orlando y Nueva York**, con precios reales del buscador de vuelos en dólares, "
@@ -364,26 +398,7 @@ with colombia_tab:
                            f"predicción #{pred['prediccion_id']}")
 
         st.subheader("Modelo de estas rutas")
-        filas_co = []
-        for nombre, r in ficha_co["metodos"].items():
-            mae, bajo, alto = r["mae_ic95"]
-            filas_co.append({"Método": NOMBRES_METODO.get(nombre, nombre),
-                             "grupo": "Línea base" if nombre == "linea_base" else "Modelo",
-                             "MAE": mae, "bajo": bajo, "alto": alto,
-                             "MAPE %": r["fuera_de_pliegue"]["mape"]})
-        tabla_m = pd.DataFrame(filas_co)
-        barras_m = alt.Chart(tabla_m).mark_bar().encode(
-            y=alt.Y("Método:N", sort=None, title=None),
-            x=alt.X("MAE:Q", title="Error absoluto medio en validación cruzada (US$), con IC 95 %"),
-            color=alt.Color("grupo:N", scale=alt.Scale(domain=["Línea base", "Modelo"], range=[GRIS, AZUL]),
-                            title=None),
-        )
-        bigotes_m = alt.Chart(tabla_m).mark_errorbar().encode(
-            y=alt.Y("Método:N", sort=None),
-            x=alt.X("bajo:Q", title="Error absoluto medio en validación cruzada (US$), con IC 95 %"),
-            x2="alto:Q",
-        )
-        st.altair_chart((barras_m + bigotes_m).properties(height=200), use_container_width=True)
+        st.altair_chart(grafico_modelo_colombia(ficha_co), use_container_width=True)
         base_mae = ficha_co["metodos"]["linea_base"]["mae_ic95"][0]
         mejor_co = ficha_co["metodos"][ficha_co["mejor"]]
         red = mejor_co.get("reduccion_vs_base_ic95", [0, 0, 0])
@@ -427,7 +442,21 @@ with colombia_tab:
                              use_container_width=True)
 
 with tablero_tab:
-    st.subheader("Recomendaciones")
+    tablero_co = pedir("GET", "/colombia/modelo")
+    if tablero_co and tablero_co["disponible"]:
+        ficha_t = tablero_co["ficha"]
+        st.subheader("Modelo de Colombia → EE. UU.")
+        st.write(f"Servido: **{NOMBRES_METODO.get(ficha_t['modelo_servido'], ficha_t['modelo_servido'])}** · "
+                 f"versión `{ficha_t['version']}` · entrenado el {ficha_t['entrenado'][:10]} con "
+                 f"{ficha_t['datos']['opciones']} opciones de {ficha_t['datos']['rutas']} rutas. "
+                 f"Validación: {ficha_t['validacion']}.")
+        st.dataframe(tabla_modelo_colombia(ficha_t), hide_index=True, use_container_width=True)
+        st.altair_chart(grafico_modelo_colombia(ficha_t), use_container_width=True)
+        st.caption("Error absoluto medio en validación cruzada; entre corchetes, el intervalo del 95 % al remuestrear "
+                   "grupos de vuelos. MAPE: error porcentual medio. Se sirve el método con menor error solo si su "
+                   "reducción frente a la línea base tiene un intervalo por encima de cero; si no, la línea base.")
+
+    st.subheader("Recomendaciones (India)")
     t_clase = st.radio("Clase", list(CLASES), horizontal=True, key="t_clase")
     rec = recomendaciones(CLASES[t_clase])
     if rec and rec["opciones"] == 0:
@@ -491,7 +520,7 @@ with tablero_tab:
     st.divider()
     res, met = resumen(), metricas()
     if res:
-        st.subheader("Datos")
+        st.subheader("Datos (India)")
         c1, c2, c3 = st.columns(3)
         c1.metric("Opciones de vuelo", f"{res['filas']:,}".replace(",", "."))
         c2.metric("Vuelos distintos", res["vuelos"])
@@ -518,7 +547,7 @@ with tablero_tab:
             st.altair_chart(g2, use_container_width=True)
     if met and met.get("modelo") and "metodos" in met["modelo"]:
         ficha = met["modelo"]
-        st.subheader("Modelo")
+        st.subheader("Modelo de India (validación del método)")
         st.write(f"Servido: **{ficha['titulo_servido']}** · versión `{ficha['version']}` · entrenado el "
                  f"{ficha['entrenado'][:10]}. {ficha['validacion']}.")
         filas = []
